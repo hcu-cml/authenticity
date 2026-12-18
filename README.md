@@ -3,6 +3,7 @@
 **A multi-source, provenance-aware 3D city knowledge graph spanning five cities across three continents, with two benchmark families built on it.**
 
 [![Data DOI](https://img.shields.io/badge/data-10.5281%2Fzenodo.21547210-blue)](https://doi.org/10.5281/zenodo.21547210)
+[![Code DOI](https://img.shields.io/badge/code%20%26%20benchmarks-10.5281%2Fzenodo.25390297-blue)](https://doi.org/10.5281/zenodo.25390297)
 [![Docs license: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20benchmark-CC%20BY%204.0-lightgrey)](LICENSE)
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE-CODE)
 [![Graphs: CC BY 4.0, OSM content ODbL 1.0](https://img.shields.io/badge/graph%20dumps-CC%20BY%204.0%2C%20OSM%20content%20ODbL%201.0-lightgrey)](DATA_LICENSES.md)
