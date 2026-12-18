@@ -10,13 +10,15 @@ Versioning is `MAJOR.MINOR.PATCH`:
 
 Published Zenodo versions are immutable. A correction is always a new version, never an edit of an existing archive.
 
+**Releases of this repository** are numbered separately, because the repository (documentation, benchmark material, harness, reference results) changes more often than the dumps. Every GitHub release is archived on Zenodo as a version of the repository's own record, separate from the record of the dumps. Each release entry below names the graph, question-suite, and harness versions it ships with.
+
 ---
 
-## 1.0.0 (2026-07-27)
+## Pre-release (2026-07-27)
 
-First public release.
+First public state of this repository, published together with graphs 1.0.0 and question suite 1.0. It was not archived as a release.
 
-**Graphs.** Five city dumps written by Neo4j 2025.10.1, 26.9 GiB total, DOI [10.5281/zenodo.21547211](https://doi.org/10.5281/zenodo.21547211).
+**Graphs 1.0.0.** Five city dumps written by Neo4j 2025.10.1, 26.9 GiB total, DOI [10.5281/zenodo.21547211](https://doi.org/10.5281/zenodo.21547211).
 
 | City | Dump | Nodes | Relationships | Buildings |
 | --- | --- | --: | --: | --: |
@@ -32,7 +34,7 @@ All five passed the OSM ingestion completeness census with zero missing and zero
 
 **Baseline results.** Claude Sonnet 5 (closed book, schema only) and qwen2.5-coder:7b (Ollama Q4_K_M) on all five cities, development and held-out test splits, with cached generated Cypher, per-question outcomes, exact prompts, and raw responses.
 
-### Construction history that shaped this release
+### Construction history of graphs 1.0.0
 
 Recorded because it affects how the numbers should be read.
 
@@ -45,6 +47,18 @@ Recorded because it affects how the numbers should be read.
 ## License statement of the dumps (November 2026)
 
 No data changed. This repository now states the license of the dumps the way the Zenodo record does: CC BY 4.0, with the OpenStreetMap-derived content under ODbL 1.0 and each source layer under its provider's license. Before, it described the dumps as ODbL 1.0 as a whole. Full terms: [DATA_LICENSES.md](DATA_LICENSES.md).
+
+---
+
+## 0.9.0 (2026-12-19)
+
+First release of this repository, and the first one archived on Zenodo. Ships with graphs 1.0.0 (unchanged), question suite 1.0 (no gold answer changed), and harness 1.0.0. Changes since the pre-release:
+
+- **Benchmark B corrected (October 2026).** Review exposed four errors in the July code and results; the code, results, and figures under `benchmark_b/` were replaced. Every affected number is listed in [benchmark_b/README.md](benchmark_b/README.md).
+- **Test-split material removed (5 October 2026).** The cached test-split material of the July baselines (evaluation subsets, model outputs, prompts, reports, and results) was removed. Until then, from 27 July, the held-out test gold of suite 1.0 was publicly readable. The next suite version replaces the test split and keeps its gold private.
+- **Documentation (November and December 2026).** Finished README and license files (see the November entry above); a [reporting policy](README.md#reporting-results) for results on both benchmarks; [LIMITATIONS.md](LIMITATIONS.md) and the README's Benchmark B summary carry the corrected results; links and citations use the concept DOI of the dumps record, 10.5281/zenodo.21547210, which always resolves to its latest version; the Benchmark B code is now explicitly MIT-licensed (it was named in neither license file); Zenodo metadata for the repository record (`.zenodo.json`).
+
+Release 1.0.0 will complete the repository for the paper: evaluation harness 1.0.1 with the reference results of the paper's ten models, and the remaining Benchmark B material.
 
 ---
 

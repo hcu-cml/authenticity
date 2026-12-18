@@ -15,7 +15,11 @@ This license applies to the material this project authored itself:
     benchmark_a/baselines/,
   * the per-city schema descriptions under schema/,
   * all documentation in this repository, including README.md,
-    datasheet.md, and everything under docs/.
+    datasheet.md, and everything under docs/,
+  * everything else in this repository that is not software (see below),
+    including the Benchmark B task definitions, splits, results, and
+    figures under benchmark_b/, the statistics under stats/, and the
+    count manifests under dumps/counts/.
 
 WHAT THIS FILE DOES NOT COVER
 -----------------------------
@@ -24,8 +28,9 @@ WHAT THIS FILE DOES NOT COVER
     OpenStreetMap-derived content in them under the Open Database License
     1.0 (ODbL-1.0) and each upstream source under its own license. See
     DATA_LICENSES.md.
-  * Software in this repository (benchmark_a/harness/, tools/, docker/):
-    MIT, see LICENSE-CODE.
+  * Software in this repository (benchmark_a/harness/, the Python code
+    and notebooks under benchmark_b/, tools/, docker/): MIT, see
+    LICENSE-CODE.
 
 Note that question files quote values read from the released graphs. Where
 such quoted content amounts to a substantial extract of the
