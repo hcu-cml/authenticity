@@ -27,6 +27,7 @@ Two benchmark families demonstrate what the representation enables: **natural-la
 | Work on the representation-learning benchmark | [benchmark_b/README.md](benchmark_b/README.md) |
 | Check how the released graphs were validated | [docs/QUALITY_GATES.md](docs/QUALITY_GATES.md), [quality/](quality/) |
 | Reproduce a number from the paper | [docs/REPRODUCE.md](docs/REPRODUCE.md) |
+| Report a result on either benchmark | [Reporting results](#reporting-results) |
 | Read the dataset documentation in full (composition, collection, uses, distribution, maintenance) | [datasheet.md](datasheet.md) |
 | Know what the dataset cannot do | [LIMITATIONS.md](LIMITATIONS.md), [ETHICS.md](ETHICS.md) |
 
@@ -94,6 +95,22 @@ Three tasks under fixed spatial-block (5-fold) and cross-city (leave-one-city-ou
 - **Link prediction**: held-out `ENRICHED_BY` correspondence edges, which casts OSM-to-CityGML footprint matching as a learning task.
 
 The headline measurement is the difference between the two protocols. In distribution the aware encoder's advantage is statistically consistent but negligible (at most 0.010 absolute); under leave-one-city-out it becomes substantial (Hamburg height transfer R² 0.270 to 0.548). Learned encoders lose to non-learned baselines on matching, and collapse to chance on the ambiguous n:m subset where a trivial attribute rule still reaches 0.94 AUC. See [benchmark_b/README.md](benchmark_b/README.md) for the task definitions, protocols, reported numbers, and the code status.
+
+---
+
+## Reporting results
+
+These rules apply to every result reported on either benchmark family, whether in a paper or sent to us for test-split scoring ([benchmark_a/README.md](benchmark_a/README.md#the-held-out-test-split)). We list submitted results only when they follow them.
+
+1. **Per task and per city.** Report every score per task and per city, with the number of questions or labelled buildings behind it: for Benchmark A per split and category, for Benchmark B per task, protocol, and split. Coverage differs between cities by construction (Benchmark A: the per-city question files in [benchmark_a/questions/per_city/](benchmark_a/questions/per_city/); Benchmark B: the label table in [benchmark_b/README.md](benchmark_b/README.md#tasks)), so a score without its cities cannot be interpreted.
+2. **Cross-city summaries only over tasks present in all five cities.** A number that summarizes several cities is the unweighted mean of the per-city scores, computed only over tasks that exist in every city:
+   - Benchmark A: execution accuracy on the answerable questions of the aggregation, multi-hop, spatial, cross-source, and provenance categories, and refusal recall on the infeasible questions, each computed per city first.
+   - Benchmark B: T1 height (R², within-city and leave-one-city-out) and T3 correspondence prediction (ROC-AUC, Hits@1).
+
+   Tasks missing in at least one city are reported on their own and never enter a cross-city mean: in Benchmark A the filter/top-k (no New York questions), coverage-aware (Hamburg only), and LoD3 (Hamburg and Tokyo) categories; in Benchmark B roof-material imputation (T1b) and building function (T2), both Hamburg only, and roof type (T2b, Hamburg and Helsinki). Execution accuracy pooled over all questions of a split is a suite-level number, not a cross-city summary; label it as such.
+3. **Single-call and assisted runs are separate tracks.** In Benchmark A, results from one stateless call per question with the schema text only (see [Evaluating a model](benchmark_a/README.md#evaluating-a-model)) are reported apart from results with tools, database access, retrieval, execution feedback, or several turns. Numbers from different tracks are not compared or ranked together.
+4. **Disclose the setup.** Name the model and its exact version (for open weights: checkpoint or tag and quantization), the context window, the decoding settings (temperature, answer-token limit, reasoning or thinking mode), whether several questions shared one call, any tools or feedback, and any fine-tuning, few-shot examples, or prompt tuning. Fine-tuning and examples may draw on development questions only; a result that used test questions in any form is not listed. For Benchmark B, also name the protocol (provenance-agnostic or provenance-aware), the split, the number of seeds, and the inputs removed against target leakage.
+5. **Name the versions.** State the question-suite version, the harness version, and the graph version (Zenodo version DOI) that a result was produced against. Any change to a gold answer creates a new suite version with an entry in [CHANGELOG.md](CHANGELOG.md) (verification gate G5), and results on different suite versions are not compared.
 
 ---
 
