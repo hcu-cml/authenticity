@@ -54,8 +54,8 @@
     "https://opendatacommons.org/licenses/odbl/1-0/"
   ],
   "url": "https://github.com/hcu-cml/authenticity",
-  "sameAs": "https://doi.org/10.5281/zenodo.21547211",
-  "identifier": "https://doi.org/10.5281/zenodo.21547211",
+  "sameAs": "https://doi.org/10.5281/zenodo.21547210",
+  "identifier": "https://doi.org/10.5281/zenodo.21547210",
   "isLiveDataset": false,
   "keywords": [
     "3D city model",
@@ -108,7 +108,7 @@
     "name": "Zenodo",
     "url": "https://zenodo.org"
   },
-  "citeAs": "@dataset{nguyen_authenticity_data_2026, author = {Nguyen, Huynh Duc An Son and Arzoumanidis, Lukas and Dehbi, Youness}, title = {{AuthentiCity}: Five Multi-Source, Provenance-Aware 3D City Knowledge Graphs (Neo4j Database Dumps)}, year = {2026}, publisher = {Zenodo}, version = {1.0.0}, doi = {10.5281/zenodo.21547211}, url = {https://doi.org/10.5281/zenodo.21547211}}",
+  "citeAs": "@dataset{nguyen_authenticity_data_2026, author = {Nguyen, Huynh Duc An Son and Arzoumanidis, Lukas and Dehbi, Youness}, title = {{AuthentiCity}: Five Multi-Source, Provenance-Aware 3D City Knowledge Graphs (Neo4j Database Dumps)}, year = {2026}, publisher = {Zenodo}, version = {1.0.0}, doi = {10.5281/zenodo.21547210}, url = {https://doi.org/10.5281/zenodo.21547210}}",
   "dataCollection": "Authoritative CityGML was downloaded from the open-government portals of five public agencies (LGV Hamburg 2025, Helsinki Region Infoshare 2019, swisstopo swissBUILDINGS3D 3.0, NYC Office of Technology and Innovation 2016, MLIT Project PLATEAU 2025). OpenStreetMap was obtained as regional Geofabrik extracts (2026-06-29, 2026-07-03, 2026-07-04) and clipped to each dataset bounding box plus a 10 m buffer. Roof-material predictions come from the authors' own imagery-based classifier and the LoD3 facades from the authors' own reconstruction, both for Hamburg only. Graphs were built by the open-source pykci pipeline; non-metric sources (New York in US survey feet, Tokyo in geographic degrees) were reprojected to a per-city metric CRS at ingest, and coordinates are otherwise stored verbatim. Every released graph passed a lossless CityGML round-trip census, an OpenStreetMap ingestion completeness census (all five cities: zero missing, zero extra features) and per-city statistical and anomaly control.",
   "dataBiases": "Five cities in high-income economies with well-funded mapping agencies, selected because they publish open 3D city models; regions without such publication are absent. OpenStreetMap coverage follows contributor density, so the matched share ranges from 5.5 percent (Zurich) to 43.9 percent (New York). Attribute coverage is uneven by source design: roof type exists in two of five cities, building function in one, and the machine-learned and reconstructed layers in Hamburg only (roof material on 50.2 percent of its buildings, LoD3 on 17). Absence always means not covered, never a negative observation. The roof-material classifier was trained on OpenStreetMap labels, so OpenStreetMap-derived features leak information about that target and both protocol variants must be reported. Source vintages span 2016 to 2025 and are not harmonized.",
   "personalSensitiveInformation": "None. Instances are buildings, not people, and all sources are public open data. Building addresses and points of interest appear only where the upstream sources publish them; no data subject is identified and no personal attribute is inferred. See ETHICS.md.",
@@ -118,7 +118,7 @@
       "@id": "zenodo-record",
       "name": "zenodo-record",
       "description": "Zenodo archive holding the five Neo4j 2025.10.1 database dumps (26.91 GiB total) and their per-city count manifests. A dump loads only into Neo4j 2025.10.1 or newer.",
-      "contentUrl": "https://doi.org/10.5281/zenodo.21547211",
+      "contentUrl": "https://doi.org/10.5281/zenodo.21547210",
       "encodingFormat": "application/octet-stream",
       "sha256": "see the Zenodo record, which publishes a checksum per file"
     },

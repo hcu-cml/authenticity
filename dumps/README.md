@@ -2,7 +2,7 @@
 
 The five city graphs are large binary databases, so they are archived on Zenodo rather than in git:
 
-**<https://doi.org/10.5281/zenodo.21547211>**
+**<https://doi.org/10.5281/zenodo.21547210>**
 
 | City | File | Size | Nodes | Relationships | Buildings |
 | --- | --- | --: | --: | --: | --: |

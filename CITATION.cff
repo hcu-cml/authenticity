@@ -17,7 +17,7 @@ abstract: >-
 type: dataset
 version: 1.0.0
 date-released: "2026-07-27"
-doi: 10.5281/zenodo.21547211
+doi: 10.5281/zenodo.21547210
 # The dumps are CC BY 4.0 with the OpenStreetMap-derived content under ODbL 1.0
 # (DATA_LICENSES.md). A list of two identifiers would be read as a choice
 # between them, so this field names the license of the Zenodo record and the

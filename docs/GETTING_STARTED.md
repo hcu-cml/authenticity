@@ -27,7 +27,7 @@ pip install -r requirements.txt
 
 ## 1. Download a dump
 
-The five graphs are on Zenodo: **<https://doi.org/10.5281/zenodo.21547211>**
+The five graphs are on Zenodo: **<https://doi.org/10.5281/zenodo.21547210>**
 
 | City | File | Size |
 | --- | --- | --- |

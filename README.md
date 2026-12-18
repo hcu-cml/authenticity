@@ -2,7 +2,7 @@
 
 **A multi-source, provenance-aware 3D city knowledge graph spanning five cities across three continents, with two benchmark families built on it.**
 
-[![Data DOI](https://img.shields.io/badge/data-10.5281%2Fzenodo.21547211-blue)](https://doi.org/10.5281/zenodo.21547211)
+[![Data DOI](https://img.shields.io/badge/data-10.5281%2Fzenodo.21547210-blue)](https://doi.org/10.5281/zenodo.21547210)
 [![Docs license: CC BY 4.0](https://img.shields.io/badge/docs%20%26%20benchmark-CC%20BY%204.0-lightgrey)](LICENSE)
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE-CODE)
 [![Graphs: CC BY 4.0, OSM content ODbL 1.0](https://img.shields.io/badge/graph%20dumps-CC%20BY%204.0%2C%20OSM%20content%20ODbL%201.0-lightgrey)](DATA_LICENSES.md)
@@ -48,7 +48,7 @@ Store sizes are the Neo4j data store with write-ahead logs excluded, as measured
 
 Every city carries the authoritative CityGML layer plus whole-city OpenStreetMap fusion (9,490,346 OSM features in total, 2.95 M confidence-weighted `ENRICHED_BY` correspondence edges, 181,539 `HAS_POI` attachments). Node and relationship property records total 1.18 B. Exact per-city counts, as written at dump time, are in [dumps/counts/](dumps/counts/); they are also what [tools/verify_restore.py](tools/verify_restore.py) checks a restore against.
 
-The graphs are released as offline **Neo4j 2025.10.1** database dumps, one per city, on Zenodo: **[10.5281/zenodo.21547211](https://doi.org/10.5281/zenodo.21547211)**. A dump loads only into the same or a newer Neo4j version.
+The graphs are released as offline **Neo4j 2025.10.1** database dumps, one per city, on Zenodo: **[10.5281/zenodo.21547210](https://doi.org/10.5281/zenodo.21547210)** (all versions; the DOI resolves to the latest). A dump loads only into the same or a newer Neo4j version.
 
 ---
 
@@ -177,8 +177,8 @@ Please cite both the dataset and the paper.
   year      = {2026},
   publisher = {Zenodo},
   version   = {1.0.0},
-  doi       = {10.5281/zenodo.21547211},
-  url       = {https://doi.org/10.5281/zenodo.21547211}
+  doi       = {10.5281/zenodo.21547210},
+  url       = {https://doi.org/10.5281/zenodo.21547210}
 }
 ```
 
