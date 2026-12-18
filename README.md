@@ -94,7 +94,7 @@ Three tasks under fixed spatial-block (5-fold) and cross-city (leave-one-city-ou
 - **Node classification**: cadastral building-function and roof-type classes.
 - **Link prediction**: held-out `ENRICHED_BY` correspondence edges, which casts OSM-to-CityGML footprint matching as a learning task.
 
-The headline measurement is the difference between the two protocols. In distribution the aware encoder's advantage is statistically consistent but negligible (at most 0.010 absolute); under leave-one-city-out it becomes substantial (Hamburg height transfer R² 0.270 to 0.548). Learned encoders lose to non-learned baselines on matching, and collapse to chance on the ambiguous n:m subset where a trivial attribute rule still reaches 0.94 AUC. See [benchmark_b/README.md](benchmark_b/README.md) for the task definitions, protocols, reported numbers, and the code status.
+The headline measurement is the difference between the two protocols. In distribution the aware encoder's advantage is statistically consistent but negligible (at most 0.010 absolute). Under leave-one-city-out height transfer it gains 0.033 R² on average over the agnostic encoder, which a component ablation attributes to the coverage features rather than to confidence weighting, and transfer stays hard for every model: the pooled no-graph probe is best on three of five cities. On matching, a footprint-distance rule remains strongest (ROC-AUC 0.95 to 0.996); learned encoders reach 0.79 to 0.87 and stay near chance (0.52 to 0.54) on the ambiguous n:m subset, where a height-versus-OSM-levels rule reaches 0.94. See [benchmark_b/README.md](benchmark_b/README.md) for the task definitions, protocols, reported numbers, and the code status.
 
 ---
 
