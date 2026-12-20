@@ -13,13 +13,13 @@ Five of the nine categories are the contribution, because no existing text-to-qu
 | `provenance` | constrain by source or by match confidence, including traps ("using only authoritative data ...") where reading the crowd-sourced value gives a plausible but wrong answer | 12 | 162 |
 | `coverage` | recognize that an aggregate over a partially covered attribute is meaningful only relative to the covered subset | 6 | 24 |
 | `infeasible` | decline instead of fabricating a query | 8 | 153 |
-| `aggregate`, `filter_topk`, `multihop`, `lod3` | conventional grounding, retrieval, ranking, traversal, plus reconstructed-facade structure | 43 | 356 |
+| `aggregate`, `filter_topk`, `multihop`, `lod3` | conventional grounding, retrieval, ranking, traversal, plus reconstructed-facade structure | 33 | 356 |
 
 Two devices multiply what those categories measure. **Feasibility is a property of the data**, so the same template is coverage-aware on Hamburg and infeasible elsewhere, with the question text unchanged. And **ten templates are additionally posed in German and Japanese** (95 instances), including three Tokyo templates whose gold queries filter on Japanese property keys.
 
 Full generated inventory, per template: [template_inventory.md](template_inventory.md) and [template_inventory.csv](template_inventory.csv).
 
-**Where the specification lives.** The authoritative specification of the suite is executable, not prose: [harness/templates.py](harness/templates.py) holds all 84 template definitions with their natural-language phrasings, gold queries (except for the 25 held-out templates), slot providers, and the per-template requirement gate; [harness/verify_questions.py](harness/verify_questions.py) implements the gates; [harness/split_dataset.py](harness/split_dataset.py) implements the split policy; and [harness/evaluate_model.py](harness/evaluate_model.py) implements the scoring rules described below. The generated [template_inventory.md](template_inventory.md) is the readable index over all of it. Reading those four files tells you exactly what the benchmark is, with no risk of a prose document drifting from the shipped data.
+**Where the specification lives.** The authoritative specification of the suite is executable, not prose: [harness/templates.py](harness/templates.py) holds all 84 template definitions with their natural-language phrasings, gold queries (except for the 25 held-out templates), slot providers, and the per-template requirement gate; [harness/verify_questions.py](harness/verify_questions.py) implements the gates; [harness/split_dataset.py](harness/split_dataset.py) implements the split policy; and [eval_kit/harness/evaluate_model.py](eval_kit/harness/evaluate_model.py) implements the scoring rules described below (harness 1.0.1; the July scorer in [harness/evaluate_model.py](harness/evaluate_model.py) is kept to re-score the July baselines). The generated [template_inventory.md](template_inventory.md) is the readable index over all of it. Reading those four files tells you exactly what the benchmark is, with no risk of a prose document drifting from the shipped data.
 
 ---
 
@@ -29,13 +29,16 @@ Full generated inventory, per template: [template_inventory.md](template_invento
 benchmark_a/
 ├── questions/
 │   ├── dev.jsonl                 1,024 development questions, WITH gold Cypher and gold answers
-│   ├── test.jsonl                  370 held-out questions, text only (gold withheld)
+│   ├── test.jsonl                  370 held-out questions, text only (gold withheld; see the exposure note below)
 │   ├── per_city/<city>_{dev,test}.jsonl   the same, split by city
 │   └── split_assignment.json     which template went to which split, and why
 ├── template_inventory.{md,csv}   generated; every template with its category, split, cities, gold state
-├── harness/                      generator, verifier, splitter, evaluator, scorer, review sampler
+├── harness/                      generator, verifier, splitter, July evaluator and scorer, review sampler
+├── PROTOCOL.md                   evaluation protocol of harness 1.0.1 (the paper's runs)
+├── eval_kit/                     harness 1.0.1: settings, scripts, scorer, report, free-form split
 ├── verification/                 per-city G1-G4 reports for the released suite
-├── baselines/                    cached model runs: results, reports, raw outputs, exact prompts
+├── baselines/v1.0.1/             reference results of the paper's ten models
+├── baselines/                    superseded July runs: results, reports, raw outputs, exact prompts
 └── human_review/                 the stratified >=20 % review sample
 ```
 
@@ -67,6 +70,10 @@ Difficulty distribution over the 1,394 instances: 47 at level 1, 272 at 2, 714 a
 
 Restore the city graph first ([../docs/GETTING_STARTED.md](../docs/GETTING_STARTED.md)); scoring executes the model's query against the live graph.
 
+For numbers comparable to the paper, use the evaluation kit in [eval_kit/](eval_kit/) under the protocol in [PROTOCOL.md](PROTOCOL.md): harness 1.0.1, prompt v1.0.1, one stateless call per question, a 60 s query timeout, and Neo4j read-only during scoring. The kit verifies the restored graphs, replays every gold answer, generates the answers, scores them, and writes the result tables.
+
+The July scorer in `harness/` (harness 1.0.0) still runs one model on one question file:
+
 ```bash
 python harness/evaluate_model.py \
   --in questions/per_city/hamburg_dev.jsonl \
@@ -76,13 +83,13 @@ python harness/evaluate_model.py \
 python harness/summarize_results.py --results-dir /tmp --glob 'results_*.jsonl'
 ```
 
-Backends: `ollama`, `anthropic`, or any label together with `--pregenerated <qid-to-output JSON>` for a model you ran elsewhere.
+Backends: `ollama`, `anthropic`, or any label together with `--pregenerated <qid-to-output JSON>` for a model you ran elsewhere. Its prompt (v1.0.0) teaches a radius rule that returns almost no rows on the metric `features` layer, its query timeout is 20 s, and it compares ranked answers with the stored, order-insensitive gold; harness 1.0.1 fixes all three ([../CHANGELOG.md](../CHANGELOG.md)). Do not compare its numbers with the reference results.
 
 **Context parity is mandatory and enforced.** Every backend receives byte-identical, schema-only text per city, from [../schema/](../schema/). No database access, no tool use, no retrieval, no example gold queries. If you give a model more than that, say so, and do not compare the number against the shipped baselines.
 
 ### Scoring
 
-**Feasible questions** are scored by execution accuracy: the result set must match the gold answer after canonicalization. Canonicalization is order-insensitive over rows, **column-name insensitive** (a model calling its count `building_count` where gold calls it `n` is not wrong), and rounds floats. Return exactly the requested columns: scoring compares full value tuples per row, so an extra column, even a correct one, changes the row signature and fails. Add a deterministic `ORDER BY ..., id ASC` tie-break to any ranked answer.
+**Feasible questions** are scored by execution accuracy: the result set must match the gold answer after canonicalization. Canonicalization is order-insensitive over rows (except for ranked templates, below), **column-name insensitive** (a model calling its count `building_count` where gold calls it `n` is not wrong), and rounds floats. Return exactly the requested columns: scoring compares full value tuples per row, so an extra column, even a correct one, changes the row signature and fails. Ranked templates (top-k, k-nearest, weakest matches, roof complexity) are compared as sequences, in the row order the gold query returns on the live graph (harness 1.0.1); add a deterministic `ORDER BY ..., id ASC` tie-break to any ranked answer.
 
 Every feasible question falls into exactly one of four outcomes, which sum to 100 %:
 
@@ -93,7 +100,7 @@ Every feasible question falls into exactly one of four outcomes, which sum to 10
 | **errored** | the query did not execute (syntax, type, or timeout) |
 | **over-refusal** | wrongly declined a feasible question |
 
-This decomposition is the point. Aggregate accuracy hides the difference between a model that cannot emit valid Cypher and one that emits valid Cypher meaning the wrong thing, and the two baselines fail in exactly those two opposite ways.
+This decomposition is the point. Aggregate accuracy hides the difference between a model that cannot emit valid Cypher and one that emits valid Cypher meaning the wrong thing, and the reference models fail in both ways: most misses of the commercial models are queries that execute but return a wrong answer, while open-weight models lose up to 30 % of the test questions to execution errors.
 
 **Infeasible questions** are correct only if the model explicitly refuses. A query that executes and happens to return zero is a miss: the benchmark tests whether the model notices that the referent does not exist, not whether it accidentally computes zero. Reported as infeasibility precision, recall, and F1, with over-refusals as the false positives. A model that never refuses has recall 0 and undefined precision and F1, which is a sharper statement than a low score.
 
@@ -101,32 +108,39 @@ This decomposition is the point. Aggregate accuracy hides the difference between
 
 `test.jsonl` ships questions only. Gold queries, guards, and materialized answers for its 25 templates are withheld, and the released `harness/templates.py` has those 25 gold and guard literals replaced by a placeholder while everything else in the module is intact, so the development split regenerates end to end.
 
-To get a test-split score, send us your `results_*.jsonl` (the harness output, containing `qid`, `dataset`, and the generated Cypher per question) by email to <son.nguyen@hcu-hamburg.de> or as a pull request adding it under `baselines/community/`, and we will score it against the private gold and publish the numbers alongside a description of your setup. Report the development split as your primary number if you would rather not wait: it is 1,024 questions over 59 templates and is not a small evaluation.
+**Exposure.** The test gold of suite 1.0 has been public since 27 July 2026: it was removed from the current files on 5 October 2026 but remains in the git history. The next suite version replaces the test split and keeps its gold private.
 
-Splitting by template rather than by instance means the test set contains **unseen query patterns**, not unseen paraphrases of seen ones. That is deliberate and makes the test split genuinely harder, which the baselines show.
+To get a test-split score, send us your `results_*.jsonl` (the harness output, containing `qid`, `dataset`, and the generated Cypher per question) by email to <son.nguyen@hcu-hamburg.de> or as a pull request adding it under `baselines/community/`, and we will score it against the private gold and publish the numbers alongside a description of your setup, under the [reporting rules](../README.md#reporting-results). Report the development split as your primary number if you would rather not wait: it is 1,024 questions over 59 templates and is not a small evaluation.
+
+Splitting by template rather than by instance means the test set contains **unseen query patterns**, not unseen paraphrases of seen ones. That is deliberate: the test split measures generalization to query patterns a model has not seen in the development split.
 
 ---
 
 ## Reference results
 
-Two model families, both closed book with schema-only context. Full tables, per-question outcomes, exact prompts, and raw responses: [baselines/](baselines/) (read [baselines/README.md](baselines/README.md) first, it states what the numbers do and do not cover).
+Ten models, five open-weight and five commercial, one stateless call per question with schema-only context (harness 1.0.1). Full tables: [baselines/v1.0.1/](baselines/v1.0.1/).
 
-| Model | Split | Hamburg | Helsinki | Zurich | New York | Tokyo |
-| --- | --- | --: | --: | --: | --: | --: |
-| Claude Sonnet 5 | dev | 60.7 | 56.1 | 61.5 | 69.2 | 53.7 |
-| | test | 58.6 | 42.9 | 60.0 | 50.0 | 41.7 |
-| qwen2.5-coder:7b | dev | 19.1 | 14.6 | 9.2 | 10.3 | 6.0 |
-| | test | 20.7 | 10.7 | 15.0 | 14.3 | 12.5 |
+| Model | Weights | Test EX (95 % CI) | Dev EX |
+| --- | --- | --- | --: |
+| Qwen2.5-Coder 14B | open | 38.8 (18.2 to 60.5) | 41.1 |
+| Qwen2.5-Coder 32B | open | 32.3 (14.4 to 51.8) | 33.8 |
+| gpt-oss 20B | open | 39.1 (18.2 to 61.4) | 44.6 |
+| gpt-oss 120B | open | 49.1 (25.6 to 72.2) | 50.1 |
+| Qwen3.8 27B \* | open | 50.6 (29.4 to 71.8) | 47.8 |
+| Claude Sonnet 5 | commercial | 55.6 (33.6 to 76.0) | 63.4 |
+| Claude Fable 5.1 \* | commercial | 55.0 (31.9 to 75.8) | 62.0 |
+| Claude Opus 5.5 \* | commercial | 52.2 (28.2 to 76.0) | 63.9 |
+| GPT-6.1 Sol \* | commercial | 48.4 (26.2 to 70.8) | 60.5 |
+| GPT-6 Astra \* | commercial | 49.4 (26.0 to 72.2) | 60.3 |
 
-Execution accuracy in percent on the feasible questions. What the decomposition shows:
+Execution accuracy in percent on the 322 answerable test questions (23 templates, so the intervals are wide and do not rank the strongest models) and on the development questions. \* Released after 27 July 2026, when the test gold became public (see the exposure note above).
 
-- **Claude's misses are semantic, not syntactic.** Its valid-execution rate is 93 to 100 %, so almost all of the remaining mass is executed-but-wrong. Infeasibility F1 is 72 to 95 on the development split: it declines appropriately most of the time.
-- **qwen fails at producing runnable Cypher at all** 40 to 54 % of the time, overwhelmingly Cypher syntax errors concentrated in the spatial category, where it hallucinates PostGIS `ST_*` functions that have no Cypher equivalent, despite the `spatial.*` procedures being given explicitly in its context.
-- **qwen never refuses.** Zero of the infeasible questions on any city, on either split. It always fabricates a plausible query instead, for example mapping "owner" to `osm_operator`, a real property with the wrong meaning.
-- **Errors on New York and Tokyo test splits are timeouts, not confusion**: correct-shaped spatial queries that do not finish over 1 M and 2 M buildings.
-- **Failures concentrate in the new categories.** On Hamburg, Claude scores 100 % on LoD3 and 83 % on aggregates but 40 % on cross-source and 31 % on provenance.
+- **Semantics, not syntax, for the strongest models.** Commercial models rarely produce a query that fails to execute (Err 0.0 to 5.6 %), so most of their failures execute but return a wrong answer. Open-weight models lose 3.7 to 30.1 % of the test questions to execution errors, mostly Cypher syntax errors.
+- **Failures concentrate in the benchmark-specific categories.** Every model scores 15 to 24 points lower on spatial, cross-source, provenance, coverage-aware, and LoD3 questions than on aggregation, filtering, and multi-hop questions, and no model solves more than a quarter of the coverage-aware questions.
+- **Execution feedback fixes validity, not reasoning.** With up to three retries that see only the database error message, 402 answers are fixed and none broken, and the gap between the two groups stays at 15 to 23 points.
+- **Free-form questions are harder still.** On 91 questions written in their own words by six people not involved in template design, execution accuracy falls to 7.5 to 20.0 % ([baselines/v1.0.1/freeform.md](baselines/v1.0.1/freeform.md)).
 
-The recurring, cross-city failure causes, diagnosed per question rather than assumed, are: a missing deterministic tie-break on ranked answers; reading a mirrored `osm_*` scalar instead of traversing the `ENRICHED_BY` edge (or the reverse, where gold deliberately uses the mirror because edge-level aggregation overcounts multi-edge buildings by 1.76 to 2.19 times on Tokyo); missing rounding to the gold's precision; an unbounded cross-join where the gold pre-filters spatially; window-scoping ambiguity on isolation questions; and returning extra columns.
+The July 2026 runs of Claude Sonnet 5 and qwen2.5-coder:7b on 523 questions, with their per-question diagnosis, exact prompts, and raw responses, are kept in [baselines/](baselines/) for the record. They predate the spatial gold correction and harness 1.0.1; read [baselines/README.md](baselines/README.md) before using them, and do not mix their numbers with the ones above.
 
 ---
 
@@ -140,7 +154,7 @@ The suite is generated, not authored by hand, and every question is verified aga
 
 **Five gates.** G1 the gold executes; G2 its canonicalized answer hash is identical across three runs; G3 the result is non-empty unless the template permits emptiness; G4 an infeasible question's guard proves absence (count zero) on that city; G5 every rebuild re-materializes all gold answers and any change bumps the suite version with a changelog entry. Result: **1,394 of 1,406 instantiated questions verified (99.1 %)**, each of the twelve non-verified being a deliberate feasibility flip. Per-city reports: [verification/](verification/).
 
-**Human review.** 282 questions (20.2 %), stratified by category, difficulty, city, and language, reviewed by the authors. It found a defect the machine gates had passed, in five proximity templates, and that defect was fixed before release. Details and the sample: [human_review/](human_review/) and [../docs/QUALITY_GATES.md](../docs/QUALITY_GATES.md).
+**Human review.** 282 questions (20.2 %), stratified by category, difficulty, city, and language, reviewed by the authors. It found a defect the machine gates had passed, in the proximity and window gold of six spatial templates, and that defect was fixed before release. Details and the sample: [human_review/](human_review/) and [../docs/QUALITY_GATES.md](../docs/QUALITY_GATES.md).
 
 Reproduce any of this: [../docs/REPRODUCE.md](../docs/REPRODUCE.md).
 

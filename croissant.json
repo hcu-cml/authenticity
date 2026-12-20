@@ -157,7 +157,7 @@
       "@type": "cr:FileSet",
       "@id": "baseline-results",
       "name": "baseline-results",
-      "description": "Cached per-question outcomes of the two reference models on all five cities and both splits, including the generated Cypher.",
+      "description": "Per-question outcomes of the July 2026 baseline runs (two models, development split of all five cities), including the generated Cypher. Superseded by the ten-model reference results of harness 1.0.1 in benchmark_a/baselines/v1.0.1.",
       "containedIn": {
         "@id": "github-repository"
       },

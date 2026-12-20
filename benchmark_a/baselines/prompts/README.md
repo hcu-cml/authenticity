@@ -1,6 +1,6 @@
 # Exact prompts and raw model responses
 
-`<city>/batch_*_prompt.txt` is the complete text sent to the commercial model for that batch, byte for byte, and `<city>/batch_*_response_raw.txt` is what came back, unedited. `test_batch_prompt.txt` and its response are the same for the held-out split. Nothing here is paraphrased or cleaned up: markdown fences the model added are still present, and were stripped only at parse time.
+`<city>/batch_*_prompt.txt` is the complete text sent to the commercial model for that batch, byte for byte, and `<city>/batch_*_response_raw.txt` is what came back, unedited. The prompts and responses of the held-out test split were removed on 5 October 2026 with the other test-split material ([../../../CHANGELOG.md](../../../CHANGELOG.md)). Nothing here is paraphrased or cleaned up: markdown fences the model added are still present, and were stripped only at parse time.
 
 They are here so that "closed book, schema only" is checkable rather than asserted.
 
@@ -15,7 +15,7 @@ They are here so that "closed book, schema only" is checkable rather than assert
 
 Roughly 25 independent questions were sent per call instead of one call per question, which turned about 100 calls per city into about four. Each prompt instructs the model to answer every question independently, using only the schema and rules given, uninfluenced by the other questions in the batch.
 
-This is a documented engineering tradeoff, not a claim of equivalence: answering many similar questions in one pass could plausibly make a model more internally consistent than fully isolated calls would. The effect was not measured. A single-question-per-call pilot preceded this run and its outcomes were consistent with the batched run, which is evidence, not proof. If you evaluate a model with per-question isolation, say so; the difference is a real experimental variable.
+This is a documented engineering tradeoff, not a claim of equivalence: answering many similar questions in one pass could plausibly make a model more internally consistent than fully isolated calls would. The effect was not measured. A single-question-per-call pilot preceded this run and its outcomes were consistent with the batched run, which is evidence, not proof. If you evaluate a model with per-question isolation, say so; the difference is a real experimental variable. Harness 1.0.1, which produced the reference results of the paper, uses one stateless call per question for every model ([../../PROTOCOL.md](../../PROTOCOL.md)).
 
 ## Excluded questions
 

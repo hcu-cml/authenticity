@@ -17,8 +17,9 @@ Recompute the reported tables with no database and no inference:
 
 ```bash
 python ../harness/summarize_results.py --glob '*_dev.jsonl'
-python ../harness/summarize_results.py --glob '*_test.jsonl'
 ```
+
+Only the development-split files are here: the test-split material of these runs (evaluation subsets, model outputs, prompts, reports, and results) was removed from the current files on 5 October 2026. It remains in the git history, which is why the test gold of suite 1.0 has been public since 27 July 2026 ([../../CHANGELOG.md](../../CHANGELOG.md)).
 
 Re-score from the raw model answers (needs a restored graph, since scoring executes each query):
 
@@ -39,7 +40,7 @@ python ../harness/evaluate_model.py \
 | Kind | commercial frontier model | local open-weight model |
 | Serving | run closed book, schema-only context, no tool or database access | Ollama, `Q4_K_M` quantization |
 | Context | byte-identical per-city schema text from [../../schema/](../../schema/) | the same bytes |
-| Scoring timeout | 20 s per query | 20 s per query |
+| Scoring timeout | 20 s per query | 20 s per query (harness 1.0.1: 60 s) |
 
 Latency is recorded but not comparable between them: the commercial run's timing covers Cypher execution only, the Ollama run's covers inference plus execution.
 
@@ -55,7 +56,7 @@ The baselines were evaluated on **523 question instances per model** (392 develo
 | New York | 49 (39 / 10) | 18 (14 / 4) |
 | Tokyo | 77 (67 / 10) | 26 (24 / 2) |
 
-The evaluated sets are in `eval_subsets/` (gold withheld on held-out qids, as everywhere in this repository). 81 of the 84 templates are covered.
+The evaluated development sets are in `eval_subsets/`; the test sets were removed on 5 October 2026 (see above). 81 of the 84 templates are covered.
 
 Two filters produced these sets, both stated so the numbers are not over-read:
 
@@ -88,12 +89,12 @@ One JSON object per question:
 | `error` | why the query did not execute, when it did not |
 | `latency_s` | see the caveat above |
 
-No results file contains a gold query or a gold answer, so these files are safe to redistribute even for held-out questions.
+No results file contains a gold query or a gold answer.
 
 ## Per-question diagnosis
 
-The `reports/*.md` files carry the scored summary per run, including the per-category breakdown. The recurring failure causes, established by diffing model against gold query by query rather than assumed, are listed in [../README.md](../README.md). Two of them are template-design findings rather than model errors and are recorded as such: an output-shape ambiguity on coverage-share questions, and a window-scoping ambiguity on isolation questions that recurs across cities.
+The `reports/*.md` files carry the scored summary per run, including the per-category breakdown. The recurring, cross-city failure causes in these runs, diagnosed per question rather than assumed, were: a missing deterministic tie-break on ranked answers; reading a mirrored `osm_*` scalar instead of traversing the `ENRICHED_BY` edge (or the reverse, where gold deliberately uses the mirror because edge-level aggregation overcounts multi-edge buildings by 1.76 to 2.19 times on Tokyo); missing rounding to the gold's precision; an unbounded cross-join where the gold pre-filters spatially; window-scoping ambiguity on isolation questions; and returning extra columns. Read the first with care: the July scorer compared ranked answers with the stored, order-insensitive gold, so a correct ranked answer matched only by coincidence (0 of 62 ranked questions scored correct for either model; fixed in harness 1.0.1). Two of them are template-design findings rather than model errors and are recorded as such: an output-shape ambiguity on coverage-share questions, and a window-scoping ambiguity on isolation questions that recurs across cities.
 
 ## Adding a run
 
-Community results are welcome. Open a pull request adding `baselines/community/<model>_<city>_<split>.jsonl` plus a short note on the serving setup and the context given to the model, or send the files by email for held-out test scoring. State clearly if the model received anything beyond the schema text: that is a different experiment, not a comparable number.
+Community results are welcome. Open a pull request adding `baselines/community/<model>_<city>_<split>.jsonl` plus a short note on the serving setup and the context given to the model, or send the files by email for held-out test scoring. State clearly if the model received anything beyond the schema text: that is a different experiment, not a comparable number. Results are listed under the [reporting rules](../../README.md#reporting-results); for numbers comparable to the reference results, run the [evaluation kit](../eval_kit/).
