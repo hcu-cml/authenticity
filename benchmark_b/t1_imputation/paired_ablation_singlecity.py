@@ -9,7 +9,7 @@ reference (the one the review cites).
 
   Delta_conf = aware_full - aware_noconf   isolates confidence weighting (same arch, same typing).
 Prediction if the paper's story holds: Delta_conf ~ 0 here (in-distribution) and > 0 cross-city
-(crosscity_paired.py). Pair the resulting aware_noconf against the agnostic column already produced
+(experiments/code/b1_crosscity_ablation.py). Pair the resulting aware_noconf against the agnostic column already produced
 by paired_singlecity.py (same seeds -> same splits) to read off the source-typing effect too.
 """
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))

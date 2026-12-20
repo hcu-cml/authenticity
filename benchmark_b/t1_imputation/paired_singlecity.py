@@ -3,7 +3,7 @@
 Bumps single-city seeds from 3 -> 10 and RETAINS per-seed metrics so we can run the rigorous
 in-distribution NULL test the review asked for: paired t, Wilcoxon signed-rank, Cohen's d_z, and a
 95% CI on the paired difference. Laptop-only (Hamburg fits 8 GB); the cross-city LOCO version
-(NYC 1M / Tokyo 2M) needs the workstation -> crosscity_paired.py.
+(NYC 1M / Tokyo 2M) needs the workstation -> experiments/code/b1_crosscity_ablation.py.
 
 Each task compares, per seed, agnostic 'gnn' (GraphSAGE, use_prov=False) vs aware 'gnn_aware'
 (use_prov=True). Pairing is valid because for a given seed s both methods use the SAME split
