@@ -18,8 +18,8 @@ Not changed: the prompt, the schemas, the development and test questions, `evalu
 
 | File | Contents |
 |---|---|
-| `data/questions/freeform.jsonl` | the public free-form questions, without gold |
-| its line in `data/MANIFEST.sha256` | the SHA-256 of that file |
+| `data/questions/freeform.jsonl` | the public free-form questions, without gold: a copy of [../../questions/freeform.jsonl](../../questions/freeform.jsonl), made with the other question files ([../README.md](../README.md), "Before the first run") |
+| its line in `data/MANIFEST.sha256` | the SHA-256 of that file; shipped |
 | `<city>_freeform_private_gold.jsonl` in `$AUTHENTICITY_PRIVATE_DIR` | the held-out gold; never inside the kit |
 
 A free-form record has the fields of a test record plus `ranked` (true when the order of the rows is part of the answer), `writer` (an anonymous id) and `source` (`freeform`). There is no template: `template_id` is the id of the written question. A question that names no place may be asked in several cities; it then has one record per city, with `qid` `<id>_<city>` and the same `template_id`. Otherwise `qid` equals `template_id`.

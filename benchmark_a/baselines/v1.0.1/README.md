@@ -101,7 +101,7 @@ The gap between the two groups stays at 15 to 23 points: feedback mainly improve
 
 ## Free-form split
 
-Ninety-one questions written in their own words by six people who were not involved in template design, run under the same protocol in December 2026. Execution accuracy falls to 7.5 to 20.0 % (mean over writers 5.8 to 17.0 %). Tables: [freeform.md](freeform.md); how the split is run: [../../eval_kit/docs/FREEFORM.md](../../eval_kit/docs/FREEFORM.md).
+Ninety-one questions written in their own words by six people who were not involved in template design, run under the same protocol in December 2026. Execution accuracy falls to 7.5 to 20.0 % (mean over writers 5.8 to 17.0 %). Tables: [freeform.md](freeform.md); the questions, without gold: [../../questions/freeform.jsonl](../../questions/freeform.jsonl); how the split is run: [../../eval_kit/docs/FREEFORM.md](../../eval_kit/docs/FREEFORM.md).
 
 ## What is not here yet
 

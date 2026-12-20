@@ -21,7 +21,7 @@ The kit expects all benchmark-defining files under `data/`. Two ship here; copy 
 ```bash
 cd benchmark_a/eval_kit
 mkdir -p data/questions data/schema data/counts
-cp ../questions/dev.jsonl ../questions/test.jsonl data/questions/
+cp ../questions/dev.jsonl ../questions/test.jsonl ../questions/freeform.jsonl data/questions/
 cp ../../schema/*.txt data/schema/
 cp ../../dumps/counts/*_counts.txt data/counts/
 (cd data && sha256sum -c MANIFEST.sha256)
@@ -29,7 +29,7 @@ cp ../../dumps/counts/*_counts.txt data/counts/
 
 Then place the two plugin JARs named in `neo4j/plugins/SHA256SUMS` into `neo4j/plugins/`.
 
-Scoring the held-out test split needs its gold, which is not public. The kit reads it from the directory named by `AUTHENTICITY_PRIVATE_DIR` and never writes gold into its outputs.
+Scoring the held-out test and free-form splits needs their gold, which is not public. The kit reads it from the directory named by `AUTHENTICITY_PRIVATE_DIR` and never writes gold into its outputs.
 
 ## Running
 
@@ -51,7 +51,7 @@ bash scripts/generate_all.sh must api       # API models
 bash scripts/score_all.sh                   # per city: start, verify, gold replay, score every model
 ```
 
-Scoring ends with the context audit and the report under `runs/_report/`. The execution-feedback track runs with `bash scripts/ef_all.sh` after the single-call run. The free-form split runs with `bash scripts/freeform_all.sh` ([docs/FREEFORM.md](docs/FREEFORM.md)); it needs `data/questions/freeform.jsonl` and the free-form gold in `AUTHENTICITY_PRIVATE_DIR`.
+Scoring ends with the context audit and the report under `runs/_report/`. The execution-feedback track runs with `bash scripts/ef_all.sh` after the single-call run. The free-form split runs with `bash scripts/freeform_all.sh` ([docs/FREEFORM.md](docs/FREEFORM.md)); scoring it needs the free-form gold in `AUTHENTICITY_PRIVATE_DIR`.
 
 **The paper's tables.** `report.py` leaves the three held-out templates whose pre-release gold is public (`LEAKED_TEST_TEMPLATES` in `harness/common.py`) out of its headline test columns and intervals, and shows them only in the column `test EX (incl. leaked)`. The paper counts all 322 answerable test questions in every table, with intervals over all 23 answerable test templates. `python harness/report_all_templates.py` runs `report.py` unchanged with that set emptied and writes the paper's tables to `runs/_report_all_templates/`, including the gap between common Cypher skills and the benchmark-specific categories; set `AUTHENTICITY_RUNS_DIR=runs_ef AUTHENTICITY_CONFIG_DIR=config_ef` for the execution-feedback track. `python harness/paired_bootstrap.py` compares every model with Claude Sonnet 5 by a paired bootstrap over templates (the paper's significance statement), from the score files alone.
 

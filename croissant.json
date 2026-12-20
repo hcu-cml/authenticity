@@ -154,6 +154,17 @@
       "encodingFormat": "application/jsonlines"
     },
     {
+      "@type": "cr:FileObject",
+      "@id": "questions-freeform",
+      "name": "questions-freeform",
+      "description": "Free-form split of Benchmark A: 91 questions (80 answerable, 11 infeasible) written in their own words by six people not involved in template design, questions only; the gold is held out. Fields of the test split plus ranked (row order is part of the answer), writer (an anonymous id) and source (freeform). A question asked in several cities has one record per city.",
+      "containedIn": {
+        "@id": "github-repository"
+      },
+      "contentUrl": "benchmark_a/questions/freeform.jsonl",
+      "encodingFormat": "application/jsonlines"
+    },
+    {
       "@type": "cr:FileSet",
       "@id": "baseline-results",
       "name": "baseline-results",

@@ -30,6 +30,7 @@ benchmark_a/
 ├── questions/
 │   ├── dev.jsonl                 1,024 development questions, WITH gold Cypher and gold answers
 │   ├── test.jsonl                  370 held-out questions, text only (gold withheld; see the exposure note below)
+│   ├── freeform.jsonl               91 free-form questions, text only (gold held out; eval_kit/docs/FREEFORM.md)
 │   ├── per_city/<city>_{dev,test}.jsonl   the same, split by city
 │   └── split_assignment.json     which template went to which split, and why
 ├── template_inventory.{md,csv}   generated; every template with its category, split, cities, gold state
@@ -61,6 +62,7 @@ benchmark_a/
 | `dataset` | which city graph this instance belongs to |
 | `allow_empty` | whether an empty result is a legitimate gold answer |
 | `verified` | passed gates G1 to G4 against the released graph |
+| `ranked`, `writer`, `source` | free-form records only: row order is part of the answer; the writer's anonymous id; `freeform` |
 
 Difficulty distribution over the 1,394 instances: 47 at level 1, 272 at 2, 714 at 3, 247 at 4, 114 at 5. Per-city: Hamburg 346, Helsinki 319, Tokyo 291, Zurich 259, New York 179.
 
