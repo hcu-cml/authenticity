@@ -36,7 +36,7 @@ Nodes are urban entities and their geometry: buildings, building parts, boundary
 | `ENRICHED_BY` edges | 373,211 | 3,011 | 100,312 | 1,078,893 | 1,390,723 | 2,946,150 |
 | `HAS_POI` edges | 22,219 | 1,797 | 13,587 | 52,449 | 91,487 | 181,539 |
 
-Node property records total 998.88 M and relationship property records 185.01 M (1.18 B properties). Buildings per city range from 2,980 (Helsinki, an inner-city core release) to 2,005,762 (Tokyo, 23 special wards).
+Node property records total 998.88 M and relationship property records 185.01 M (1.18 B properties). Buildings per city range from 2,980 (Helsinki, a single-district release, Kalasatama) to 2,005,762 (Tokyo, 23 special wards).
 
 **Does the dataset contain all possible instances or is it a sample?**
 It contains every building of each source's released extent, not a sample. What each source chooses to publish differs by more than an order of magnitude in area (Helsinki's 14 km² core against Hamburg's 7,117 km² federal-state bounding box), which is a property of the release boundaries, not of our selection. Tokyo is restricted to the PLATEAU B-core module set (`bldg`, `tran`, `brid`, `frn`, `veg`, `wtr`); land use, terrain, underground, and the PLATEAU ADE extensions are excluded by design as disproportionate in scale relative to their benchmark value.

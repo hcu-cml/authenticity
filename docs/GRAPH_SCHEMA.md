@@ -20,7 +20,7 @@ The graph is a Neo4j labeled property graph. Three things distinguish it from a 
 | `BuildingPart` | a recursive `bldg:BuildingPart`, reached by `HAS_BUILDING_PART`; deliberately **not** labeled `Building`, so it stays out of building counts and the R-tree | Zurich only (12.0 k) |
 | `CityObject` | umbrella label on every non-building module, alongside its module label | Helsinki (bridges), Tokyo |
 | `Bridge`, `Road`, `WaterBody`, `CityFurniture`, `SolitaryVegetationObject`, `PlantCover`, `CityObjectGroup`, `LandUse`, `Tunnel` | module labels | per city; Tokyo has the widest set |
-| `Room`, `BuildingInstallation`, `BuildingFurniture`, `Opening`, `NestedFeature` | interior and LoD3/LoD4 structure | Hamburg (openings), Tokyo (1 room) |
+| `Room`, `BuildingInstallation`, `BuildingFurniture`, `Opening`, `NestedFeature` | interior and LoD3/LoD4 structure | Hamburg (499 openings), Tokyo (37.1 k installations, 7.0 k openings, 2.2 k nested features, 1 room) |
 | `BuildingFunction`, `RoofType` | classifier hub nodes shared by many buildings | Hamburg (138 hubs), Helsinki (39); **absent in Zurich, New York, Tokyo** |
 | `District`, `City`, `Dataset` | containers; `Dataset` holds the CRS, source CRS, and bounding box | all cities |
 

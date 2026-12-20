@@ -8,7 +8,7 @@ Stated plainly, because a benchmark is only useful if its boundaries are known. 
 
 **Uneven attribute coverage across cities, by source design.** Roof type exists in two of five cities, cadastral building function in one, storey counts in three. New York's source model carries no authoritative height at all. A result reported only on the best-covered city would misrepresent the corpus, which is why per-city numbers are released rather than a single average.
 
-**Release extents differ by more than an order of magnitude.** Helsinki is an inner-city core (14 km², 2,980 buildings); Hamburg's bounding box spans a federal state (7,117 km²); Zurich is a canton-wide tile scatter. Cross-city comparisons of absolute counts compare release boundaries as much as cities.
+**Release extents differ by more than an order of magnitude.** Helsinki is a single-district release (Kalasatama; 14 km² bounding box, 2,980 buildings); Hamburg's bounding box spans a federal state (7,117 km²); Zurich is a canton-wide tile scatter. Cross-city comparisons of absolute counts compare release boundaries as much as cities.
 
 **Source vintages span 2016 to 2025 and are not harmonized.** Each city's graph reflects its own source date. Comparing building stock across cities compares differently dated snapshots.
 
@@ -52,7 +52,7 @@ Stated plainly, because a benchmark is only useful if its boundaries are known. 
 
 ## Engineering limitations
 
-**Restoring the large graphs needs real hardware.** Tokyo's store is 99 GiB and wants a generous Neo4j page cache. Hamburg is the smallest full-stack city and the right place to start. Sizing guidance is in [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
+**Restoring the large graphs needs real hardware.** Tokyo's store is 99 GiB and wants a generous Neo4j page cache. Hamburg, the only city with all four provenance layers, is the right place to start; Helsinki is the quickest restore. Sizing guidance is in [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
 **Neo4j version coupling.** The dumps are written by Neo4j 2025.10.1 and load only into that version or newer. Spatial questions additionally require the Neo4j Spatial plugin; without it the R-tree procedures are unavailable and the spatial category cannot be evaluated.
 

@@ -23,7 +23,7 @@ Because there are no human data subjects, the datasheet questions on informed co
 
 **Geographic bias.** Five cities, all in high-income economies with well-funded mapping agencies, chosen because they publish open 3D city models. Regions without such publication are absent, which biases the corpus toward places with strong cadastral infrastructure. Conclusions about "cities" in general do not follow from it.
 
-**Crowd-sourcing bias.** OpenStreetMap coverage and detail follow contributor density, which correlates with city centres, wealth, and community activity. The share of OSM features that match an authoritative building ranges from 5.5 % (Zurich) to 43.9 % (New York); the unmatched remainder is kept as net-new knowledge with an explicit reason, not discarded. Any analysis using OSM completeness as a signal is partly measuring where mappers are active.
+**Crowd-sourcing bias.** OpenStreetMap coverage and detail follow contributor density, which correlates with city centres, wealth, and community activity. The share of OSM features matched to an authoritative city object ranges from 5.5 % (Zurich) to 43.9 % (New York); the unmatched remainder is kept as net-new knowledge with an explicit reason, not discarded. Any analysis using OSM completeness as a signal is partly measuring where mappers are active.
 
 **Prediction bias.** The roof-material classifier inherits the biases of its training imagery and of the OpenStreetMap labels it was trained on, which are themselves unevenly distributed. Its per-material pixel coverage is released as a confidence signal so that low-confidence predictions can be filtered rather than trusted uniformly.
 
