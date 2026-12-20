@@ -1,0 +1,11 @@
+# Benchmark-defining files are pinned by SHA-256 in benchmark_a/eval_kit/data/MANIFEST.sha256.
+# Never convert their line endings: the hashes, and the prompts built from these files,
+# depend on the exact bytes.
+benchmark_a/questions/**        -text
+benchmark_a/eval_kit/data/**    -text
+schema/*.txt                    -text
+dumps/counts/*.txt              -text
+
+# Scripts must keep LF line endings to run under bash, also after a checkout on Windows.
+*.sh        text eol=lf
+Makefile    text eol=lf

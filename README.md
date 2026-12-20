@@ -80,12 +80,14 @@ A labeled property graph in Neo4j. Core node labels: `Dataset`, `City`, `Distric
 
 **1,394 questions, 84 schema-grounded templates, nine categories, five cities, three languages.** Split by template into a public **development set** (1,024 questions, gold Cypher and materialized gold answers included) and a **held-out test set** (370 questions, 25 unseen templates, gold not in the release files). The test gold of suite 1.0 has been public since 27 July 2026: it was removed from the current files on 5 October 2026 but remains in the git history. The next suite version replaces the test split and keeps its gold private. Five categories are distinctive contributions: **spatial** (window, proximity, nearest neighbor, 3D structure, density), **cross-source** (authoritative against crowd-sourced agreement, and what the crowd layer reports where the authoritative source is silent), **provenance-filtered** (source and confidence constraints, including traps), **coverage-aware** (aggregates meaningful only over the covered subset), and **infeasible** (guard-verified questions with no valid answer). Feasibility is a property of the data, so the same template can flip category across cities.
 
-Every question passed a five-stage machine gate (executes, deterministic across three runs, non-empty unless permitted, guard-verified for infeasible, re-materialized on every rebuild), and 282 questions (20.2 %) were additionally reviewed by the authors. Reference results are cached in full: generated Cypher, per-question outcomes, exact prompts, and raw model responses.
+Every question passed a five-stage machine gate (executes, deterministic across three runs, non-empty unless permitted, guard-verified for infeasible, re-materialized on every rebuild), and 282 questions (20.2 %) were additionally reviewed by the authors. Reference results cover ten models under one single-call protocol ([benchmark_a/PROTOCOL.md](benchmark_a/PROTOCOL.md)): five open-weight models (Qwen2.5-Coder 14B and 32B, gpt-oss 20B and 120B, Qwen3.8 27B) and five commercial ones (Claude Sonnet 5, Fable 5.1 and Opus 5.5, GPT-6.1 Sol, GPT-6 Astra). Each model answers all 1,394 questions, one stateless call per question, with the same prompt, city schema and question.
 
-- **Claude Sonnet 5** (commercial frontier model, closed-book, schema only): 54 to 69 % execution accuracy across the five cities. Nearly all remaining mass is *executed-but-wrong*, that is semantic rather than syntax failure.
-- **qwen2.5-coder:7b** (local open-weight, Ollama Q4_K_M): 6 to 19 % execution accuracy, dominated by *errored* queries, largely hallucinated PostGIS `ST_*` functions in spatial tasks. It never abstains on an unanswerable question, so its infeasibility recall is 0 and its F1 undefined.
+- **No model exceeds 55.6 % execution accuracy on the held-out test questions**; the best open-weight model reaches 50.6 %.
+- Commercial models rarely produce a query that fails to execute (0.0 to 5.6 % of the test questions), so nearly all of their errors are *executed-but-wrong*, that is semantic rather than syntax failure. Open-weight models still lose 3.7 to 30.1 % to execution errors.
+- Every model scores 15 to 24 points lower on the benchmark-specific categories (spatial, cross-source, provenance, coverage-aware, LoD3) than on common Cypher skills (aggregation, filtering, multi-hop).
+- A separate execution-feedback track, with up to three retries given only the database error message, fixes 402 answers and breaks none, yet leaves that gap at 15 to 23 points: feedback repairs the Cypher interface, not the reasoning the benchmark targets.
 
-Even a strong commercial model leaves substantial headroom, concentrated in the provenance, coverage, and infeasibility categories. Details, file layout, scoring rules, and how to submit a run: [benchmark_a/README.md](benchmark_a/README.md).
+Full tables: [benchmark_a/baselines/v1.0.1/](benchmark_a/baselines/v1.0.1/). The July reference runs (two models, earlier protocol) remain in [benchmark_a/baselines/](benchmark_a/baselines/) and are superseded. Details, file layout, scoring rules, and how to submit a run: [benchmark_a/README.md](benchmark_a/README.md).
 
 ### Task Family B: graph representation learning
 
@@ -134,8 +136,8 @@ authenticity/
 ├── docker/                    Neo4j 2025.10.1 service matching the dumps
 ├── dumps/                     how to fetch the graphs + per-city count manifests
 ├── schema/                    per-city schema text given to the models
-├── benchmark_a/               NL-to-Cypher: questions, splits, harness,
-│                              verification reports, cached baselines
+├── benchmark_a/               NL-to-Cypher: questions, splits, harness, protocol,
+│                              evaluation kit, verification reports, baselines
 ├── benchmark_b/               representation learning: tasks, protocols, splits
 ├── quality/                   per-city verification and anomaly reports
 ├── stats/                     per-city content metrics (machine-readable)

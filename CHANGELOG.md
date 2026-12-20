@@ -44,6 +44,26 @@ Recorded because it affects how the numbers should be read.
 
 ---
 
+## Evaluation harness 1.0.1 (2026-10-05)
+
+Graphs and question suite are unchanged: the same five dumps and the same 1,394 questions with the same gold. What changed is how answers are generated and scored, so results under harness 1.0.1 must not be mixed with the July reference runs. The full protocol is in [benchmark_a/PROTOCOL.md](benchmark_a/PROTOCOL.md), the code in [benchmark_a/eval_kit/](benchmark_a/eval_kit/).
+
+| Change | Why |
+| --- | --- |
+| Reference runs cover all 1,394 questions | The July runs used 523 instances per model, one phrasing per template per city, drawn before the spatial gold correction of 2026-07-23. |
+| Prompt v1.0.1: the radius rule teaches `spatial.intersects` on a metre box plus `point.distance` on `location` | Prompt v1.0.0 taught `spatial.withinDistance` with a kilometre radius, which returns about zero rows on the metric `features` layer; this is the defect the spatial gold correction removed from the gold queries. |
+| Explicit 32,768-token context for locally served models | Without it the server fell back to a 4,096-token default and silently cut the prompt, dropping the rules. The July open-weight baseline ran this way. |
+| Ranked templates are compared in the gold query's own row order | The stored gold is order-insensitive, but ranked answers were compared as sequences, so correct top-k answers failed (0 of 62 ranked questions correct for both July baselines). |
+| One question per call for every model | The July commercial run answered batches of about 25 questions in one context. |
+| Query timeout 60 s (was 20 s) | The slowest gold query takes 22 s. |
+| Neo4j read-only during scoring | Model-generated writes cannot change the graph for later models. |
+
+**Reference results.** Ten models, five open-weight and five commercial, under the single-call protocol: [benchmark_a/baselines/v1.0.1/](benchmark_a/baselines/v1.0.1/). No model exceeds 55.6 % execution accuracy on the held-out test questions.
+
+**Execution-feedback track** (2026-10-07). A separate track with up to three retries per question, each given only the database error message. It fixes 402 answers and breaks none; tables in the same folder.
+
+---
+
 ## License statement of the dumps (November 2026)
 
 No data changed. This repository now states the license of the dumps the way the Zenodo record does: CC BY 4.0, with the OpenStreetMap-derived content under ODbL 1.0 and each source layer under its provider's license. Before, it described the dumps as ODbL 1.0 as a whole. Full terms: [DATA_LICENSES.md](DATA_LICENSES.md).

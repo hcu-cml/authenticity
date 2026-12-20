@@ -1,5 +1,7 @@
 # Cached baseline runs
 
+> **Superseded.** The runs in this folder are the July 2026 reference runs: two models, 523 question instances per model, earlier prompt and scoring. The current reference results, ten models on all 1,394 questions under harness 1.0.1, are in [v1.0.1/](v1.0.1/); what changed and why is in [../../CHANGELOG.md](../../CHANGELOG.md). Do not mix numbers from the two.
+
 Everything from the two reference evaluations is here, so their scores can be recomputed, audited, and diagnosed per question without running any model.
 
 ```text

@@ -1,0 +1,19 @@
+{
+  "prompt_version": "1.0.1",
+  "query_timeout_s": 60,
+  "gold_replay_timeout_s": 300,
+  "api_max_tokens": 16000,
+  "api_workers": 4,
+  "anthropic_prompt_cache": true,
+  "ollama": {
+    "num_ctx": 32768,
+    "temperature": 0,
+    "num_predict": 4096,
+    "keep_alive": "30m"
+  },
+  "neo4j": {
+    "heap": "8g",
+    "pagecache": "20g",
+    "read_only": true
+  }
+}
