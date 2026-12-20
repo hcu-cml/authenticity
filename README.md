@@ -158,7 +158,7 @@ The question suite is machine-generated from schema-grounded templates whose slo
 ## Licenses in short
 
 - **Graph dumps (the data):** CC BY 4.0, the license of the Zenodo record. The OpenStreetMap-derived content in them (the OSM feature nodes, the `osm_*` properties, and the correspondence edges) is not relicensed and remains under ODbL 1.0. Attribution to OpenStreetMap **and** to the respective authoritative provider is required for any use or redistribution.
-- **Source layers:** each retains its own license: Hamburg dl-de/by-2-0, Helsinki CC BY 4.0, Zurich swisstopo open government data terms, New York NYC OpenData terms, Tokyo PLATEAU Public Data License 1.0.
+- **Source layers:** each retains its own license: Hamburg dl-de/by-2-0, Helsinki CC BY 4.0, Zurich swisstopo open government data terms, New York NYC Open Data Terms of Use, Tokyo Public Data License (PDL) 1.0.
 - **Our annotations, question suite, and documentation:** CC BY 4.0 ([LICENSE](LICENSE)).
 - **Code in this repository:** MIT ([LICENSE-CODE](LICENSE-CODE)).
 

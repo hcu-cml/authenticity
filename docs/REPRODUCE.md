@@ -163,7 +163,7 @@ docker compose exec neo4j neo4j-admin database dump neo4j --to-path=/backups
 
 | City | CityGML input | `--dataset-name` | `--target-crs` | OSM extract | Extra stages |
 | --- | --- | --- | --- | --- | --- |
-| Hamburg | one merged `.gml` (6.4 GB) | (single file) | none | `hamburg-260629.osm.pbf` | roof materials, LoD3 |
+| Hamburg | one merged CityGML 2.0 `.gml` (6.4 GB; LGV's CityGML 1.0 tiles merged via 3DCityDB) | (single file) | none | `hamburg-260629.osm.pbf` | roof materials, LoD3 |
 | Helsinki | one `.gml` | (single file) | none | `finland-260704.osm.pbf` | none |
 | Zurich | 78 tiles (13 GB) | `zurich` | none | `switzerland-260704.osm.pbf` | none |
 | New York | 20 tiles (13 GB), 14 upgraded from CityGML 1.0 | `nyc` | `EPSG:32618` | `new-york-260703.osm.pbf` | none |
