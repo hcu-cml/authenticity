@@ -68,5 +68,5 @@ Not commitments with dates, but the direction, so that consumers can judge stabi
 
 - Further cities, prioritizing regions with different cadastral traditions.
 - A sensed layer (street-level or LiDAR-derived) as inference data becomes available, following the same provenance contract: own node label, own R-tree layer, namespaced scalars, confidence on every derived fact.
-- Additional registry and socio-economic layers, which would add real-valued targets to the representation-learning family and would flip some currently infeasible questions to feasible. Any such addition re-runs the guard queries (gate G6), because an infeasible question is only infeasible with respect to a specific graph version.
+- Additional registry and socio-economic layers, which would add real-valued targets to the representation-learning family and would flip some currently infeasible questions to feasible. Any such addition re-runs the guard queries (gate G4), because an infeasible question is only infeasible with respect to a specific graph version.
 - Gold queries for a relational backend, which would let the same questions be posed over a table-based CityGML store. Out of scope in v1.0 by design: the benchmark's cross-source, provenance, and coverage categories read fusion structures that a relational CityGML schema has no column for.
