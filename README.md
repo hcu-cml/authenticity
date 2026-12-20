@@ -78,7 +78,7 @@ A labeled property graph in Neo4j. Core node labels: `Dataset`, `City`, `Distric
 
 ### Task Family A: natural-language to Cypher
 
-**1,394 questions, 84 schema-grounded templates, nine categories, five cities, three languages.** Split by template into a public **development set** (1,024 questions, gold Cypher and materialized gold answers included) and a **held-out test set** (370 questions, 25 unseen templates, gold withheld). Five categories are distinctive contributions: **spatial** (window, proximity, nearest neighbor, 3D structure, density), **cross-source** (authoritative against crowd-sourced agreement, and what the crowd layer reports where the authoritative source is silent), **provenance-filtered** (source and confidence constraints, including traps), **coverage-aware** (aggregates meaningful only over the covered subset), and **infeasible** (guard-verified questions with no valid answer). Feasibility is a property of the data, so the same template can flip category across cities.
+**1,394 questions, 84 schema-grounded templates, nine categories, five cities, three languages.** Split by template into a public **development set** (1,024 questions, gold Cypher and materialized gold answers included) and a **held-out test set** (370 questions, 25 unseen templates, gold not in the release files). The test gold of suite 1.0 has been public since 27 July 2026: it was removed from the current files on 5 October 2026 but remains in the git history. The next suite version replaces the test split and keeps its gold private. Five categories are distinctive contributions: **spatial** (window, proximity, nearest neighbor, 3D structure, density), **cross-source** (authoritative against crowd-sourced agreement, and what the crowd layer reports where the authoritative source is silent), **provenance-filtered** (source and confidence constraints, including traps), **coverage-aware** (aggregates meaningful only over the covered subset), and **infeasible** (guard-verified questions with no valid answer). Feasibility is a property of the data, so the same template can flip category across cities.
 
 Every question passed a five-stage machine gate (executes, deterministic across three runs, non-empty unless permitted, guard-verified for infeasible, re-materialized on every rebuild), and 282 questions (20.2 %) were additionally reviewed by the authors. Reference results are cached in full: generated Cypher, per-question outcomes, exact prompts, and raw model responses.
 
@@ -143,7 +143,7 @@ authenticity/
                                cross-source conflict analysis
 ```
 
-Files under `benchmark_a/`, `quality/`, `stats/`, `schema/`, and `dumps/counts/` are staged from the construction repository by a script, so the release can be rebuilt after any pipeline re-run rather than hand-curated. That script also enforces the two release invariants: no held-out gold and no credentials or local paths leave the source repo.
+Files under `benchmark_a/`, `quality/`, `stats/`, `schema/`, and `dumps/counts/` are staged from the construction repository by a script, so the release can be rebuilt after any pipeline re-run rather than hand-curated. That script also enforces the two release invariants: no held-out gold and no credentials or local paths leave the source repo. The first has held since 5 October 2026; the July pre-release still contained the suite-1.0 test gold, which therefore remains in the git history (see [CHANGELOG.md](CHANGELOG.md)).
 
 ---
 
