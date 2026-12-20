@@ -34,7 +34,7 @@ The layers are deliberately *not* uniform in coverage. That is a feature: it pro
 
 ## Cross-source correspondence, kept rather than collapsed
 
-Matching OSM footprints to authoritative footprints is not a bijection. One authoritative building can overlap several OSM ways, one OSM way can span several buildings, and clusters can be entangled in both directions. The pipeline builds an overlap graph over footprint pairs whose overlap exceeds a threshold τ, takes its connected components, and labels each resulting correspondence with its case:
+Matching OSM footprints to authoritative footprints is not a bijection. One authoritative building can overlap several OSM ways, one OSM way can span several buildings, and clusters can be entangled in both directions. The pipeline builds an overlap graph over footprint pairs whose overlap coefficient, area(A∩B) / min(area(A), area(B)), is at least τ, takes its connected components, and labels each resulting correspondence with its case:
 
 | Case | Meaning |
 | --- | --- |
@@ -54,7 +54,7 @@ RETURN count(*) AS strong_correspondences;
 
 **Attribution rule.** Only the primary match propagates scalars onto the authoritative node, under `osm_*`. Secondary matches keep their values on their own `OsmFeature`. This avoids the ambiguity of writing two different OSM heights onto one building while still keeping both reachable.
 
-**Threshold choice.** τ = 0.3, selected by sweeping τ over [0.1, 0.7] and tracking the mean Jaccard of primary matches (a precision proxy) against the number of enriched buildings (a recall proxy). The mean primary-match Jaccard stays flat at 0.775 across the sweep, which says τ only moves marginal edges: lower values admit low-Jaccard slivers that spuriously connect components and inflate the `n:m` case, higher values drop valid partial correspondences. τ = 0.3 gives near-maximal enrichment at unchanged correspondence quality. Because each edge stores its own Jaccard, this choice is revisable by any consumer.
+**Threshold choice.** τ = 0.3. No city-scale ground truth for CityGML–OSM correspondences exists, so τ was chosen by a sweep over τ = 0.01 and 0.05 to 0.95 (step 0.05) on all 3.6 M buildings of the five cities. The sweep tracks the mean Jaccard index of primary matches (a precision proxy) and the share of enriched buildings (a recall proxy). For τ in [0.1, 0.7], the precision proxy varies by at most 0.02 per city (Hamburg 0.79 to 0.80), and τ = 0.3 keeps at least 97.5 % of the buildings enriched at τ = 0.1 in every city. Below 0.3, the extra matches are mostly thin overlaps with a neighbouring building's outline (92 % in Hamburg); above 0.5, valid matches with misaligned edges are lost. τ = 0.3 is the most inclusive value outside the thin-overlap range. Because each edge stores its own Jaccard, any consumer can rethreshold or reweight. The per-city sweeps and the cross-city summary are in [`../quality/`](../quality/README.md).
 
 **Unmatched OSM features are kept.** 6.67 M of 9.49 M OSM features (70.3 %) match no authoritative object, and they remain as spatially indexed standalone nodes with `matched=false` and an explicit `unmatched_reason`. Most are kinds the authoritative model has no counterpart for (roads, land use, water, street furniture); the rest are points inside no footprint or polygons overlapping no footprint. They are net-new knowledge, and treating them as failures would discard the majority of what the crowd layer contributes.
 
