@@ -39,8 +39,8 @@ Matching OSM footprints to authoritative footprints is not a bijection. One auth
 | Case | Meaning |
 | --- | --- |
 | `1:1` | one building, one OSM feature |
-| `1:n` | one building overlapping several OSM features |
-| `n:1` | several buildings under one OSM feature (a terrace under a single OSM way, for example) |
+| `1:n` | one OSM feature covering several buildings (a terrace under a single OSM way, for example) |
+| `n:1` | one building overlapping several OSM features |
 | `n:m` | an entangled cluster; the genuinely ambiguous case |
 
 Every pair in a component becomes an `ENRICHED_BY` edge carrying `overlap_ratio`, `jaccard`, `intersection_area`, `match_type`, and `is_primary`. Nothing is thrown away and nothing is merged, so a consumer can rethreshold or reweight without redoing the alignment:

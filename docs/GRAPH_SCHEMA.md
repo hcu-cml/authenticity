@@ -116,7 +116,7 @@ These are copied from the **primary** match only. Values from secondary matches 
 
 ## Query rules that are easy to get wrong
 
-**Filter to primary matches unless you mean otherwise.** `MATCH (b:Building)-[:ENRICHED_BY]->(o)` yields several rows for buildings in a 1:n or n:m case. Aggregating over edges overcounts such buildings (by 1.76 to 2.19 times on Tokyo). Either add `{is_primary: true}` or aggregate over the mirrored `osm_*` scalar on the building, which is already deduplicated.
+**Filter to primary matches unless you mean otherwise.** `MATCH (b:Building)-[:ENRICHED_BY]->(o)` yields several rows for buildings in an n:1 or n:m case. Aggregating over edges overcounts such buildings (by 1.76 to 2.19 times on Tokyo). Either add `{is_primary: true}` or aggregate over the mirrored `osm_*` scalar on the building, which is already deduplicated.
 
 **The R-tree layers are Cartesian metres.** `spatial.withinDistance(layer, point, d)` treats `d` as kilometres against a geographic layer, so on these layers it silently under-selects. Use a metre-sized window with `spatial.intersects` and then an exact `point.distance(...) <= r` recheck, or a plain top-k over `point.distance` for nearest-neighbor questions. Every proximity gold query in the benchmark uses one of those two idioms.
 
