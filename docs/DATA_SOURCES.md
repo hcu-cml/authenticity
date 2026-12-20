@@ -57,10 +57,13 @@ Fusion outcome per city:
 | --- | --: | --: | --: | --: | --: | --: |
 | Matched to a city object | 356.7 k (30.0 %) | 4,281 (7.7 %) | 102.8 k (5.5 %) | 1.12 M (43.9 %) | 1.24 M (32.3 %) | 2.82 M (29.7 %) |
 | Standalone, net-new | 831.4 k (70.0 %) | 51.6 k (92.3 %) | 1.76 M (94.5 %) | 1.43 M (56.1 %) | 2.60 M (67.7 %) | 6.67 M (70.3 %) |
-| Buildings enriched | 331.3 k (85.3 %) | 2,476 (83.1 %) | 94.0 k (91.5 %) | 1.07 M (98.8 %) | 1.18 M (58.9 %) | 2.68 M (74.8 %) |
+| Buildings matched to an OSM building (the paper's OSM-enrichment share) | 329.6 k (84.9 %) | 2,416 (81.1 %) | 93.7 k (91.2 %) | 1.07 M (98.7 %) | 1.16 M (57.8 %) | 2.65 M (74.1 %) |
+| Buildings with any `ENRICHED_BY` edge (also counts matches to OSM POI polygons) | 331.3 k (85.3 %) | 2,476 (83.1 %) | 94.0 k (91.5 %) | 1.07 M (98.8 %) | 1.18 M (58.9 %) | 2.68 M (74.8 %) |
 | `ENRICHED_BY` edges | 373,211 | 3,011 | 100,312 | 1,078,893 | 1,390,723 | 2,946,150 |
 | `HAS_POI` edges | 22,219 | 1,797 | 13,587 | 52,449 | 91,487 | 181,539 |
 | `osm_*` property records copied | 2.26 M | 15.4 k | 601.5 k | 6.98 M | 5.12 M | 14.97 M |
+
+The first buildings row counts the buildings inside a building-to-building correspondence component (1:1, 1:n, n:1 or n:m), the share reported in the paper's overview table; the second also counts buildings whose only match is an OSM POI polygon, the definition used by the `quality/cross_source_conflict_<city>.md` reports.
 
 Standalone features are kept, not discarded: they are net-new knowledge outside the cadastral layer, each with an explicit `unmatched_reason` (`no_pykci_type` for kinds with no CityGML counterpart such as roads and land use, `no_containing_building` for points outside any footprint, `no_overlap` for polygons overlapping no authoritative footprint). The high standalone share on Zurich and Helsinki reflects release extent: their authoritative models cover a smaller area than the national OSM extract clipped to the same bounding box.
 
