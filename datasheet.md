@@ -159,7 +159,7 @@ Version 1.0.0, 2026-07-27. The graph dumps are released under CC BY 4.0. The Ope
 No restrictions beyond the source licenses above. All five authoritative sources permit redistribution with attribution. No export controls or regulatory restrictions apply.
 
 **Is there a DOI?**
-Yes: [10.5281/zenodo.21547210](https://doi.org/10.5281/zenodo.21547210). This DOI covers all versions and resolves to the latest; version 1.0.0 is [10.5281/zenodo.21547211](https://doi.org/10.5281/zenodo.21547211).
+Yes, two, each covering all versions and resolving to the latest. The graph dumps: [10.5281/zenodo.21547210](https://doi.org/10.5281/zenodo.21547210) (version 1.0.0 is [10.5281/zenodo.21547211](https://doi.org/10.5281/zenodo.21547211)). The question suite, task splits, code, and documentation in this repository: [10.5281/zenodo.25390297](https://doi.org/10.5281/zenodo.25390297).
 
 ---
 

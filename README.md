@@ -168,7 +168,7 @@ Full text, attribution strings, and per-source redistribution notes: [DATA_LICEN
 
 ## Citation
 
-Please cite both the dataset and the paper.
+Please cite the paper, together with the archive you use: the graph dumps (10.5281/zenodo.21547210) or the benchmarks and code (10.5281/zenodo.25390297).
 
 ```bibtex
 @dataset{nguyen_authenticity_data_2026,
@@ -184,17 +184,35 @@ Please cite both the dataset and the paper.
 ```
 
 ```bibtex
-@misc{nguyen_authenticity_2026,
-  title         = {{AuthentiCity}: A Multi-Source Provenance-Aware Knowledge Graph
-                   and Benchmark for 3D City Models},
-  author        = {Huynh Duc An Son Nguyen and Lukas Arzoumanidis and Youness Dehbi},
-  year          = {2026},
-  eprint        = {2607.25243},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.DB},
-  url           = {https://arxiv.org/abs/2607.25243}
+@software{nguyen_authenticity_code_2026,
+  author    = {Nguyen, Huynh Duc An Son and Arzoumanidis, Lukas and Dehbi, Youness},
+  title     = {{AuthentiCity}: Benchmarks, Code, and Documentation},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25390297},
+  url       = {https://doi.org/10.5281/zenodo.25390297}
 }
 ```
+
+```bibtex
+@inproceedings{nguyen_authenticity_2027,
+  title     = {{AuthentiCity}: A Multi-Source Provenance-Aware Knowledge Graph
+               and Benchmark for 3D City Models},
+  author    = {Nguyen, Huynh Duc An Son and Arzoumanidis, Lukas and Dehbi, Youness},
+  booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge
+               Discovery and Data Mining V.1},
+  series    = {KDD '27},
+  year      = {2027},
+  location  = {San Jose, CA, USA},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  isbn      = {979-8-4007-3134-1},
+  doi       = {10.1145/3862868.3871564},
+  url       = {https://doi.org/10.1145/3862868.3871564}
+}
+```
+
+A preprint of the paper is on arXiv: [2607.25243](https://arxiv.org/abs/2607.25243).
 
 The mapping pipeline is described in a companion system paper:
 
