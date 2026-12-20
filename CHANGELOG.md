@@ -44,7 +44,29 @@ Recorded because it affects how the numbers should be read.
 
 ---
 
-## Evaluation harness 1.0.1 (2026-10-05)
+## License statement of the dumps (November 2026)
+
+No data changed. This repository now states the license of the dumps the way the Zenodo record does: CC BY 4.0, with the OpenStreetMap-derived content under ODbL 1.0 and each source layer under its provider's license. Before, it described the dumps as ODbL 1.0 as a whole. Full terms: [DATA_LICENSES.md](DATA_LICENSES.md).
+
+---
+
+## 0.9.0 (2026-12-19)
+
+First release of this repository, and the first one archived on Zenodo. Ships with graphs 1.0.0 (unchanged), question suite 1.0 (no gold answer changed), and harness 1.0.0. Changes since the pre-release:
+
+- **Benchmark B corrected (October 2026).** Review exposed four errors in the July code and results; the code, results, and figures under `benchmark_b/` were replaced. Every affected number is listed in [benchmark_b/README.md](benchmark_b/README.md).
+- **Test-split material removed (5 October 2026).** The cached test-split material of the July baselines (evaluation subsets, model outputs, prompts, reports, and results) was removed from the current files. It remains in the git history (added on 27 July 2026), so the held-out test gold of suite 1.0 has been public since 27 July and stays retrievable. The next suite version replaces the test split and keeps its gold private.
+- **Documentation (November and December 2026).** Finished README and license files (see the November entry above); a [reporting policy](README.md#reporting-results) for results on both benchmarks; [LIMITATIONS.md](LIMITATIONS.md) and the README's Benchmark B summary carry the corrected results; links and citations use the concept DOI of the dumps record, 10.5281/zenodo.21547210, which always resolves to its latest version; the Benchmark B code is now explicitly MIT-licensed (it was named in neither license file); Zenodo metadata for the repository record (`.zenodo.json`).
+
+Release 1.0.0 will complete the repository for the paper: evaluation harness 1.0.1 with the reference results of the paper's ten models, and the remaining Benchmark B material.
+
+---
+
+## 1.0.0 (unreleased)
+
+Completes the repository for the KDD '27 paper. Ships with graphs 1.0.0 (unchanged), question suite 1.0 (no gold answer changed), and evaluation harness 1.0.1.
+
+### Evaluation harness 1.0.1 (frozen 2026-10-05)
 
 Graphs and question suite are unchanged: the same five dumps and the same 1,394 questions with the same gold. What changed is how answers are generated and scored, so results under harness 1.0.1 must not be mixed with the July reference runs. The full protocol is in [benchmark_a/PROTOCOL.md](benchmark_a/PROTOCOL.md), the code in [benchmark_a/eval_kit/](benchmark_a/eval_kit/).
 
@@ -62,23 +84,20 @@ Graphs and question suite are unchanged: the same five dumps and the same 1,394 
 
 **Execution-feedback track** (2026-10-07). A separate track with up to three retries per question, each given only the database error message. It fixes 402 answers and breaks none; tables in the same folder.
 
----
+**Free-form split** (December 2026). 91 questions written in their own words by six people not involved in template design, with gold held out, run under the same protocol. The kit gains the held-out split `freeform`, `harness/report_freeform.py`, and `scripts/freeform_all.sh` ([benchmark_a/eval_kit/docs/FREEFORM.md](benchmark_a/eval_kit/docs/FREEFORM.md)); development and test scoring are unchanged. Execution accuracy falls to 7.5 to 20.0 %: [benchmark_a/baselines/v1.0.1/freeform.md](benchmark_a/baselines/v1.0.1/freeform.md).
 
-## License statement of the dumps (November 2026)
+**The paper's tables and statistics.** `harness/report_all_templates.py` writes the report with every held-out template counted, as in the paper; `harness/paired_bootstrap.py` compares every model with Claude Sonnet 5 by a paired bootstrap over templates. Machine, model versions, dates, checks, and deviations of the runs: [benchmark_a/baselines/v1.0.1/RUN_RECORD.md](benchmark_a/baselines/v1.0.1/RUN_RECORD.md).
 
-No data changed. This repository now states the license of the dumps the way the Zenodo record does: CC BY 4.0, with the OpenStreetMap-derived content under ODbL 1.0 and each source layer under its provider's license. Before, it described the dumps as ODbL 1.0 as a whole. Full terms: [DATA_LICENSES.md](DATA_LICENSES.md).
+### Documentation made consistent with the paper
 
----
-
-## 0.9.0 (2026-12-19)
-
-First release of this repository, and the first one archived on Zenodo. Ships with graphs 1.0.0 (unchanged), question suite 1.0 (no gold answer changed), and harness 1.0.0. Changes since the pre-release:
-
-- **Benchmark B corrected (October 2026).** Review exposed four errors in the July code and results; the code, results, and figures under `benchmark_b/` were replaced. Every affected number is listed in [benchmark_b/README.md](benchmark_b/README.md).
-- **Test-split material removed (5 October 2026).** The cached test-split material of the July baselines (evaluation subsets, model outputs, prompts, reports, and results) was removed from the current files. It remains in the git history (added on 27 July 2026), so the held-out test gold of suite 1.0 has been public since 27 July and stays retrievable. The next suite version replaces the test split and keeps its gold private.
-- **Documentation (November and December 2026).** Finished README and license files (see the November entry above); a [reporting policy](README.md#reporting-results) for results on both benchmarks; [LIMITATIONS.md](LIMITATIONS.md) and the README's Benchmark B summary carry the corrected results; links and citations use the concept DOI of the dumps record, 10.5281/zenodo.21547210, which always resolves to its latest version; the Benchmark B code is now explicitly MIT-licensed (it was named in neither license file); Zenodo metadata for the repository record (`.zenodo.json`).
-
-Release 1.0.0 will complete the repository for the paper: evaluation harness 1.0.1 with the reference results of the paper's ten models, and the remaining Benchmark B material.
+- **OSM correspondence cases.** 1:n is one OSM feature covering several buildings and n:1 one building overlapping several OSM features, as in the pykci code and the paper; the two were swapped in [docs/PROVENANCE.md](docs/PROVENANCE.md) and [docs/GRAPH_SCHEMA.md](docs/GRAPH_SCHEMA.md).
+- **OSM match threshold.** The criterion is an overlap coefficient of at least τ, and τ = 0.3 is the result of the city-scale sweep over all five cities; the sweep reports are now in [quality/](quality/) (`osm_tau_sweep_*`).
+- **OSM-enrichment share.** [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) gives the paper's share (buildings in a building correspondence component, Hamburg 84.9 %) next to the share with any `ENRICHED_BY` edge.
+- **Source terms.** Hamburg's product is the 3D-Gebäudemodell LoD2-DE (CityGML 1.0 tiles merged into one 2.0 file), Zurich's model is LoD2, New York's terms are the NYC Open Data Terms of Use, and Tokyo's license is the Public Data License (PDL) 1.0.
+- **Citation.** The KDD '27 paper is the preferred citation, pykci is cited as its SIGSPATIAL '26 paper, and this repository's archive is cited by its concept DOI, 10.5281/zenodo.25390297 (README, LICENSE, datasheet, CITATION.cff).
+- **Test-split exposure.** The suite-1.0 test gold has been public since 27 July 2026 (README, datasheet, croissant.json, Benchmark A pages); the models released after that date are marked in the result tables.
+- **Smaller corrections.** The Zurich duplicate-id record notes that the ingest deduplicated all five geometry-less duplicates; the stats README documents the keys the JSON files carry; the disk-footprint report lists the released dump sizes; the guard-query gate is G4; Hamburg is the only city with all four provenance layers and Helsinki the single-district Kalasatama release; the OSM matched share is per city object.
+- **Benchmark A pages.** The README, LIMITATIONS.md, docs/ENVIRONMENT.md, and docs/REPRODUCE.md describe harness 1.0.1 (template counts per category, ranked-answer scoring, 60 s query timeout, the GPU used for the open-weight models) and mark the July runs as superseded.
 
 ---
 
