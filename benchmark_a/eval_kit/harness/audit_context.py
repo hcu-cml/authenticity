@@ -3,7 +3,7 @@
 audit_context.py - prove that every model saw the same fixed context for every question.
 
     python harness/audit_context.py                      # every model with outputs
-    python harness/audit_context.py --model qwen2.5-coder-7b
+    python harness/audit_context.py --model qwen2.5-coder-14b
 
 Two checks per model:
 

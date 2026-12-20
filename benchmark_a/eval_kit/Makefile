@@ -4,7 +4,7 @@
 #   make smoke                        before any real run
 #   make generate-all  then  make score-all
 CITY  ?= helsinki
-MODEL ?= qwen2.5-coder-7b
+MODEL ?= qwen2.5-coder-14b
 PY    ?= .venv/bin/python
 
 .PHONY: setup env image dumps restore start verify smoke generate generate-all score score-all audit report stop

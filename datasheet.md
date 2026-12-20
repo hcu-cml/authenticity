@@ -15,7 +15,7 @@ To provide a multi-source, provenance-aware 3D city knowledge graph and a benchm
 The authors of the accompanying paper, at the Computational Methods Lab, HafenCity University Hamburg: Huynh Duc An Son Nguyen, Lukas Arzoumanidis, and Youness Dehbi.
 
 **Who funded the creation of the dataset?**
-Academic research at HafenCity University Hamburg. Funding acknowledgements are in the paper.
+Academic research at HafenCity University Hamburg.
 
 ---
 

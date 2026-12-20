@@ -2,10 +2,10 @@
 """
 generate.py - one answer per question, one call per question, for one configured model.
 
-    python harness/generate.py --model qwen2.5-coder-7b                  # all cities, dev + test
+    python harness/generate.py --model qwen2.5-coder-14b                 # all cities, dev + test
     python harness/generate.py --model claude-sonnet-5 --cities hamburg --splits test
     python harness/generate.py --model gpt-6-astra --limit 2             # smoke test
-    python harness/generate.py --model qwen2.5-coder-7b --probe          # 1 question per city, no outputs
+    python harness/generate.py --model qwen2.5-coder-14b --probe         # 1 question per city, no outputs
 
 Backends (the "backend" field in config/models.json):
     ollama              local Ollama server, /api/generate (open-weight models)

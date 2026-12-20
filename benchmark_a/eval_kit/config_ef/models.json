@@ -6,14 +6,14 @@
       "backend": "ollama",
       "model": "qwen2.5-coder:14b",
       "priority": "must",
-      "notes": "mid-size coder, same family and default quantization as the 7B"
+      "notes": "open-weight coder, default Ollama quantization"
     },
     {
       "name": "qwen2.5-coder-32b",
       "backend": "ollama",
       "model": "qwen2.5-coder:32b",
       "priority": "must",
-      "notes": "completes the 7B/14B/32B ladder"
+      "notes": "open-weight coder, larger size of the same family"
     },
     {
       "name": "gpt-oss-20b",
@@ -31,7 +31,7 @@
       "think": "medium",
       "num_predict": 16384,
       "priority": "must",
-      "notes": "strongest open model that fits 96 GB"
+      "notes": "largest open-weight model in the paper (fits 96 GB)"
     },
     {
       "name": "qwen3.8-27b",
@@ -40,7 +40,7 @@
       "think": true,
       "num_predict": 16384,
       "priority": "must",
-      "notes": "added 2026-10-05 at the operator's request; reasoning model, treated like gpt-oss (think on, 16k answer tokens)"
+      "notes": "open-weight reasoning model, treated like gpt-oss (thinking on, 16k answer tokens)"
     },
     {
       "name": "claude-sonnet-5",
@@ -49,7 +49,7 @@
       "effort": "high",
       "max_tokens": 32000,
       "priority": "must",
-      "notes": "continuity with the paper (high effort); no temperature parameter"
+      "notes": "commercial; high effort, no temperature parameter"
     },
     {
       "name": "claude-fable-5-1",
@@ -58,7 +58,7 @@
       "effort": "high",
       "max_tokens": 32000,
       "priority": "must",
-      "notes": "frontier tier, same list price as gpt-6-astra"
+      "notes": "commercial frontier tier; high effort"
     },
     {
       "name": "claude-opus-5-5",
@@ -67,7 +67,7 @@
       "effort": "high",
       "max_tokens": 32000,
       "priority": "must",
-      "notes": "added 2026-10-05 at the operator's request; same settings as claude-fable-5-1"
+      "notes": "commercial; same settings as claude-fable-5-1"
     },
     {
       "name": "gpt-6.1-sol",
@@ -76,7 +76,7 @@
       "reasoning_effort": "high",
       "max_output_tokens": 16000,
       "priority": "must",
-      "notes": "mid tier, same list price as claude-sonnet-5"
+      "notes": "commercial mid tier; high reasoning effort"
     },
     {
       "name": "gpt-6-astra",
@@ -85,7 +85,7 @@
       "reasoning_effort": "high",
       "max_output_tokens": 16000,
       "priority": "must",
-      "notes": "frontier tier"
+      "notes": "commercial frontier tier; high reasoning effort"
     }
   ]
 }

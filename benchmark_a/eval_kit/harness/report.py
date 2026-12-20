@@ -4,7 +4,7 @@ report.py - result tables from runs/: accuracy, categories, cities, languages,
 runtime, paired model comparisons, error classes and completeness.
 
     python harness/report.py                               # every model with scores
-    python harness/report.py --reference qwen2.5-coder-7b  # paired tests against this model
+    python harness/report.py --reference qwen2.5-coder-14b # paired tests against this model
 
 Headline test numbers exclude the three held-out templates whose pre-release gold is
 public (common.LEAKED_TEST_TEMPLATES); a second column includes them. Intervals are

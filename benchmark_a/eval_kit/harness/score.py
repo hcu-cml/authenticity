@@ -3,7 +3,7 @@
 score.py - score generated answers against the live city graph, with execution timing.
 
     python harness/score.py --city helsinki                          # every model with outputs
-    python harness/score.py --city hamburg --models qwen2.5-coder-7b,claude-sonnet-5
+    python harness/score.py --city hamburg --models qwen2.5-coder-14b,claude-sonnet-5
     python harness/score.py --city tokyo --force                     # re-score existing results
 
 Scoring is the official harness logic from harness/evaluate_model.py (clean_cypher,

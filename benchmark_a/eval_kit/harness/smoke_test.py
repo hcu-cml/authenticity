@@ -3,8 +3,8 @@
 smoke_test.py - check the whole chain on the live city in a few minutes, before any
 real run. Nothing is written to runs/ except runs/_smoke/.
 
-    python harness/smoke_test.py                              # uses qwen2.5-coder-7b via Ollama
-    python harness/smoke_test.py --model claude-haiku-4-5     # any configured model
+    python harness/smoke_test.py                              # uses qwen2.5-coder-14b via Ollama
+    python harness/smoke_test.py --model claude-sonnet-5      # any configured model
 
 Steps: data manifest, Python packages, Neo4j + Spatial plugin + read-only mode,
 restore counts, gold replay (10 questions), generation (3 questions), context
@@ -40,7 +40,7 @@ def sub(args, runs_dir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", default="qwen2.5-coder-7b")
+    ap.add_argument("--model", default="qwen2.5-coder-14b")
     ap.add_argument("--n", type=int, default=3, help="questions to generate and score")
     args = ap.parse_args()
     smoke = C.RUNS / "_smoke"
