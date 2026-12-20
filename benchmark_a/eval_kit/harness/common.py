@@ -24,6 +24,11 @@ PRIVATE = Path(os.environ.get("AUTHENTICITY_PRIVATE_DIR", Path.home() / "authent
 
 CITIES = ("hamburg", "helsinki", "zurich", "nyc", "tokyo")
 SPLITS = ("dev", "test")
+# Kit v1.1: held-out splits are public questions without gold; their gold lives in PRIVATE as
+# <city>_<split>_private_gold.jsonl. "freeform" is the split of questions written in their own words by
+# people not involved in template design (docs/FREEFORM.md). It is run on its own, with --splits freeform and its own runs directory,
+# so SPLITS above, and with it every dev/test table of report.py, stays exactly as in v1.0.1.
+HELD_OUT_SPLITS = ("test", "freeform")
 # Dataset.name on the live graph, which is also the `dataset` field of every question
 DATASETS = {"hamburg": "hamburg_citygml2_lod2_2025.gml", "helsinki": "helsinki_citygml2_lod2_2019.gml",
             "zurich": "zurich", "nyc": "nyc", "tokyo": "tokyo"}
@@ -100,23 +105,25 @@ def write_jsonl(path, rows):
     tmp.replace(path)
 
 
-def private_gold_path(city):
-    return PRIVATE / f"{city}_test_private_gold.jsonl"
+def private_gold_path(city, split="test"):
+    return PRIVATE / f"{city}_{split}_private_gold.jsonl"
 
 
 def questions(city, split, with_gold=False):
-    """Questions of one city and split, sorted by qid. Test gold comes from PRIVATE."""
+    """Questions of one city and split, sorted by qid. Held-out gold comes from PRIVATE."""
     ds = DATASETS[city]
     if split == "dev":
         recs = load_jsonl(DATA / "questions" / "dev.jsonl")          # public, carries gold
+    elif split not in HELD_OUT_SPLITS:
+        sys.exit(f"unknown split {split!r}; known: dev, {', '.join(HELD_OUT_SPLITS)}")
     elif with_gold:
-        p = private_gold_path(city)
+        p = private_gold_path(city, split)
         if not p.exists():
-            sys.exit(f"Test gold not found: {p}. Unzip benchA_private_test_gold.zip and set "
-                     "AUTHENTICITY_PRIVATE_DIR (see README, 'Private test gold').")
+            sys.exit(f"Gold of the {split} split not found: {p}. Put the private gold files outside the "
+                     "kit and set AUTHENTICITY_PRIVATE_DIR (see README, 'Private test gold').")
         recs = load_jsonl(p)
     else:
-        recs = load_jsonl(DATA / "questions" / "test.jsonl")         # public, no gold
+        recs = load_jsonl(DATA / "questions" / f"{split}.jsonl")     # public, no gold
     return sorted((r for r in recs if r["dataset"] == ds), key=lambda r: r["qid"])
 
 
@@ -162,6 +169,10 @@ def require_city(session, city):
 
 
 def ranked(rec):
+    # Template questions: rankedness follows from the template (unchanged from v1.0.1).
+    # Free-form questions have no template, so their records state it in a "ranked" field.
+    if "ranked" in rec:
+        return bool(rec["ranked"])
     return rec["template_id"].startswith(em.RANKED_TEMPLATE_PREFIXES)
 
 

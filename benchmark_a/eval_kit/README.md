@@ -6,10 +6,11 @@ The code and settings that produced the reference results in [../baselines/v1.0.
 
 | Path | Contents |
 | --- | --- |
-| `harness/` | `generate.py`, `gold_replay.py`, `score.py`, `audit_context.py`, `report.py`, `smoke_test.py`, the scorer `evaluate_model.py`, and `verify_restore.py`. Execution-feedback track: `generate_ef.py`, `score_ef_delta.py`, `ef_summary.py` |
+| `harness/` | `generate.py`, `gold_replay.py`, `score.py`, `audit_context.py`, `report.py`, `smoke_test.py`, the scorer `evaluate_model.py`, and `verify_restore.py`. Execution-feedback track: `generate_ef.py`, `score_ef_delta.py`, `ef_summary.py`. Free-form split: `report_freeform.py`. Paper tables: `report_all_templates.py`, `paired_bootstrap.py` |
 | `config/` | `run.json` (query timeout, token limits, context window, Neo4j memory) and `models.json` (the ten models of the paper with the settings they ran with; its order is the scoring order) |
 | `config_ef/` | the model list of the execution-feedback track |
-| `scripts/` | numbered setup scripts and the phase scripts (`generate_all.sh`, `score_all.sh`, `ef_all.sh`) |
+| `scripts/` | numbered setup scripts and the phase scripts (`generate_all.sh`, `score_all.sh`, `ef_all.sh`, `freeform_all.sh`) |
+| `docs/` | `FREEFORM.md`: the free-form split and how to run it |
 | `neo4j/` | Dockerfile and configuration for Neo4j 2025.10.1; `plugins/SHA256SUMS` names the two plugin JARs the gold was verified with |
 | `data/` | `prompt_template.txt` (prompt v1.0.1) and `MANIFEST.sha256`, which pins every benchmark-defining file |
 
@@ -50,7 +51,9 @@ bash scripts/generate_all.sh must api       # API models
 bash scripts/score_all.sh                   # per city: start, verify, gold replay, score every model
 ```
 
-Scoring ends with the context audit and the report under `runs/_report/`. The execution-feedback track runs with `bash scripts/ef_all.sh` after the single-call run.
+Scoring ends with the context audit and the report under `runs/_report/`. The execution-feedback track runs with `bash scripts/ef_all.sh` after the single-call run. The free-form split runs with `bash scripts/freeform_all.sh` ([docs/FREEFORM.md](docs/FREEFORM.md)); it needs `data/questions/freeform.jsonl` and the free-form gold in `AUTHENTICITY_PRIVATE_DIR`.
+
+**The paper's tables.** `report.py` leaves the three held-out templates whose pre-release gold is public (`LEAKED_TEST_TEMPLATES` in `harness/common.py`) out of its headline test columns and intervals, and shows them only in the column `test EX (incl. leaked)`. The paper counts all 322 answerable test questions in every table, with intervals over all 23 answerable test templates. `python harness/report_all_templates.py` runs `report.py` unchanged with that set emptied and writes the paper's tables to `runs/_report_all_templates/`, including the gap between common Cypher skills and the benchmark-specific categories; set `AUTHENTICITY_RUNS_DIR=runs_ef AUTHENTICITY_CONFIG_DIR=config_ef` for the execution-feedback track. `python harness/paired_bootstrap.py` compares every model with Claude Sonnet 5 by a paired bootstrap over templates (the paper's significance statement), from the score files alone.
 
 About 205 GiB of disk are needed for all five cities (27 GiB of dumps, which can be deleted after the restore, and 177 GiB of restored stores, of which Tokyo alone is 99 GiB); restore and delete one city at a time if space is short.
 
