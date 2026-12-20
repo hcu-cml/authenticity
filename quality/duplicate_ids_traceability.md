@@ -683,6 +683,8 @@ Footprint exterior ring(s) (`gml:posList`, native CRS):
 - CRS: `EPSG:2056` · files scanned: 78 · building elements: 102,673 · distinct gml:ids: 102,628
 - **Duplicate-id groups: 17 (62 buildings involved).**
 
+> **Note on the disposition column (added for v1.0.0).** Five occurrences in this section carry no geometry (0 vertices). This record marks two of them as deduplicated and three as split, but the ingest deduplicated all five: Zurich has 40 split and 5 deduplicated occurrences ([stats_control_zurich.md](stats_control_zurich.md), finding `ID_COLLISIONS_RESOLVED`), which is what the graph's 102,668 building nodes (102,673 source features minus 5) reflect. The group and building counts above are unaffected.
+
 ### `ID_` — 30× — distinct geometry -> split
 
 | # | source file | lines | bbox (native CRS) | centroid | verts | disposition | resulting node id |
