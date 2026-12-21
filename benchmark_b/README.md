@@ -378,6 +378,8 @@ The exact environment of the reported runs is in `experiments/release/environmen
 - Python 3.12, torch 2.11.0+cu128, torch_geometric 2.8.0.post1, LightGBM 4.7.0;
 - NVIDIA RTX PRO 6000 Blackwell (96 GB), driver 580.178.04.
 
+Exceptions: `compute_missing.py`, `paired_singlecity.py` and `paired_ablation_singlecity.py` (July 2026) and the T3 leak check (December 2026) ran on a laptop GPU (NVIDIA RTX 2000 Ada, 8 GB). The Tokyo leak check ran on the CPU, and the GAT building-function cell of `compute_missing.py` used mixed precision (fp16) to fit in 8 GB. No runtimes of these runs are reported.
+
 Older CUDA wheels (cu124) do not run on Blackwell GPUs.
 
 ### Data prerequisites
