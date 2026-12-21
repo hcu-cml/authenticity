@@ -88,6 +88,12 @@ Graphs and question suite are unchanged: the same five dumps and the same 1,394 
 
 **The paper's tables and statistics.** `harness/report_all_templates.py` writes the report with every held-out template counted, as in the paper; `harness/paired_bootstrap.py` compares every model with Claude Sonnet 5 by a paired bootstrap over templates. Machine, model versions, dates, checks, and deviations of the runs: [benchmark_a/baselines/v1.0.1/RUN_RECORD.md](benchmark_a/baselines/v1.0.1/RUN_RECORD.md).
 
+### Known issue: T3 matching
+
+- **Coverage-feature leak.** The aware encoder's coverage features are computed over all `ENRICHED_BY` edges, including the held-out test pairs, so its reported gain over GraphSAGE (+0.004 to +0.048) is inflated; without the leak it is at most +0.022 (paper, Section 5.3).
+- **Hold-out shortcut.** The learned encoders' ROC-AUC of 0.79 to 0.87 rests mostly on held-out partners being unlinked in the message-passing graph; a rule that only checks this reaches 0.72 to 0.84.
+- Details in [benchmark_b/README.md](benchmark_b/README.md#matching-t3-distance-stays-strongest-and-the-encoder-scores-rest-mostly-on-a-hold-out-shortcut). The code and per-city results of the corrected rerun are not yet in this repository.
+
 ### Documentation made consistent with the paper
 
 - **OSM correspondence cases.** 1:n is one OSM feature covering several buildings and n:1 one building overlapping several OSM features, as in the pykci code and the paper; the two were swapped in [docs/PROVENANCE.md](docs/PROVENANCE.md) and [docs/GRAPH_SCHEMA.md](docs/GRAPH_SCHEMA.md).
