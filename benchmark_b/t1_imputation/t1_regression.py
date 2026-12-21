@@ -4,7 +4,7 @@ T1 — attribute regression (height, storeys) on Building.
 Same rigour as T2: random (deceptive) + spatial K-fold CV (honest, pooled out-of-fold), mean±std over
 seeds, all methods, agnostic vs aware. Metrics: MAE, RMSE, R^2 in ORIGINAL units.
 
-LEAKAGE GUARD (§1 pt 3): the target attribute is removed from the Building feature matrix
+LEAKAGE GUARD (README.md, Seeds, splits and leakage guards): the target attribute is removed from the Building feature matrix
 (`building_features(..., drop=[target])`) — otherwise the model just reads the answer.
 Note: height and storeys are physically correlated (height ≈ 3·storeys); predicting one with the other
 present is legitimate (both are ground-truth attributes, neither derived from the other) but easy — the
@@ -12,8 +12,8 @@ present is legitimate (both are ground-truth attributes, neither derived from th
 
 Coverage (S2, pilot): measured_height 81/81 (clean); storeys_above_ground 58/81 (0 = missing, masked).
 
-CROSS-CITY HEIGHT (S1 city survey): NYC and Zurich carry no `measured_height` property on `Building`
-at all (their LoD2 source has geometry but no authoritative height attribute). Height is instead
+CROSS-CITY HEIGHT (S1 city survey): NYC (all buildings) and Zurich (6,685 buildings) carry no `measured_height` on
+`Building` (their LoD2 source has geometry but no authoritative height for them). Height is instead
 derived there as the bounding-box z-extent (`bbox_max_z - bbox_min_z`) of the building solid, which
 every city's geometry provides. This is a per-city fallback in `load_target`, never a model input,
 so it cannot leak into the graph features.
@@ -63,7 +63,7 @@ def load_target(prop, database=None):
     if prop == "storeys_above_ground":
         t[t <= 0] = np.nan                 # 0 encodes missing (S2)
     if prop == "measured_height":
-        # some cities (NYC, Zurich) have no authoritative height attribute at all -- fall back to
+        # NYC (all) and some Zurich buildings have no authoritative height -- fall back to
         # the LoD2 solid's bounding-box z-extent, which every city's geometry provides.
         missing = np.isnan(t)
         if missing.any():

@@ -1,4 +1,4 @@
-"""B4 -- extra baselines for Table 6 (Hamburg, single city, spatial 5-fold CV, seeds 0-2).
+"""B4 -- extra baselines for July Table 6 = paper Table 7 (Hamburg, single city, spatial 5-fold CV, seeds 0-2).
 
 Tasks exactly as Table 6 (run_full_experiments.run_t1/run_t2_roof/run_t2_function):
   T2 roof type      splits.make_splits          spatial_cv, merged 3-class, pooled OOF macro-F1

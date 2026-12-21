@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
 ef_summary.py - single call (runs/) vs execution feedback (runs_ef/), in the columns of
-the rebuttal's Table R1, plus the interaction budget of the feedback track.
+the paper's Table 5, plus the interaction budget of the feedback track.
 
     AUTHENTICITY_RUNS_DIR=runs_ef AUTHENTICITY_CONFIG_DIR=config_ef python harness/ef_summary.py
 
-Test = all 322 answerable held-out questions (incl. the leaked templates, as in Table R1).
+Test = all 322 answerable held-out questions (incl. the leaked templates, as in the paper).
 Metrics come from report.py unchanged. Delta: paired template bootstrap (EF - single,
 same questions), exact McNemar on the discordant questions.
 Writes $RUNS/_report/ef_summary.md and .csv.
@@ -96,8 +96,8 @@ def main():
           "now executes %", "still failing"  , "tokens (all calls)"]
     md = ["# Execution-feedback track vs single call", "",
           "Attempt 0 is the stored single-call answer; up to 3 retries with the Neo4j error message when the "
-          "query fails to execute. Test = all 322 answerable held-out questions (as Table R1).", "",
-          "## Table R1 columns", "", R.md_table(hdr, tab), "",
+          "query fails to execute. Test = all 322 answerable held-out questions (as in the paper).", "",
+          "## Main-table columns", "", R.md_table(hdr, tab), "",
           "## Paired effect of feedback (feasible questions)", "", R.md_table(dh, dtab), "",
           "## Interaction budget", "", R.md_table(bh, btab), ""]
     (out / "ef_summary.md").write_text("\n".join(md), encoding="utf-8")

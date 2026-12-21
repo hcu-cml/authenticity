@@ -1,8 +1,8 @@
-"""T3 matching rerun (tab:repL-match) with the fixed protocol, all five cities, seeds 0-2.
+"""T3 matching rerun (paper Section 5.3) with the fixed protocol, all five cities, seeds 0-2.
 
 For each city: non-learned spatial / attrsim (protocol-independent, run once) and the learned
 attr / sage (V0, agnostic GraphSAGE) / aware (V1, Eq. 1) encoders under BOTH protocols of
-t3_matching.train_encoder -- "legacy" (the paper's numbers, reproduced for pairing) and "disjoint"
+t3_matching.train_encoder -- "legacy" (the July submission's numbers, reproduced for pairing) and "disjoint"
 (fixed: supervision edges removed from the message-passing graph). Same split as the paper: 30% of
 ENRICHED_BY edges held out (random, per seed), k=5 spatially nearest non-matching OSM buildings as
 hard negatives, dot-product decoder, BCE, 150 epochs, CFG defaults. Writes results/t3_runs.jsonl.

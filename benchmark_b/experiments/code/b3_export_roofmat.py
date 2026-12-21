@@ -1,12 +1,12 @@
 """B3 prep -- export roof-material predictions for EVERY Hamburg Building, so the R-set (manually orthophoto-verified labels) can be scored the moment the labels arrive (score_b3.py).
 
-Per method, seed 0 (Table 6/roof-material configuration, run once):
+Per method, seed 0 (July Table 6 / roof-material configuration, run once):
   oof_<m>     spatial 5-fold out-of-fold prediction (splits.make_splits_roof_material, raw 5 classes):
               defined for buildings WITH an ML label (each tested exactly once); -1 otherwise.
   imp_<m>     imputation: trained on ALL ML-labelled buildings, predicted for every building; this is
               the prediction to score on R-set buildings WITHOUT an ML label (the true imputation targets).
 Methods: probe (attr-only), gnn (V0, agnostic GraphSAGE), gnn_aware (V1), rgcn (tied-best non-aware GNN
-in tab:repL-roofmat), lgbm_1hop (strongest non-graph baseline from B4).
+in the July roof-material table), lgbm_1hop (strongest non-graph baseline from B4).
 Leakage: the model inputs never contain OSM roof:material (OsmBuilding features are cx, cy,
 roof_shape one-hot, levels -- asserted below); OSM roof:material must not be used as a verified label.
 

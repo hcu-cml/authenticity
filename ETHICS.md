@@ -31,7 +31,7 @@ Because there are no human data subjects, the datasheet questions on informed co
 
 ## Environmental cost
 
-Building the five graphs took 6.64 h wall clock on one workstation ([docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)); the released dumps mean nobody needs to repeat it. The baseline evaluations use a 7 B local model and a cached commercial-model run, both small compared with training-scale workloads. Representation-learning baselines were trained on a single GPU. We release cached model outputs specifically so that reproducing our numbers requires no inference at all.
+Building the five graphs took 6.64 h wall clock on one workstation ([docs/ENVIRONMENT.md](docs/ENVIRONMENT.md)); the released dumps mean nobody needs to repeat it. The reference evaluations run ten models (five open-weight, 14 B to 120 B, served locally on one GPU, and five commercial ones through their APIs) with one call per question, plus an execution-feedback track and the free-form split, all small compared with training-scale workloads. Representation-learning baselines were trained on a single GPU. We release cached model outputs specifically so that reproducing our numbers requires no inference at all.
 
 ## Dual use and licensing ethics
 

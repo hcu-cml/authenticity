@@ -163,11 +163,11 @@ def train_encoder(data, tr_cols, kind, seed, k_neg, true_of_b, device, c, protoc
     """Train a learned encoder on the train correspondence edges `tr_cols`; return embed() evaluated
     on the graph that holds ALL train edges (test edges removed -- the leakage guard).
 
-    protocol="legacy"   (the July/paper protocol): the supervised positive edges are themselves
+    protocol="legacy"   (the July submission's protocol): the supervised positive edges are themselves
         present in the message-passing graph. The encoder can then learn "already linked => match",
         a shortcut that INVERTS at test time, where the test positives are (correctly) absent from
         the graph while their hard negatives keep their own links -- hence the below-chance ROC-AUC
-        of every graph encoder in tab:repL-match.
+        of every graph encoder in the July submission's T3 table.
     protocol="disjoint" (fixed; = PyG RandomLinkSplit(disjoint_train_ratio=sup_frac)): the train edges
         are split once per seed into message edges (1-sup_frac, kept in the graph) and supervision
         edges (sup_frac, removed from the graph and used as positives), so training positives look
@@ -209,7 +209,7 @@ def train_encoder(data, tr_cols, kind, seed, k_neg, true_of_b, device, c, protoc
 def run_matching(data, kind="sage", seeds=(0, 1, 2, 3, 4), test_frac=0.3, k_neg=5, device=None,
                  return_scores=False, return_embeddings=False, protocol="disjoint", sup_frac=0.3,
                  **cfg):
-    """`protocol`: "disjoint" (fixed, default) or "legacy" (reproduces tab:repL-match) -- see
+    """`protocol`: "disjoint" (fixed, default) or "legacy" (reproduces the July submission's T3 table) -- see
     train_encoder. Non-learned kinds are unaffected."""
     c = {**S.CFG, **cfg}
     device = device or S.pick_device()

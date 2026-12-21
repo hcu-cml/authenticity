@@ -34,7 +34,8 @@ DATASETS = {"hamburg": "hamburg_citygml2_lod2_2025.gml", "helsinki": "helsinki_c
             "zurich": "zurich", "nyc": "nyc", "tokyo": "tokyo"}
 CITY_OF_DATASET = {v: k for k, v in DATASETS.items()}
 # held-out templates whose pre-release gold is public (GitHub eval_subsets): headline
-# test numbers exclude them; the report shows both
+# test numbers exclude them; the report shows both. The whole test gold of suite 1.0 has
+# been public since 27 July 2026; the paper counts all templates (report_all_templates.py)
 LEAKED_TEST_TEMPLATES = frozenset({"spatial_bbox_count", "spatial_bbox_tallest", "spatial_isolated"})
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))

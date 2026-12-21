@@ -31,15 +31,14 @@ python benchmark_a/harness/verify_questions.py \
 
 Every gold query is executed three times, canonicalized, and hashed; the hash must equal the `gold_answer_sha1` shipped with the question. Guard queries for infeasible questions must return zero. Compare the report with the shipped [../benchmark_a/verification/verification_report_hamburg.md](../benchmark_a/verification/).
 
-**A3. Regenerate the reported result tables from the cached baseline outputs.** No model inference and no database needed:
+**A3. Regenerate the July 2026 result tables from the cached baseline outputs.** No model inference and no database needed:
 
 ```bash
 python benchmark_a/harness/summarize_results.py --glob '*_dev.jsonl'    # development split
-python benchmark_a/harness/summarize_results.py --glob '*_test.jsonl'   # held-out split
 python benchmark_a/harness/summarize_results.py --glob '*_dev.jsonl' --latex
 ```
 
-It reads `benchmark_a/baselines/results/` by default (override with `--results-dir`) and prints, per city and model, the execution-accuracy decomposition (EX, executed-but-wrong, errored, over-refusal), infeasibility precision, recall, and F1, and a breakdown of error kinds. These are the numbers reported in the paper.
+It reads `benchmark_a/baselines/results/` by default (override with `--results-dir`) and prints, per city and model, the execution-accuracy decomposition (EX, executed-but-wrong, errored, over-refusal), infeasibility precision, recall, and F1, and a breakdown of error kinds. These are the superseded July 2026 runs (two models, development split; the test-split files were removed on 5 October 2026). The paper's numbers are the ten-model reference results in [../benchmark_a/baselines/v1.0.1/](../benchmark_a/baselines/v1.0.1/), produced as described in B3.
 
 **A4. Re-run the cross-source conflict measurement:**
 
@@ -47,7 +46,7 @@ It reads `benchmark_a/baselines/results/` by default (override with `--results-d
 python tools/osm_citygml_conflict_analysis.py --dataset hamburg_citygml2_lod2_2025.gml
 ```
 
-Compare with [../quality/cross_source_conflict_hamburg.md](../quality/).
+Compare with [../quality/cross_source_conflict_hamburg.md](../quality/). The correspondence-component counts in those reports (the basis of the paper's Table 3) are read from pykci's OSM fusion summary of the city, passed with `--summary`; this repository does not ship those summaries, so without `--summary` the Components column prints 0 and only the attribute-conflict measurements are reproduced.
 
 ---
 

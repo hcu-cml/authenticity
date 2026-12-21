@@ -7,7 +7,9 @@ runtime, paired model comparisons, error classes and completeness.
     python harness/report.py --reference qwen2.5-coder-14b # paired tests against this model
 
 Headline test numbers exclude the three held-out templates whose pre-release gold is
-public (common.LEAKED_TEST_TEMPLATES); a second column includes them. Intervals are
+public (common.LEAKED_TEST_TEMPLATES); a second column includes them (the whole test gold
+of suite 1.0 has been public since 27 July 2026; the paper's tables count all templates,
+see report_all_templates.py). Intervals are
 95 % bootstrap intervals that resample templates, not questions, because questions
 generated from one template are correlated. Category, city and language tables pool
 dev and test (all models are zero-shot, so the split matters only for the headline).

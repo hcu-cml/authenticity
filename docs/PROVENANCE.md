@@ -129,10 +129,10 @@ RETURN b.id, e.method, e.confidence ORDER BY e.confidence DESC, b.id ASC;
 
 Benchmark B's two protocols differ only in how much of this structure the encoder may see, so any gap is attributable to provenance awareness rather than to model capacity:
 
-- **Provenance-agnostic**: flatten the multi-source graph into canonical entities, merge source-specific evidence, drop edge confidences, discard source labels. This is how existing urban graphs are consumed.
-- **Provenance-aware**: keep source-typed nodes and relations, use the Jaccard on fusion edges as a normalized message-passing weight, and expose coverage and agreement features (source presence, source count, best-match confidence).
+- **Provenance-agnostic**: the same source-typed nodes and relations, with unit edge weights and no coverage or agreement features. This is relation-typed GraphSAGE. A *fully agnostic* variant also shares one weight matrix across all relations.
+- **Provenance-aware**: the same graph, plus the Jaccard on fusion edges as a normalized message-passing weight and coverage and agreement features (source presence, source count, best-match confidence).
 
-The measured outcome is reported honestly in [../benchmark_b/README.md](../benchmark_b/README.md): small but consistent gains in distribution, substantial gains under cross-city shift, and evidence that source *typing* rather than confidence *weighting* carries the in-distribution effect. Provenance-aware representation learning is posed as an open problem; this dataset is the substrate for it, not a solution to it.
+The measured outcome is reported in [../benchmark_b/README.md](../benchmark_b/README.md). In distribution, the aware encoder's advantage is statistically consistent but negligible (at most 0.010 absolute). Under leave-one-city-out height transfer it gains 0.033 R² on average, which a component ablation attributes to the coverage features rather than to confidence weighting (typing effects rest on Zurich alone), and the pooled graph-free probe is still best on three of five cities. Provenance-aware representation learning is posed as an open problem; this dataset is the substrate for it, not a solution to it.
 
 ---
 

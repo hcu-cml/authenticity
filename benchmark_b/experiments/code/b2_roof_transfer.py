@@ -1,4 +1,4 @@
-"""B2 -- Hamburg <-> Helsinki roof-type transfer (Table 17 protocol) with the B1 variants
+"""B2 -- Hamburg <-> Helsinki roof-type transfer (the July Table 17 protocol; paper Table 11) with the B1 variants
 and seeds 0-9.
 
 Protocol = run_full_experiments.run_t2_roof's cross-city block: both graphs mapped to the merged

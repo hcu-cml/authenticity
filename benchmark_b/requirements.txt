@@ -1,5 +1,5 @@
 # Python deps for the provenance-aware urban graph embedding benchmark.
-# See SETUP_WORKSTATION.md for the Blackwell/CUDA caveat.
+# See README.md (Setup) and experiments/release/environment.txt for the Blackwell/CUDA caveat.
 #
 # --- framework-independent (safe to pin) ---
 neo4j==6.2.0
@@ -8,6 +8,7 @@ numpy==2.5.1
 pandas==3.0.3
 matplotlib==3.11.1
 scipy==1.18.0   # t3_matching.py uses scipy.spatial.cKDTree for hard-negative mining at city scale
+lightgbm==4.7.0 # b4_baselines.py (version of the reported runs, experiments/release/environment.txt)
 #
 # --- PyTorch + PyG stack: DO NOT blindly pin these across machines ---
 # Dev machine (CUDA 12.4): torch==2.4.1+cu124, torch-geometric==2.8.0,
@@ -18,4 +19,4 @@ scipy==1.18.0   # t3_matching.py uses scipy.spatial.cKDTree for hard-negative mi
 #   torch_cluster alone raises "requires pyg-lib>=0.6.0" even though it's installed).
 #   Install via: pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
 #   then torch_geometric, then pyg_lib/torch_scatter/torch_sparse/torch_cluster from
-#   https://data.pyg.org/whl/torch-<ver>+cu128.html (see SETUP_WORKSTATION.md). CPU-only also works (slower).
+#   https://data.pyg.org/whl/torch-<ver>+cu128.html (see README.md, Setup). CPU-only also works (slower).

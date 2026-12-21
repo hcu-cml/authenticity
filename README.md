@@ -41,7 +41,7 @@ Two benchmark families demonstrate what the representation enables: **natural-la
 | Hamburg, DE (flagship) | 388,267 | 17.44 M | 26.30 M | 14.77 | 3.07 | ML roof materials, reconstructed LoD3 facades |
 | Helsinki, FI | 2,980 | 0.41 M | 0.62 M | 0.28 | 0.15 | none |
 | Zurich, CH | 102,668 | 41.51 M | 45.55 M | 30.21 | 5.57 | none |
-| New York, US | 1,083,437 | 45.80 M | 54.21 M | 31.90 | 6.81 | none (97.5 % of heights are OSM-only; **no authoritative height at all**) |
+| New York, US | 1,083,437 | 45.80 M | 54.21 M | 31.90 | 6.81 | none (97.5 % of buildings have an OSM height; **no authoritative height at all**) |
 | Tokyo, JP | 2,005,762 | 74.41 M | 91.95 M | 99.18 | 11.32 | none (Japanese-keyed PLATEAU schema, predominantly LoD1) |
 | **Total** | **3,583,114** | **179.57 M** | **218.62 M** | **176.3** | **26.9** | |
 
@@ -91,13 +91,13 @@ Full tables: [benchmark_a/baselines/v1.0.1/](benchmark_a/baselines/v1.0.1/). The
 
 ### Task Family B: graph representation learning
 
-Three tasks under fixed spatial-block (5-fold) and cross-city (leave-one-city-out) splits, each run in a **provenance-agnostic** protocol (source distinctions hidden, as existing urban graphs are consumed) and a **provenance-aware** protocol (source-typed relations, fusion-edge confidences as message-passing weights, coverage features):
+Three tasks under fixed spatial-block (5-fold) and cross-city (leave-one-city-out) splits, each run in a **provenance-agnostic** protocol (the same source-typed graph with unit edge weights and no coverage features, i.e. relation-typed GraphSAGE) and a **provenance-aware** protocol (adds fusion-edge confidences as message-passing weights and coverage features):
 
 - **Attribute imputation**: building height, and the ML roof-material class, trained and scored on the roughly 50 % of Hamburg buildings the external model labelled.
 - **Node classification**: cadastral building-function and roof-type classes.
 - **Link prediction**: held-out `ENRICHED_BY` correspondence edges, which casts OSM-to-CityGML footprint matching as a learning task.
 
-The headline measurement is the difference between the two protocols. In distribution the aware encoder's advantage is statistically consistent but negligible (at most 0.010 absolute). Under leave-one-city-out height transfer it gains 0.033 R² on average over the agnostic encoder, which a component ablation attributes to the coverage features rather than to confidence weighting, and transfer stays hard for every model: the pooled no-graph probe is best on three of five cities. On matching, a footprint-distance rule remains strongest (ROC-AUC 0.95 to 0.996); learned encoders reach 0.79 to 0.87, mostly because the hold-out leaves test partners unlinked (a rule that only checks this reaches 0.72 to 0.84), and stay near chance (0.52 to 0.54) on the ambiguous n:m subset, where a height-versus-OSM-levels rule reaches 0.94. See [benchmark_b/README.md](benchmark_b/README.md) for the task definitions, protocols, reported numbers, and the code status.
+The headline measurement is the difference between the two protocols. In distribution the aware encoder's advantage is statistically consistent but negligible (at most 0.010 absolute). Under leave-one-city-out height transfer it gains 0.033 R² on average over the agnostic encoder, which a component ablation attributes to the coverage features rather than to confidence weighting, and transfer stays hard for every model: the pooled no-graph probe is best on three of five cities. On matching, a footprint-distance rule remains strongest (ROC-AUC 0.95 to 0.996); learned encoders reach 0.79 to 0.87, mostly because the hold-out leaves test partners unlinked (a rule that only checks this reaches 0.72 to 0.84), and stay near chance (0.52 to 0.54) on the ambiguous subset (Hamburg buildings with more than one OSM match), where a height-versus-OSM-levels rule reaches 0.94. See [benchmark_b/README.md](benchmark_b/README.md) for the task definitions, protocols, reported numbers, and the code status.
 
 **What each encoder component contributes** (T1 height, leave-one-city-out, mean over five held-out cities, 10 paired seeds):
 
@@ -253,6 +253,6 @@ See [CITATION.cff](CITATION.cff) for the machine-readable form.
 
 ## Contact and maintenance
 
-Corresponding author: Huynh Duc An Son Nguyen, <son.nguyen@hcu-hamburg.de>, Computational Methods Lab, HafenCity University Hamburg.
+Corresponding author: Huynh Duc An Son Nguyen, <son.nguyen@hcu-hamburg.de>, HafenCity University Hamburg, Computational Methods.
 
 Issues and questions: please open a GitHub issue on this repository. Versioning policy, planned extensions, and what a new dataset release does to the question suite are documented in [CHANGELOG.md](CHANGELOG.md) and in the maintenance section of [datasheet.md](datasheet.md).

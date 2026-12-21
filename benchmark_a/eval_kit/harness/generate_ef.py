@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-generate_ef.py - execution-feedback track (camera-ready promise of the rebuttal, G1):
+generate_ef.py - execution-feedback track (the paper's Section 4.3 and Table 10):
 the single-call answer plus up to three retries that show the model the error message.
 
     python harness/generate_ef.py --models qwen2.5-coder-14b,gpt-oss-20b --city helsinki
@@ -12,7 +12,7 @@ writes to $AUTHENTICITY_RUNS_DIR (must not be runs/, e.g. runs_ef/).
 
 Per question, with the city's graph live (read-only):
   attempt 0  = the model's stored single-call answer (runs/<model>/generation/), i.e. the
-               Table R1 answer. Its execution outcome is taken from the protocol scoring
+               answer scored in the paper's Table 5. Its execution outcome is taken from the protocol scoring
                run (runs/<model>/scores/, same timeout, read-only) where that row executed
                the query; otherwise (infeasible questions are never executed by score.py)
                it is executed here.

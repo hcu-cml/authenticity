@@ -29,7 +29,7 @@ cp ../../dumps/counts/*_counts.txt data/counts/
 
 Then place the two plugin JARs named in `neo4j/plugins/SHA256SUMS` into `neo4j/plugins/`.
 
-Scoring the held-out test and free-form splits needs their gold, which is not public. The kit reads it from the directory named by `AUTHENTICITY_PRIVATE_DIR` and never writes gold into its outputs.
+Scoring the held-out test and free-form splits needs their gold, which is not in the kit's question files. The free-form gold has never been published; the test gold of suite 1.0 has been public in this repository's git history since 27 July 2026 ([../baselines/v1.0.1/README.md](../baselines/v1.0.1/README.md), *Test-set exposure*). The kit reads it from the directory named by `AUTHENTICITY_PRIVATE_DIR` and never writes gold into its outputs.
 
 ## Running
 
@@ -53,7 +53,7 @@ bash scripts/score_all.sh                   # per city: start, verify, gold repl
 
 Scoring ends with the context audit and the report under `runs/_report/`. The execution-feedback track runs with `bash scripts/ef_all.sh` after the single-call run. The free-form split runs with `bash scripts/freeform_all.sh` ([docs/FREEFORM.md](docs/FREEFORM.md)); scoring it needs the free-form gold in `AUTHENTICITY_PRIVATE_DIR`.
 
-**The paper's tables.** `report.py` leaves the three held-out templates whose pre-release gold is public (`LEAKED_TEST_TEMPLATES` in `harness/common.py`) out of its headline test columns and intervals, and shows them only in the column `test EX (incl. leaked)`. The paper counts all 322 answerable test questions in every table, with intervals over all 23 answerable test templates. `python harness/report_all_templates.py` runs `report.py` unchanged with that set emptied and writes the paper's tables to `runs/_report_all_templates/`, including the gap between common Cypher skills and the benchmark-specific categories; set `AUTHENTICITY_RUNS_DIR=runs_ef AUTHENTICITY_CONFIG_DIR=config_ef` for the execution-feedback track. `python harness/paired_bootstrap.py` compares every model with Claude Sonnet 5 by a paired bootstrap over templates (the paper's significance statement), from the score files alone.
+**The paper's tables.** `report.py` leaves the three held-out templates whose pre-release gold is public (`LEAKED_TEST_TEMPLATES` in `harness/common.py`) out of its headline test columns and intervals, and shows them only in the column `test EX (incl. leaked)`. That set predates the finding that the whole test gold of suite 1.0 has been public since 27 July 2026, so the headline without the three templates is not an unexposed number either. The paper counts all 322 answerable test questions in every table, with intervals over all 23 answerable test templates. `python harness/report_all_templates.py` runs `report.py` unchanged with that set emptied and writes the paper's tables to `runs/_report_all_templates/`, including the gap between common Cypher skills and the benchmark-specific categories; set `AUTHENTICITY_RUNS_DIR=runs_ef AUTHENTICITY_CONFIG_DIR=config_ef` for the execution-feedback track. `python harness/paired_bootstrap.py` compares every model with Claude Sonnet 5 by a paired bootstrap over templates (the paper's significance statement), from the score files alone.
 
 About 205 GiB of disk are needed for all five cities (27 GiB of dumps, which can be deleted after the restore, and 177 GiB of restored stores, of which Tokyo alone is 99 GiB); restore and delete one city at a time if space is short.
 

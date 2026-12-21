@@ -23,7 +23,7 @@ Test EX: execution accuracy on the 322 answerable held-out test questions, with 
 
 \* Released after 27 July 2026.
 
-The 322 answerable test questions come from 23 templates, so the intervals are wide and do not establish a ranking among the strongest models. All test numbers count every held-out template; `harness/report.py` shows them in its column `test EX (incl. leaked)`, and `harness/report_all_templates.py` writes all its tables this way ([../../eval_kit/README.md](../../eval_kit/README.md)).
+The 322 answerable test questions come from 23 templates, so the intervals are wide and do not establish a ranking among the strongest models. All test numbers count every held-out template; `harness/report.py` shows them in its column `test EX (incl. leaked)` (the column name predates the finding that the whole test gold is public, see *Test-set exposure* below), and `harness/report_all_templates.py` writes all its tables this way ([../../eval_kit/README.md](../../eval_kit/README.md)).
 
 **Test-set exposure.** The test gold of suite 1.0 has been public since 27 July 2026 (it remains in the git history of this repository). All models ran zero-shot. Except for Qwen3.8 27B (cutoff undisclosed), the training cutoffs of the models released after 27 July (April to June 2026) precede that date, which reduces but cannot exclude contamination. The next suite version replaces the test split and keeps its gold private.
 
@@ -105,4 +105,4 @@ Ninety-one questions written in their own words by six people who were not invol
 
 ## What is not here yet
 
-Per-question outputs and scores for the development split are not included in this folder yet. Per-question files for the held-out test and free-form splits are not published, so that the splits stay usable.
+Per-question outputs and scores for the development split are not included in this folder yet. Per-question files for the held-out test and free-form splits are not published, to keep the free-form split usable and not to add to the exposure of the test split, whose gold has been public since 27 July 2026.

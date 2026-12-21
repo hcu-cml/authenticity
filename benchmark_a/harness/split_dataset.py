@@ -7,7 +7,7 @@ Split unit is `template_id`, NOT question or city: every instantiation,
 paraphrase, and language variant of a template lives on one side, so the
 held-out test set contains unseen templates rather than unseen paraphrases
 of seen ones. Stratified by `category` (category x difficulty was checked
-and rejected — with 65 templates over 9 categories x 5 difficulties, most
+and rejected — at design time, with 65 templates over 9 categories x 5 difficulties, most
 (category, difficulty) cells hold 0-2 templates, too sparse to split
 meaningfully; category alone has 4-12 templates per group, in a usable
 range). Assignment is a stable hash of template_id (not a stored random
@@ -26,9 +26,8 @@ Writes:
   bench/out/questions_test.jsonl            all 5 cities pooled, public test
   bench/out/questions_test_private_gold.jsonl          all 5 cities pooled, private gold
 
-The two "test_private_gold" outputs are NOT for release (Zenodo ships the
-private gold under restricted access per the design doc, not in this repo's
-plain-text form) — they exist only so this project's own evaluation harness
+The two "test_private_gold" outputs are NOT for release (neither this
+repository's release files nor Zenodo ship the held-out gold) — they exist only so this project's own evaluation harness
 (evaluate_model.py) can score held-out performance without a human re-typing
 answers.
 

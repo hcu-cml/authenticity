@@ -1,7 +1,7 @@
 MIT License
 
 Copyright (c) 2026 Huynh Duc An Son Nguyen, Lukas Arzoumanidis, Youness Dehbi
-HafenCity University Hamburg, Computational Methods Lab
+HafenCity University Hamburg, Computational Methods
 
 This license covers the SOFTWARE in this repository: the benchmark harness
 (benchmark_a/harness/), the Benchmark B code (the Python code and notebooks
