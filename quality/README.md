@@ -10,6 +10,7 @@ The evidence behind the quality claims. What each gate checks, and what it does 
 | `roundtrip_census.md` | lossless CityGML round-trip census | per level of detail and per thematic module: source instances against instances missing from the export, which is zero throughout |
 | `duplicate_ids_traceability.md` | identity resolution | which features were deduplicated, which were split onto synthesized ids, and how the original `gml:id` remains recoverable |
 | `disk_footprint.md` | storage accounting | store size per city and per ingestion stage, measured additively because Neo4j does not shrink store files on delete |
+| `osm_tau_sweep_<city>.md` / `.csv`, `osm_tau_sweep_cities.md` | OSM matching-threshold sweep | the validation gate at τ = 0.30 (must be "passed": the sweep reproduces the graph's `ENRICHED_BY` edges exactly), then mean primary Jaccard and enrichment across τ; the per-run JSON named in the reports holds machine-specific run metadata and is not included |
 
 ## Reading a report honestly
 

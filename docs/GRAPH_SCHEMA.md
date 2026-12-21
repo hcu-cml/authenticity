@@ -20,7 +20,7 @@ The graph is a Neo4j labeled property graph. Three things distinguish it from a 
 | `BuildingPart` | a recursive `bldg:BuildingPart`, reached by `HAS_BUILDING_PART`; deliberately **not** labeled `Building`, so it stays out of building counts and the R-tree | Zurich only (12.0 k) |
 | `CityObject` | umbrella label on every non-building module, alongside its module label | Helsinki (bridges), Tokyo |
 | `Bridge`, `Road`, `WaterBody`, `CityFurniture`, `SolitaryVegetationObject`, `PlantCover`, `CityObjectGroup`, `LandUse`, `Tunnel` | module labels | per city; Tokyo has the widest set |
-| `Room`, `BuildingInstallation`, `BuildingFurniture`, `Opening`, `NestedFeature` | interior and LoD3/LoD4 structure | Hamburg (openings), Tokyo (1 room) |
+| `Room`, `BuildingInstallation`, `BuildingFurniture`, `Opening`, `NestedFeature` | interior and LoD3/LoD4 structure | Hamburg (499 openings), Tokyo (37.1 k installations, 7.0 k openings, 2.2 k nested features, 1 room) |
 | `BuildingFunction`, `RoofType` | classifier hub nodes shared by many buildings | Hamburg (138 hubs), Helsinki (39); **absent in Zurich, New York, Tokyo** |
 | `District`, `City`, `Dataset` | containers; `Dataset` holds the CRS, source CRS, and bounding box | all cities |
 
@@ -116,7 +116,7 @@ These are copied from the **primary** match only. Values from secondary matches 
 
 ## Query rules that are easy to get wrong
 
-**Filter to primary matches unless you mean otherwise.** `MATCH (b:Building)-[:ENRICHED_BY]->(o)` yields several rows for buildings in a 1:n or n:m case. Aggregating over edges overcounts such buildings (by 1.76 to 2.19 times on Tokyo). Either add `{is_primary: true}` or aggregate over the mirrored `osm_*` scalar on the building, which is already deduplicated.
+**Filter to primary matches unless you mean otherwise.** `MATCH (b:Building)-[:ENRICHED_BY]->(o)` yields several rows for buildings in an n:1 or n:m case. Aggregating over edges overcounts such buildings (by 1.76 to 2.19 times on Tokyo). Either add `{is_primary: true}` or aggregate over the mirrored `osm_*` scalar on the building, which is already deduplicated.
 
 **The R-tree layers are Cartesian metres.** `spatial.withinDistance(layer, point, d)` treats `d` as kilometres against a geographic layer, so on these layers it silently under-selects. Use a metre-sized window with `spatial.intersects` and then an exact `point.distance(...) <= r` recheck, or a plain top-k over `point.distance` for nearest-neighbor questions. Every proximity gold query in the benchmark uses one of those two idioms.
 

@@ -8,7 +8,7 @@ Stated plainly, because a benchmark is only useful if its boundaries are known. 
 
 **Uneven attribute coverage across cities, by source design.** Roof type exists in two of five cities, cadastral building function in one, storey counts in three. New York's source model carries no authoritative height at all. A result reported only on the best-covered city would misrepresent the corpus, which is why per-city numbers are released rather than a single average.
 
-**Release extents differ by more than an order of magnitude.** Helsinki is an inner-city core (14 km², 2,980 buildings); Hamburg's bounding box spans a federal state (7,117 km²); Zurich is a canton-wide tile scatter. Cross-city comparisons of absolute counts compare release boundaries as much as cities.
+**Release extents differ by more than an order of magnitude.** Helsinki is a single-district release (Kalasatama; 14 km² bounding box, 2,980 buildings); Hamburg's bounding box spans a federal state (7,117 km²); Zurich is a canton-wide tile scatter. Cross-city comparisons of absolute counts compare release boundaries as much as cities.
 
 **Source vintages span 2016 to 2025 and are not harmonized.** Each city's graph reflects its own source date. Comparing building stock across cities compares differently dated snapshots.
 
@@ -28,13 +28,13 @@ Stated plainly, because a benchmark is only useful if its boundaries are known. 
 
 ## Benchmark A limitations
 
-**Template-generated questions.** 1,394 instances come from 84 templates with three accepted paraphrases each and slot values read from the live graph. This buys grounding and verifiability at the cost of the phrasing diversity a hand-authored suite would have. Linguistic variety is documented rather than claimed: per-category, per-difficulty, and per-language counts ship with the suite.
+**Template-generated questions.** 1,394 instances come from 84 templates with three accepted paraphrases each and slot values read from the live graph. This buys grounding and verifiability at the cost of the phrasing diversity a hand-authored suite would have. Linguistic variety is documented rather than claimed: per-category, per-difficulty, and per-language counts ship with the suite. A free-form split of 91 questions, written in their own words by six people not involved in template design, shows the size of the gap: execution accuracy falls from 32.3 to 55.6 % on template test questions to 7.5 to 20.0 % ([benchmark_a/baselines/v1.0.1/freeform.md](benchmark_a/baselines/v1.0.1/freeform.md)). With 91 questions, 66 of them on Hamburg, its intervals overlap widely between models.
 
-**Smaller than single-source text-to-query suites.** Comparable benchmarks have 10 k to 27 k questions. The size here follows from the requirement that every question be verified against a real city-scale graph, with gold answers materialized and infeasibility guard-proven. The scaling path (more slot samples per template, more cities) needs no redesign.
+**Smaller than single-source text-to-query suites.** Comparable text-to-Cypher datasets have 10 k to 44 k questions (CypherBench, Mind the Query, and the Neo4j Text2Cypher dataset, many of whose questions are not grounded in an executable graph). The size here follows from the requirement that every question be verified against a real city-scale graph, with gold answers materialized and infeasibility guard-proven. The scaling path (more slot samples per template, more cities) needs no redesign.
 
 **Multilingual variants are author-produced, not native-speaker certified.** German variants across all cities and Japanese variants on Tokyo (95 instances) were authored and checked against the gold, but a native-fluency review is future work.
 
-**Gold answers encode one defensible output shape.** Several questions admit more than one reasonable result shape (a bare fraction against a count-plus-coverage triple, for instance). Scoring is multiset and column-name insensitive, but a model returning extra columns or a differently rounded value scores wrong. Where this occurred in the baselines it is diagnosed per question in the baseline reports rather than silently absorbed.
+**Gold answers encode one defensible output shape.** Several questions admit more than one reasonable result shape (a bare fraction against a count-plus-coverage triple, for instance). Scoring compares rows as a multiset (in the gold query's order for ranked templates) and ignores column names, but a model returning extra columns or a differently rounded value scores wrong. Where this occurred in the baselines it is diagnosed per question in the baseline reports rather than silently absorbed.
 
 **Baselines predate the spatial gold correction.** The released suite carries corrected proximity gold; the cached baseline runs were scored against the earlier version of those five templates. Affected questions and the effect on the reported numbers are enumerated in [benchmark_a/baselines/README.md](benchmark_a/baselines/README.md).
 
@@ -52,7 +52,7 @@ Stated plainly, because a benchmark is only useful if its boundaries are known. 
 
 ## Engineering limitations
 
-**Restoring the large graphs needs real hardware.** Tokyo's store is 99 GiB and wants a generous Neo4j page cache. Hamburg is the smallest full-stack city and the right place to start. Sizing guidance is in [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
+**Restoring the large graphs needs real hardware.** Tokyo's store is 99 GiB and wants a generous Neo4j page cache. Hamburg, the only city with all four provenance layers, is the right place to start; Helsinki is the quickest restore. Sizing guidance is in [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
 **Neo4j version coupling.** The dumps are written by Neo4j 2025.10.1 and load only into that version or newer. Spatial questions additionally require the Neo4j Spatial plugin; without it the R-tree procedures are unavailable and the spatial category cannot be evaluated.
 

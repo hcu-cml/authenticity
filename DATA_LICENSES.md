@@ -31,11 +31,11 @@ What this means in practice for a user of the dumps:
 
 | City | Provider and product | Vintage | License | Portal |
 | --- | --- | --- | --- | --- |
-| Hamburg, DE | Landesbetrieb Geoinformation und Vermessung (LGV) Hamburg, 3D-Stadtmodell LoD2 | 2025 | [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0) | <https://www.geoportal-hamburg.de/> |
+| Hamburg, DE | Landesbetrieb Geoinformation und Vermessung (LGV) Hamburg, 3D-Gebäudemodell LoD2-DE Hamburg | 2025 | [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0) | <https://www.geoportal-hamburg.de/> |
 | Helsinki, FI | Helsinki Region Infoshare, Helsinki 3D city model (CityGML LoD2) | 2019 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | <https://hri.fi/data/en_GB/dataset/helsingin-3d-kaupunkimalli> |
-| Zurich, CH | swisstopo, swissBUILDINGS3D 3.0 (LoD2.3) | 2019 | [swisstopo open government data terms](https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices) | <https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0> |
-| New York, US | NYC Office of Technology and Innovation, 3D Building Model | 2016 | [NYC OpenData terms of use](https://www.nyc.gov/home/terms-of-use.page) | <https://www.nyc.gov/content/planning/pages/resources/datasets/3-d-building> |
-| Tokyo, JP | MLIT Project PLATEAU, 3D city model (2025 release, v5), 23 special wards | 2025 | [PLATEAU Public Data License 1.0](https://www.mlit.go.jp/plateau/site-policy/) | <https://www.mlit.go.jp/plateau/> |
+| Zurich, CH | swisstopo, swissBUILDINGS3D 3.0 (LoD2) | 2019 | [swisstopo open government data terms](https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices) | <https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0> |
+| New York, US | NYC Office of Technology and Innovation, 3D Building Model | 2016 | [NYC Open Data Terms of Use](https://opendata.cityofnewyork.us/overview/) | <https://www.nyc.gov/content/planning/pages/resources/datasets/3-d-building> |
+| Tokyo, JP | MLIT Project PLATEAU, 3D city model (2025 release, v5), 23 special wards | 2025 | [Public Data License (PDL) 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) | <https://www.mlit.go.jp/plateau/> |
 | All cities | OpenStreetMap (Geofabrik regional extracts, 2026-06-29 / 2026-07-03 / 2026-07-04) | 2026 | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | <https://www.openstreetmap.org/copyright> |
 
 All five authoritative sources permit redistribution with attribution, which is what this release does.
@@ -46,15 +46,16 @@ Use the line for the city you are working with, together with the OSM line and t
 
 ```text
 Hamburg    Contains data from Landesbetrieb Geoinformation und Vermessung (LGV)
-           Hamburg, 3D-Stadtmodell LoD2 (2025), licensed under dl-de/by-2-0.
+           Hamburg, 3D-Gebäudemodell LoD2-DE Hamburg (2025), licensed under
+           dl-de/by-2-0.
 Helsinki   Contains data from Helsinki Region Infoshare, Helsinki 3D city model
            (2019), licensed under CC BY 4.0.
 Zurich     Contains data from swisstopo, swissBUILDINGS3D 3.0, used under the
            swisstopo terms for free geodata and geoservices.
 New York   Contains data from the New York City Office of Technology and
-           Innovation, 3D Building Model (2016), via NYC OpenData.
+           Innovation, 3D Building Model (2016), via NYC Open Data.
 Tokyo      Contains data from MLIT Project PLATEAU, 3D city model (2025), used
-           under the PLATEAU Public Data License 1.0.
+           under the Public Data License (PDL) 1.0.
 
 All cities (c) OpenStreetMap contributors, available under the Open Database
            License (ODbL 1.0). See https://www.openstreetmap.org/copyright

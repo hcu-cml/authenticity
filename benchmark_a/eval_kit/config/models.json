@@ -1,0 +1,16 @@
+{
+  "_comment": "The ten models of the paper, in scoring order, with the settings they ran with (harness 1.0.1). Settings not listed fall back to config/run.json. Add a model under a NEW name when any setting changes; generate.py refuses to mix settings in one output folder. The last entry is a disabled template for an OpenAI-compatible server (vLLM, OpenLLM).",
+  "models": [
+    {"name": "qwen2.5-coder-14b", "backend": "ollama", "model": "qwen2.5-coder:14b", "priority": "must", "notes": "open-weight coder, default Ollama quantization"},
+    {"name": "qwen2.5-coder-32b", "backend": "ollama", "model": "qwen2.5-coder:32b", "priority": "must", "notes": "open-weight coder, larger size of the same family"},
+    {"name": "gpt-oss-20b", "backend": "ollama", "model": "gpt-oss:20b", "think": "medium", "num_predict": 16384, "priority": "must", "notes": "OpenAI open-weight reasoning model"},
+    {"name": "gpt-oss-120b", "backend": "ollama", "model": "gpt-oss:120b", "think": "medium", "num_predict": 16384, "priority": "must", "notes": "largest open-weight model in the paper (fits 96 GB)"},
+    {"name": "qwen3.8-27b", "backend": "ollama", "model": "qwen3.8:27b", "think": true, "num_predict": 16384, "priority": "must", "notes": "open-weight reasoning model, treated like gpt-oss (thinking on, 16k answer tokens)"},
+    {"name": "claude-sonnet-5", "backend": "anthropic", "model": "claude-sonnet-5", "effort": "high", "max_tokens": 32000, "priority": "must", "notes": "commercial; high effort, no temperature parameter"},
+    {"name": "claude-fable-5-1", "backend": "anthropic", "model": "claude-fable-5-1", "effort": "high", "max_tokens": 32000, "priority": "must", "notes": "commercial frontier tier; high effort"},
+    {"name": "claude-opus-5-5", "backend": "anthropic", "model": "claude-opus-5-5", "effort": "high", "max_tokens": 32000, "priority": "must", "notes": "commercial; same settings as claude-fable-5-1"},
+    {"name": "gpt-6.1-sol", "backend": "openai", "model": "gpt-6.1-sol", "reasoning_effort": "high", "max_output_tokens": 16000, "priority": "must", "notes": "commercial mid tier; high reasoning effort"},
+    {"name": "gpt-6-astra", "backend": "openai", "model": "gpt-6-astra", "reasoning_effort": "high", "max_output_tokens": 16000, "priority": "must", "notes": "commercial frontier tier; high reasoning effort"},
+    {"name": "vllm-qwen2.5-coder-32b", "backend": "openai_compatible", "base_url": "http://127.0.0.1:8000/v1", "model": "Qwen/Qwen2.5-Coder-32B-Instruct", "temperature": 0, "max_tokens": 4096, "enabled": false, "priority": "optional", "notes": "template for vLLM / OpenLLM servers; start the server with a context of at least 16k"}
+  ]
+}

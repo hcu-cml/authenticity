@@ -18,7 +18,7 @@ What the released graphs and the reported numbers were produced on, and what you
 | Neo4j plugins | APOC 2025.10.1, Neo4j Spatial 2025.10.0, GDS 2.23.0, GenAI 2025.10.1 |
 | Python | 3.14 |
 | GDAL | `ogr2ogr` CLI from a QGIS 3.44 installation (OSM clipping and reprojection) |
-| GPU (Benchmark B only) | NVIDIA RTX PRO 6000, 96 GB, with PyTorch Geometric |
+| GPU | NVIDIA RTX PRO 6000, 96 GB: Benchmark B (with PyTorch Geometric) and the open-weight models of Benchmark A (Ollama) |
 
 Python-side parallelism self-adapts and is capped: the OSM fusion and its census use `min(16, cpu_count)` workers, and the CityGML ingest takes `--writers` (default `min(8, cpu_count)`) with idempotent `MERGE` batches and transient-lock retry.
 
@@ -52,7 +52,19 @@ You do not need the machine above to work with the data.
 
 [../docker/](../docker/) contains a `docker compose` service pinned to Neo4j 2025.10.1 with a configuration file matching the one used for construction, and a note on which plugin JARs to fetch and why. Adjust the two memory settings in `docker/conf/neo4j.conf` to your machine before the first start.
 
-## Software versions used for the reported baselines
+## Benchmark A reference runs (harness 1.0.1)
+
+The ten-model results of the paper ([../benchmark_a/baselines/v1.0.1/](../benchmark_a/baselines/v1.0.1/)) ran on the workstation above, in October 2026 and, for the free-form split, December 2026. Full protocol: [../benchmark_a/PROTOCOL.md](../benchmark_a/PROTOCOL.md); exact settings: [../benchmark_a/eval_kit/config/](../benchmark_a/eval_kit/config/).
+
+| | Value |
+| --- | --- |
+| Open-weight models | five, served by Ollama at the default quantization of their model tags; temperature 0, 32,768-token context window, at most 4,096 answer tokens (gpt-oss and Qwen3.8: thinking enabled, 16,384) |
+| Commercial models | five, through their vendor APIs at high reasoning effort, without tools |
+| Context | prompt v1.0.1 with the byte-identical per-city schema text from [../schema/](../schema/); one stateless call per question |
+| Neo4j during scoring | 2025.10.1, read-only, 8 GiB heap, 20 GiB page cache |
+| Query timeout during scoring | 60 s per query |
+
+## July 2026 baselines (superseded)
 
 | | Value |
 | --- | --- |

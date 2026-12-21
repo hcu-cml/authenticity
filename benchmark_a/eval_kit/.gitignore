@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+runs/
+runs_ef/
+data/questions/
+data/schema/
+data/counts/
+neo4j/plugins/*.jar
+neo4j/dumps/

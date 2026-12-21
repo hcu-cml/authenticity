@@ -15,7 +15,7 @@ From nothing to a queryable city graph in four steps. Budget 20 minutes plus dow
 | Software | Docker, or a local Neo4j **2025.10.1 or newer** | | a dump loads only into the same or a newer version |
 | Python | 3.11+ | 3.14 | only for the tools and the benchmark harness |
 
-**Start with Hamburg.** It is the smallest full-stack city (all four provenance layers) and every derived-layer feature can be exercised on it. Add others only when you need cross-city results.
+**Start with Hamburg.** It is the only city with all four provenance layers (the Tier 2 deep-fusion instance), so every derived-layer feature can be exercised on it. For the quickest first restore, Helsinki is the smallest dump (0.15 GiB). Add others only when you need cross-city results.
 
 Install the Python dependencies for the tooling:
 

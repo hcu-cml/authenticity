@@ -91,9 +91,13 @@ python benchmark_a/harness/evaluate_model.py \
   --out /tmp/rescored_hamburg.jsonl
 ```
 
-Each generated query is re-executed against the live graph and re-compared with gold, so this reproduces the execution-accuracy decomposition end to end. Numbers should match [../benchmark_a/baselines/reports/](../benchmark_a/baselines/reports/), except for queries whose runtime sits near the 20 s timeout on your hardware.
+Each generated query is re-executed against the live graph and re-compared with gold, so this reproduces the execution-accuracy decomposition end to end. Numbers should match [../benchmark_a/baselines/reports/](../benchmark_a/baselines/reports/), except for queries whose runtime sits near the 20 s timeout on your hardware. These are the July 2026 runs (harness 1.0.0); the reference results of the paper come from harness 1.0.1 (B3).
 
 ### B3. Evaluate a new model
+
+For results comparable to the paper, use the evaluation kit, [../benchmark_a/eval_kit/README.md](../benchmark_a/eval_kit/README.md): harness 1.0.1 under the protocol in [../benchmark_a/PROTOCOL.md](../benchmark_a/PROTOCOL.md), with one stateless call per question, prompt v1.0.1, a 60 s query timeout, and Neo4j read-only during scoring. It produced the ten-model reference results in [../benchmark_a/baselines/v1.0.1/](../benchmark_a/baselines/v1.0.1/), including the execution-feedback track and the free-form split.
+
+The July scorer below evaluates one model on one question file. Its prompt (v1.0.0), 20 s timeout, and ranked-answer comparison predate harness 1.0.1, so its numbers are not comparable with the reference results.
 
 ```bash
 # local open-weight model through Ollama
@@ -163,7 +167,7 @@ docker compose exec neo4j neo4j-admin database dump neo4j --to-path=/backups
 
 | City | CityGML input | `--dataset-name` | `--target-crs` | OSM extract | Extra stages |
 | --- | --- | --- | --- | --- | --- |
-| Hamburg | one merged `.gml` (6.4 GB) | (single file) | none | `hamburg-260629.osm.pbf` | roof materials, LoD3 |
+| Hamburg | one merged CityGML 2.0 `.gml` (6.4 GB; LGV's CityGML 1.0 tiles merged via 3DCityDB) | (single file) | none | `hamburg-260629.osm.pbf` | roof materials, LoD3 |
 | Helsinki | one `.gml` | (single file) | none | `finland-260704.osm.pbf` | none |
 | Zurich | 78 tiles (13 GB) | `zurich` | none | `switzerland-260704.osm.pbf` | none |
 | New York | 20 tiles (13 GB), 14 upgraded from CityGML 1.0 | `nyc` | `EPSG:32618` | `new-york-260703.osm.pbf` | none |

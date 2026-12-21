@@ -15,7 +15,7 @@ To provide a multi-source, provenance-aware 3D city knowledge graph and a benchm
 The authors of the accompanying paper, at the Computational Methods Lab, HafenCity University Hamburg: Huynh Duc An Son Nguyen, Lukas Arzoumanidis, and Youness Dehbi.
 
 **Who funded the creation of the dataset?**
-Academic research at HafenCity University Hamburg. Funding acknowledgements are in the paper.
+Academic research at HafenCity University Hamburg.
 
 ---
 
@@ -36,7 +36,7 @@ Nodes are urban entities and their geometry: buildings, building parts, boundary
 | `ENRICHED_BY` edges | 373,211 | 3,011 | 100,312 | 1,078,893 | 1,390,723 | 2,946,150 |
 | `HAS_POI` edges | 22,219 | 1,797 | 13,587 | 52,449 | 91,487 | 181,539 |
 
-Node property records total 998.88 M and relationship property records 185.01 M (1.18 B properties). Buildings per city range from 2,980 (Helsinki, an inner-city core release) to 2,005,762 (Tokyo, 23 special wards).
+Node property records total 998.88 M and relationship property records 185.01 M (1.18 B properties). Buildings per city range from 2,980 (Helsinki, a single-district release, Kalasatama) to 2,005,762 (Tokyo, 23 special wards).
 
 **Does the dataset contain all possible instances or is it a sample?**
 It contains every building of each source's released extent, not a sample. What each source chooses to publish differs by more than an order of magnitude in area (Helsinki's 14 km² core against Hamburg's 7,117 km² federal-state bounding box), which is a property of the release boundaries, not of our selection. Tokyo is restricted to the PLATEAU B-core module set (`bldg`, `tran`, `brid`, `frn`, `veg`, `wtr`); land use, terrain, underground, and the PLATEAU ADE extensions are excluded by design as disproportionate in scale relative to their benchmark value.
@@ -62,7 +62,7 @@ Yes; relationships are the dataset. Typed, directed edges connect each building 
 **Are there recommended data splits?**
 Yes, for both benchmarks, and they are released rather than described:
 
-- Benchmark A: split **by template** into 1,024 development questions (59 templates, gold queries and materialized gold answers public) and 370 held-out test questions (25 unseen templates, gold withheld). Splitting by template, not by instance, means the test set contains unseen query patterns rather than unseen paraphrases of seen ones.
+- Benchmark A: split **by template** into 1,024 development questions (59 templates, gold queries and materialized gold answers public) and 370 held-out test questions (25 unseen templates, gold not in the release files). The test gold of suite 1.0 has been public since 27 July 2026: it was removed from the current files on 5 October 2026 but remains in the git history. The next suite version replaces the test split and keeps its gold private. A free-form split of 91 questions, written in their own words by six people not involved in template design, ships as questions only, with anonymous writer ids; its gold is held out. Splitting by template, not by instance, means the test set contains unseen query patterns rather than unseen paraphrases of seen ones.
 - Benchmark B: spatial-block 5-fold cross-validation within a city (out-of-fold predictions pooled so each entity is tested once) and leave-one-city-out for cross-city transfer.
 
 **Are there errors, sources of noise, or redundancies?**
@@ -103,7 +103,7 @@ Yes: five public agencies and the OpenStreetMap community. No data was collected
 
 1. CityGML is mapped to a labeled property graph; coordinates are stored verbatim.
 2. Non-metric sources are reprojected once at ingest: New York from EPSG:2263 (US survey feet) to EPSG:32618, Tokyo from EPSG:6697 (geographic degrees) to EPSG:6677. Without this, distances, areas, proximity queries, and footprint fusion would be wrong.
-3. Fourteen of New York's twenty tiles are CityGML 1.0 and were namespace-upgraded to 2.0.
+3. Fourteen of New York's twenty tiles are CityGML 1.0 and were namespace-upgraded to 2.0. Hamburg's LGV release consists of CityGML 1.0 tiles, which were imported into 3DCityDB and re-exported as one merged CityGML 2.0 file.
 4. Non-unique identifiers are resolved by content hash (dedup) or split onto synthesized ids, as described above.
 5. OSM footprints are matched to authoritative footprints through a confidence-weighted overlap graph (connected components over an overlap threshold of 0.3, selected by sensitivity analysis) and attached as `ENRICHED_BY` edges. Curated scalars from the **primary** match only are copied onto the authoritative node under `osm_*`; secondary matches stay on their OSM node.
 6. Derived scalars are namespaced (`osm_*`, `predicted_*`, `lod3_*`) so they can never overwrite an authoritative value. A generic source attribute whose slugged key would collide with a structural property is namespaced instead.
@@ -153,13 +153,13 @@ The dataset describes the built environment, not individuals, and should not be 
 The five graphs are distributed as offline `neo4j-admin database dump` archives (26.9 GiB total, written by Neo4j 2025.10.1) from the Zenodo record, openly downloadable without a personal request. This repository distributes the loaders and verification tools, the complete question suite with gold queries and materialized answers for the development split, the held-out test questions, the evaluation harness, cached baseline outputs, the per-city verification reports, and this documentation. A backend-neutral node and edge table export is produced by [tools/export_tables.py](tools/export_tables.py) for consumers who do not want a Neo4j dependency.
 
 **When will it be distributed and under what license?**
-Version 1.0.0, 2026-07-27. The graph dumps are released under CC BY 4.0. The OpenStreetMap-derived content in them (the OSM feature nodes, the `osm_*` properties, and the correspondence edges) is not relicensed and remains under ODbL 1.0; each source layer additionally retains its own license (Hamburg dl-de/by-2-0, Helsinki CC BY 4.0, Zurich swisstopo open government data terms, New York NYC OpenData terms, Tokyo PLATEAU Public Data License 1.0). Our annotations, question suite, and documentation are CC BY 4.0; the code is MIT. Attribution to OpenStreetMap and to the respective authoritative provider is required. Full terms and attribution strings: [DATA_LICENSES.md](DATA_LICENSES.md).
+Version 1.0.0, 2026-07-27. The graph dumps are released under CC BY 4.0. The OpenStreetMap-derived content in them (the OSM feature nodes, the `osm_*` properties, and the correspondence edges) is not relicensed and remains under ODbL 1.0; each source layer additionally retains its own license (Hamburg dl-de/by-2-0, Helsinki CC BY 4.0, Zurich swisstopo open government data terms, New York NYC Open Data Terms of Use, Tokyo Public Data License (PDL) 1.0). Our annotations, question suite, and documentation are CC BY 4.0; the code is MIT. Attribution to OpenStreetMap and to the respective authoritative provider is required. Full terms and attribution strings: [DATA_LICENSES.md](DATA_LICENSES.md).
 
 **Have any third parties imposed IP-based or other restrictions?**
 No restrictions beyond the source licenses above. All five authoritative sources permit redistribution with attribution. No export controls or regulatory restrictions apply.
 
 **Is there a DOI?**
-Yes: [10.5281/zenodo.21547210](https://doi.org/10.5281/zenodo.21547210). This DOI covers all versions and resolves to the latest; version 1.0.0 is [10.5281/zenodo.21547211](https://doi.org/10.5281/zenodo.21547211).
+Yes, two, each covering all versions and resolving to the latest. The graph dumps: [10.5281/zenodo.21547210](https://doi.org/10.5281/zenodo.21547210) (version 1.0.0 is [10.5281/zenodo.21547211](https://doi.org/10.5281/zenodo.21547211)). The question suite, task splits, code, and documentation in this repository: [10.5281/zenodo.25390297](https://doi.org/10.5281/zenodo.25390297).
 
 ---
 

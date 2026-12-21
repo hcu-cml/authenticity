@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use AuthentiCity, please cite the dataset (Zenodo DOI) and the accompanying paper."
+message: "If you use AuthentiCity, please cite the paper (preferred-citation) and the archive you use (graph dumps or benchmarks and code)."
 title: "AuthentiCity: Five Multi-Source, Provenance-Aware 3D City Knowledge Graphs"
 abstract: >-
   AuthentiCity is a multi-source, provenance-aware 3D city knowledge graph
@@ -68,11 +68,15 @@ references:
         given-names: Lukas
       - family-names: Dehbi
         given-names: Youness
-  - type: article
+  - type: conference-paper
     title: "pykci: A Compact Urban Knowledge Graph for Semantic and Spatial Queries using LLMs"
+    collection-title: "Proceedings of the 34th ACM International Conference on Advances in Geographic Information Systems (SIGSPATIAL '26)"
     year: 2026
-    url: "https://arxiv.org/abs/2607.01605"
-    notes: "arXiv:2607.01605; companion system paper describing the mapping pipeline."
+    doi: 10.1145/3841645.3843314
+    isbn: "979-8-4007-2950-8"
+    publisher:
+      name: "Association for Computing Machinery"
+    notes: "Companion system paper describing the mapping pipeline."
     authors:
       - family-names: Nguyen
         given-names: Huynh Duc An Son
@@ -80,3 +84,37 @@ references:
         given-names: Lukas
       - family-names: Dehbi
         given-names: Youness
+  - type: software
+    title: "AuthentiCity: Benchmarks, Code, and Documentation"
+    doi: 10.5281/zenodo.25390297
+    repository-code: "https://github.com/hcu-cml/authenticity"
+    notes: "Zenodo archive of this repository (question suite, task splits, code, documentation); the DOI covers all versions."
+    authors:
+      - family-names: Nguyen
+        given-names: Huynh Duc An Son
+      - family-names: Arzoumanidis
+        given-names: Lukas
+      - family-names: Dehbi
+        given-names: Youness
+preferred-citation:
+  type: conference-paper
+  title: "AuthentiCity: A Multi-Source Provenance-Aware Knowledge Graph and Benchmark for 3D City Models"
+  collection-title: "Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1 (KDD '27)"
+  conference:
+    name: "KDD '27"
+    city: "San Jose, CA"
+    country: US
+    date-start: "2027-08-01"
+    date-end: "2027-08-05"
+  year: 2027
+  doi: 10.1145/3862868.3871564
+  isbn: "979-8-4007-3134-1"
+  publisher:
+    name: "Association for Computing Machinery"
+  authors:
+    - family-names: Nguyen
+      given-names: Huynh Duc An Son
+    - family-names: Arzoumanidis
+      given-names: Lukas
+    - family-names: Dehbi
+      given-names: Youness

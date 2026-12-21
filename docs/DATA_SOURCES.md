@@ -9,10 +9,10 @@ Exactly where each city's data came from, what was in it, and what the pipeline 
 | | Hamburg | Helsinki | Zurich | New York | Tokyo |
 | --- | --- | --- | --- | --- | --- |
 | Provider | LGV Hamburg | Helsinki Region Infoshare | swisstopo | NYC Office of Technology and Innovation | MLIT Project PLATEAU |
-| Product | 3D-Stadtmodell LoD2 | Helsinki 3D city model | swissBUILDINGS3D 3.0 | 3D Building Model | 3D city model, 23 special wards |
+| Product | 3D-Gebäudemodell LoD2-DE Hamburg | Helsinki 3D city model | swissBUILDINGS3D 3.0 | 3D Building Model | 3D city model, 23 special wards |
 | Vintage | 2025 | 2019 | 2019 | 2016 | 2025 (v5) |
-| CityGML version | 2.0 | 2.0 | 2.0 | 1.0 and 2.0 mixed | 2.0 |
-| Level of detail | LoD2 | LoD2 | LoD2.3 | LoD1 to LoD2 | LoD1 to LoD3, predominantly LoD1 |
+| CityGML version | 1.0, merged into one 2.0 file | 2.0 | 2.0 | 1.0 and 2.0 mixed | 2.0 |
+| Level of detail | LoD2 | LoD2 | LoD2 | LoD1 to LoD2 | LoD1 to LoD3, predominantly LoD1 |
 | Source CRS | EPSG:25832 | EPSG:3879 | EPSG:2056 | EPSG:2263 (US survey feet) | EPSG:6697 (degrees) |
 | Graph CRS | EPSG:25832 | EPSG:3879 | EPSG:2056 | **EPSG:32618** | **EPSG:6677** |
 | Source files | 1 | 1 | 78 tiles | 20 district-area tiles | 2,335 files |
@@ -27,7 +27,7 @@ Portals, licenses, and required attribution strings: [../DATA_LICENSES.md](../DA
 
 ### Per-city notes that matter when querying
 
-**Hamburg.** LGV publishes the LoD2 model as map tiles. The single file ingested here was produced by importing those tiles into 3DCityDB and re-exporting one merged CityGML, so ingest sees one file whose bounding box is the union of the tiles. Identifiers are clean: no duplicates, no splits. This is the only city with derived layers.
+**Hamburg.** LGV publishes the LoD2 model as CityGML 1.0 map tiles. The single file ingested here was produced by importing those tiles into 3DCityDB and re-exporting one merged CityGML 2.0 file, so ingest sees one file whose bounding box is the union of the tiles. Identifiers are clean: no duplicates, no splits. This is the only city with derived layers.
 
 **Helsinki.** The smallest and, by attribute count, the richest city in the corpus (49 distinct source thematic keys, including floor area, volume, construction year, native storey count, building material, lifecycle status, and the provider's own pre-existing record-linkage metadata). 61 duplicate-id groups in the source were split onto synthesized ids with `source_gml_id` preserved. Also carries 31 bridges. The export has upstream-corrupted Finnish diacritics, retained verbatim.
 
@@ -57,10 +57,13 @@ Fusion outcome per city:
 | --- | --: | --: | --: | --: | --: | --: |
 | Matched to a city object | 356.7 k (30.0 %) | 4,281 (7.7 %) | 102.8 k (5.5 %) | 1.12 M (43.9 %) | 1.24 M (32.3 %) | 2.82 M (29.7 %) |
 | Standalone, net-new | 831.4 k (70.0 %) | 51.6 k (92.3 %) | 1.76 M (94.5 %) | 1.43 M (56.1 %) | 2.60 M (67.7 %) | 6.67 M (70.3 %) |
-| Buildings enriched | 331.3 k (85.3 %) | 2,476 (83.1 %) | 94.0 k (91.5 %) | 1.07 M (98.8 %) | 1.18 M (58.9 %) | 2.68 M (74.8 %) |
+| Buildings matched to an OSM building (the paper's OSM-enrichment share) | 329.6 k (84.9 %) | 2,416 (81.1 %) | 93.7 k (91.2 %) | 1.07 M (98.7 %) | 1.16 M (57.8 %) | 2.65 M (74.1 %) |
+| Buildings with any `ENRICHED_BY` edge (also counts matches to OSM POI polygons) | 331.3 k (85.3 %) | 2,476 (83.1 %) | 94.0 k (91.5 %) | 1.07 M (98.8 %) | 1.18 M (58.9 %) | 2.68 M (74.8 %) |
 | `ENRICHED_BY` edges | 373,211 | 3,011 | 100,312 | 1,078,893 | 1,390,723 | 2,946,150 |
 | `HAS_POI` edges | 22,219 | 1,797 | 13,587 | 52,449 | 91,487 | 181,539 |
 | `osm_*` property records copied | 2.26 M | 15.4 k | 601.5 k | 6.98 M | 5.12 M | 14.97 M |
+
+The first buildings row counts the buildings inside a building-to-building correspondence component (1:1, 1:n, n:1 or n:m), the share reported in the paper's overview table; the second also counts buildings whose only match is an OSM POI polygon, the definition used by the `quality/cross_source_conflict_<city>.md` reports.
 
 Standalone features are kept, not discarded: they are net-new knowledge outside the cadastral layer, each with an explicit `unmatched_reason` (`no_pykci_type` for kinds with no CityGML counterpart such as roads and land use, `no_containing_building` for points outside any footprint, `no_overlap` for polygons overlapping no authoritative footprint). The high standalone share on Zurich and Helsinki reflects release extent: their authoritative models cover a smaller area than the national OSM extract clipped to the same bounding box.
 

@@ -78,14 +78,16 @@ A labeled property graph in Neo4j. Core node labels: `Dataset`, `City`, `Distric
 
 ### Task Family A: natural-language to Cypher
 
-**1,394 questions, 84 schema-grounded templates, nine categories, five cities, three languages.** Split by template into a public **development set** (1,024 questions, gold Cypher and materialized gold answers included) and a **held-out test set** (370 questions, 25 unseen templates, gold withheld). Five categories are distinctive contributions: **spatial** (window, proximity, nearest neighbor, 3D structure, density), **cross-source** (authoritative against crowd-sourced agreement, and what the crowd layer reports where the authoritative source is silent), **provenance-filtered** (source and confidence constraints, including traps), **coverage-aware** (aggregates meaningful only over the covered subset), and **infeasible** (guard-verified questions with no valid answer). Feasibility is a property of the data, so the same template can flip category across cities.
+**1,394 questions, 84 schema-grounded templates, nine categories, five cities, three languages.** Split by template into a public **development set** (1,024 questions, gold Cypher and materialized gold answers included) and a **held-out test set** (370 questions, 25 unseen templates, gold not in the release files). The test gold of suite 1.0 has been public since 27 July 2026: it was removed from the current files on 5 October 2026 but remains in the git history. The next suite version replaces the test split and keeps its gold private. A third, **free-form split** (91 questions written in their own words by six people not involved in template design, with anonymous writer ids) ships as questions only; its gold is held out. Five categories are distinctive contributions: **spatial** (window, proximity, nearest neighbor, 3D structure, density), **cross-source** (authoritative against crowd-sourced agreement, and what the crowd layer reports where the authoritative source is silent), **provenance-filtered** (source and confidence constraints, including traps), **coverage-aware** (aggregates meaningful only over the covered subset), and **infeasible** (guard-verified questions with no valid answer). Feasibility is a property of the data, so the same template can flip category across cities.
 
-Every question passed a five-stage machine gate (executes, deterministic across three runs, non-empty unless permitted, guard-verified for infeasible, re-materialized on every rebuild), and 282 questions (20.2 %) were additionally reviewed by the authors. Reference results are cached in full: generated Cypher, per-question outcomes, exact prompts, and raw model responses.
+Every question passed a five-stage machine gate (executes, deterministic across three runs, non-empty unless permitted, guard-verified for infeasible, re-materialized on every rebuild), and 282 questions (20.2 %) were additionally reviewed by the authors. Reference results cover ten models under one single-call protocol ([benchmark_a/PROTOCOL.md](benchmark_a/PROTOCOL.md)): five open-weight models (Qwen2.5-Coder 14B and 32B, gpt-oss 20B and 120B, Qwen3.8 27B) and five commercial ones (Claude Sonnet 5, Fable 5.1 and Opus 5.5, GPT-6.1 Sol, GPT-6 Astra). Each model answers all 1,394 questions, one stateless call per question, with the same prompt, city schema and question.
 
-- **Claude Sonnet 5** (commercial frontier model, closed-book, schema only): 54 to 69 % execution accuracy across the five cities. Nearly all remaining mass is *executed-but-wrong*, that is semantic rather than syntax failure.
-- **qwen2.5-coder:7b** (local open-weight, Ollama Q4_K_M): 6 to 19 % execution accuracy, dominated by *errored* queries, largely hallucinated PostGIS `ST_*` functions in spatial tasks. It never abstains on an unanswerable question, so its infeasibility recall is 0 and its F1 undefined.
+- **No model exceeds 55.6 % execution accuracy on the held-out test questions**; the best open-weight model reaches 50.6 %.
+- Commercial models rarely produce a query that fails to execute (0.0 to 5.6 % of the test questions), so nearly all of their errors are *executed-but-wrong*, that is semantic rather than syntax failure. Open-weight models still lose 3.7 to 30.1 % to execution errors.
+- Every model scores 15 to 24 points lower on the benchmark-specific categories (spatial, cross-source, provenance, coverage-aware, LoD3) than on common Cypher skills (aggregation, filtering, multi-hop).
+- A separate execution-feedback track, with up to three retries given only the database error message, fixes 402 answers and breaks none, yet leaves that gap at 15 to 23 points: feedback repairs the Cypher interface, not the reasoning the benchmark targets.
 
-Even a strong commercial model leaves substantial headroom, concentrated in the provenance, coverage, and infeasibility categories. Details, file layout, scoring rules, and how to submit a run: [benchmark_a/README.md](benchmark_a/README.md).
+Full tables: [benchmark_a/baselines/v1.0.1/](benchmark_a/baselines/v1.0.1/). The July reference runs (two models, earlier protocol) remain in [benchmark_a/baselines/](benchmark_a/baselines/) and are superseded. Details, file layout, scoring rules, and how to submit a run: [benchmark_a/README.md](benchmark_a/README.md).
 
 ### Task Family B: graph representation learning
 
@@ -144,8 +146,8 @@ authenticity/
 ├── docker/                    Neo4j 2025.10.1 service matching the dumps
 ├── dumps/                     how to fetch the graphs + per-city count manifests
 ├── schema/                    per-city schema text given to the models
-├── benchmark_a/               NL-to-Cypher: questions, splits, harness,
-│                              verification reports, cached baselines
+├── benchmark_a/               NL-to-Cypher: questions, splits, harness, protocol,
+│                              evaluation kit, verification reports, baselines
 ├── benchmark_b/               representation learning: tasks, protocols, splits
 ├── quality/                   per-city verification and anomaly reports
 ├── stats/                     per-city content metrics (machine-readable)
@@ -153,7 +155,7 @@ authenticity/
                                cross-source conflict analysis
 ```
 
-Files under `benchmark_a/`, `quality/`, `stats/`, `schema/`, and `dumps/counts/` are staged from the construction repository by a script, so the release can be rebuilt after any pipeline re-run rather than hand-curated. That script also enforces the two release invariants: no held-out gold and no credentials or local paths leave the source repo.
+Files under `benchmark_a/`, `quality/`, `stats/`, `schema/`, and `dumps/counts/` are staged from the construction repository by a script, so the release can be rebuilt after any pipeline re-run rather than hand-curated. That script also enforces the two release invariants: no held-out gold and no credentials or local paths leave the source repo. The first has held since 5 October 2026; the July pre-release still contained the suite-1.0 test gold, which therefore remains in the git history (see [CHANGELOG.md](CHANGELOG.md)).
 
 ---
 
@@ -168,7 +170,7 @@ The question suite is machine-generated from schema-grounded templates whose slo
 ## Licenses in short
 
 - **Graph dumps (the data):** CC BY 4.0, the license of the Zenodo record. The OpenStreetMap-derived content in them (the OSM feature nodes, the `osm_*` properties, and the correspondence edges) is not relicensed and remains under ODbL 1.0. Attribution to OpenStreetMap **and** to the respective authoritative provider is required for any use or redistribution.
-- **Source layers:** each retains its own license: Hamburg dl-de/by-2-0, Helsinki CC BY 4.0, Zurich swisstopo open government data terms, New York NYC OpenData terms, Tokyo PLATEAU Public Data License 1.0.
+- **Source layers:** each retains its own license: Hamburg dl-de/by-2-0, Helsinki CC BY 4.0, Zurich swisstopo open government data terms, New York NYC Open Data Terms of Use, Tokyo Public Data License (PDL) 1.0.
 - **Our annotations, question suite, and documentation:** CC BY 4.0 ([LICENSE](LICENSE)).
 - **Code in this repository:** MIT ([LICENSE-CODE](LICENSE-CODE)).
 
@@ -178,7 +180,7 @@ Full text, attribution strings, and per-source redistribution notes: [DATA_LICEN
 
 ## Citation
 
-Please cite both the dataset and the paper.
+Please cite the paper, together with the archive you use: the graph dumps (10.5281/zenodo.21547210) or the benchmarks and code (10.5281/zenodo.25390297).
 
 ```bibtex
 @dataset{nguyen_authenticity_data_2026,
@@ -194,17 +196,35 @@ Please cite both the dataset and the paper.
 ```
 
 ```bibtex
-@misc{nguyen_authenticity_2026,
-  title         = {{AuthentiCity}: A Multi-Source Provenance-Aware Knowledge Graph
-                   and Benchmark for 3D City Models},
-  author        = {Huynh Duc An Son Nguyen and Lukas Arzoumanidis and Youness Dehbi},
-  year          = {2026},
-  eprint        = {2607.25243},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.DB},
-  url           = {https://arxiv.org/abs/2607.25243}
+@software{nguyen_authenticity_code_2026,
+  author    = {Nguyen, Huynh Duc An Son and Arzoumanidis, Lukas and Dehbi, Youness},
+  title     = {{AuthentiCity}: Benchmarks, Code, and Documentation},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25390297},
+  url       = {https://doi.org/10.5281/zenodo.25390297}
 }
 ```
+
+```bibtex
+@inproceedings{nguyen_authenticity_2027,
+  title     = {{AuthentiCity}: A Multi-Source Provenance-Aware Knowledge Graph
+               and Benchmark for 3D City Models},
+  author    = {Nguyen, Huynh Duc An Son and Arzoumanidis, Lukas and Dehbi, Youness},
+  booktitle = {Proceedings of the 33rd ACM SIGKDD Conference on Knowledge
+               Discovery and Data Mining V.1},
+  series    = {KDD '27},
+  year      = {2027},
+  location  = {San Jose, CA, USA},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  isbn      = {979-8-4007-3134-1},
+  doi       = {10.1145/3862868.3871564},
+  url       = {https://doi.org/10.1145/3862868.3871564}
+}
+```
+
+A preprint of the paper is on arXiv: [2607.25243](https://arxiv.org/abs/2607.25243).
 
 The mapping pipeline is described in a companion system paper:
 
