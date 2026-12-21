@@ -97,8 +97,8 @@ EDGE_SPECS = [
 ]
 
 # Labels read purely to build y; their nodes/edges are NEVER added to the graph (leakage guard).
-# Three independent targets, each optional per city -- see PROGRESS.md S1/S2/S8-REAL for the
-# per-city survey: roof type (Hamburg + Helsinki), building function/use (Hamburg only at usable
+# Three independent targets, each optional per city -- labelled buildings per city and task are in
+# experiments/release/label_availability.md: roof type (Hamburg + Helsinki), building function/use (Hamburg only at usable
 # coverage), and ML-predicted roof material (Hamburg only -- it's a model output, not a relation,
 # so it has no `via_relation`, just the direct property).
 LABEL_SPECS = {

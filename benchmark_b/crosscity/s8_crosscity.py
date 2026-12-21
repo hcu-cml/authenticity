@@ -65,8 +65,9 @@ def combine_cities(graphs):
         d[nt].feat_names = union
 
     # Building extras: global label, prov features, pos, city tag.
-    # Not every city carries the roof-type label (NYC/Tokyo/Zurich don't -- see PROGRESS.md S1
-    # city survey); those graphs simply contribute an all-unlabeled (-1) column below.
+    # Not every city carries the roof-type label (NYC/Tokyo/Zurich don't -- see
+    # experiments/release/label_availability.md); those graphs simply contribute an all-unlabeled
+    # (-1) column below.
     has_roof = [g for g in graphs if "label_codes" in g["Building"]]
     allcodes = sorted(set().union(*[set(g["Building"].label_codes) for g in has_roof])) if has_roof else []
     code2y = {c: i for i, c in enumerate(allcodes)}

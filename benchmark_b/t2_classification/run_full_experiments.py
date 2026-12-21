@@ -4,16 +4,16 @@ building-function classification, T3 cross-source matching -- agnostic vs. prove
 single-city and cross-city where the label supports it.
 
 Run neo4j_loader.py --cache for each city first (see README.md, Setup); this script only reads
-the cached graph_<city>.pt files, so it never needs Neo4j itself.
+the cached graph_<city>.pt files; only the T1 targets are read from Neo4j
+(t1_regression.load_target), so all five city databases must be live for the T1 part.
 
-SCOPE, and why (see PROGRESS.md S1 city survey for the underlying schema check):
+SCOPE, and why (labelled buildings per city and task: experiments/release/label_availability.md):
   * T1 height:    all 5 cities. NYC (all buildings) and Zurich (6,685 buildings) have no measured height, so
                   their target is derived from the bounding-box z-extent (t1_regression.load_target).
-                  The cross-city leave-one-city-out numbers are this benchmark's central claim, so
-                  they use CROSSCITY_SEEDS (10), not the default 3 -- reseeded once specifically to
-                  check the effect wasn't noise (it held up; see PROGRESS.md S8-REAL). October 2026:
-                  those July cross-city numbers were withdrawn (target column left in the
-                  inputs; see README.md, Corrections, and experiments/code/b1_crosscity_ablation.py).
+                  The July cross-city leave-one-city-out runs use CROSSCITY_SEEDS (10), not the
+                  default 3. October 2026: those cross-city numbers were withdrawn (target column
+                  left in the inputs; see README.md, Corrections, and
+                  experiments/code/b1_crosscity_ablation.py).
   * T2 roof type: only Hamburg and Helsinki carry this label; the other three cities have none.
                   Single-city definitive run on the full Hamburg dump, plus a Hamburg<->Helsinki
                   cross-city transfer test (the only two-city pair where it is meaningful).
@@ -98,7 +98,7 @@ def run_t1(graphs):
 def _to_merged_3class(g):
     """A copy of `g` whose roof-type label is the merged {Flat, Gable-family, Other} scheme instead
     of the raw ALKIS codes. Cross-city transfer combines Hamburg's 7 classes with Helsinki's, whose
-    tail is nearly empty (see PROGRESS.md S1/S2); the raw label space would make the rare classes
+    tail is nearly empty; the raw label space would make the rare classes
     vanish on one side of the transfer, same reason the single-city spatial CV uses this merge."""
     y3, names3 = SP.merged_3class(g)
     g2 = g.clone()
@@ -140,11 +140,12 @@ def run_t2_function(graphs):
 
 
 def run_t1_roof_material(graphs):
-    """T1's cross-source-completion instance: an external ML model predicts roof material for
-    ~50% of Hamburg buildings; we predict it for the rest from graph structure. `probe` (no OSM
-    exposure by construction) vs. the graph methods (which can see the matched OsmBuilding via
-    message passing) IS the circularity check the task needs -- see PROGRESS.md's addendum for why
-    that comparison is the right one given this schema (every edge out of Building touches OSM)."""
+    """T1's cross-source-completion instance: the upstream ML model predicts roof material for
+    ~50% of Hamburg buildings; we predict it for the rest from graph structure. The upstream model
+    was trained on OSM roof-material labels, and OSM roof:material is never an input here. `probe`
+    (no OSM exposure by construction) vs. the graph methods (which can see the matched OsmBuilding
+    via message passing; every edge out of Building touches OSM) bounds how much the graph adds,
+    but does not rule out leakage through the upstream model's training labels."""
     print("\n########## T1 -- roof-material imputation, cross-source completion (Hamburg only) ##########")
     out = {}
     methods_use_prov = {"probe": False, "probe_prov": True, "gnn": False, "gat": False, "hgt": False,
