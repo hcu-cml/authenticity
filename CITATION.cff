@@ -15,6 +15,8 @@ abstract: >-
   graph representation learning under provenance-agnostic and provenance-aware
   protocols.
 type: dataset
+# version and date-released are those of the graph dumps (graphs 1.0.0 on Zenodo,
+# 27 July 2026), which repository releases leave unchanged.
 version: 1.0.0
 date-released: "2026-07-27"
 doi: 10.5281/zenodo.21547210

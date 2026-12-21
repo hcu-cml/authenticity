@@ -220,7 +220,7 @@ Deciding whether a pair is linked at all is mostly geometric. Deciding which of 
 
 ### Qualitative
 
-The paper's t-SNE figure (`figures/fig_prov_tsne.pdf`) shows the T3 embeddings. We measure it by 10-NN label purity in the full embedding (50,000 Hamburg buildings; `fig_prov_tsne_metrics.json`):
+The t-SNE figure that the paper refers to in Section 5.3 (`figures/fig_prov_tsne.pdf`) shows the T3 embeddings. We measure it by 10-NN label purity in the full embedding (50,000 Hamburg buildings; `fig_prov_tsne_metrics.json`):
 
 | | OSM coverage (chance 0.747) | ML roof-material coverage (chance 0.500) |
 | --- | --: | --: |

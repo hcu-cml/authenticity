@@ -62,7 +62,7 @@ Release 1.0.0 will complete the repository for the paper: evaluation harness 1.0
 
 ---
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-21)
 
 Completes the repository for the KDD '27 paper. Ships with graphs 1.0.0 (unchanged), question suite 1.0 (no gold answer changed), and evaluation harness 1.0.1.
 
