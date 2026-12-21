@@ -65,7 +65,7 @@ Runs in two halves. *Precheck* profiles the source files with no database involv
 
 **Result.** No city loses a building: distinct source ids equal graph building nodes everywhere. Findings that this gate produced and that changed the pipeline:
 
-- **Identity collapse on non-unique ids.** Zurich (45) and Helsinki (61) buildings were collapsing into shared nodes because top-level features merge on `gml:id`. Fixed at ingest with content-hash identity resolution, which distinguishes a genuine duplicate (deduplicate) from two distinct features sharing an id (split onto a synthesized id, original kept in `source_gml_id`). Tokyo's ward tiling turned out to be the extreme case: 975,077 byte-identical replicas deduplicated, 468 distinct same-id features split. Traceability record: [../quality/duplicate_ids_traceability.md](../quality/duplicate_ids_traceability.md).
+- **Identity collapse on non-unique ids.** Zurich (45) and Helsinki (61) buildings were collapsing into shared nodes because top-level features merge on `gml:id`. Fixed at ingest with content-hash identity resolution, which distinguishes a genuine duplicate (deduplicate) from two distinct features sharing an id (split onto a synthesized id, original kept in `source_gml_id`). Tokyo's ward tiling turned out to be the extreme case: 975,077 byte- or geometry-identical replicas deduplicated, 468 distinct same-id features split. Traceability record: [../quality/duplicate_ids_traceability.md](../quality/duplicate_ids_traceability.md).
 - **Height sentinels.** Tokyo's `-9999` heights (36,071 buildings) and `9999` storey counts (225,776) were found here and are preserved verbatim, excluded from statistics rather than repaired.
 - **Known benign flags.** Each report lists flags that were investigated and found benign or false-positive, with the reason: identity-collapse fan-out on genuinely large single buildings (verified against the source), spatial outliers that are simply the city's full extent, high OSM orphan rates where the OSM extract covers more area than the authoritative release, and no-geometry placeholder features that are a source artifact. These are documented rather than silenced, because a reviewer should see what the gate flagged and why it was dismissed.
 
@@ -79,7 +79,7 @@ Per-city reports: [../quality/stats_control_*.md](../quality/).
 
 Not a pass-or-fail gate but a measurement, run per city over the fused graph: how many buildings carry a value from more than one source for the same attribute, and how far apart those values are. It quantifies the phenomenon the benchmark's cross-source category asks models to reason about. Hamburg, for instance, has 3,641 buildings with a dual-sourced roof material (ML prediction and OSM tag), 3,404 with a dual-sourced height, and 144,364 with dual-sourced storey counts.
 
-Per-city reports: [../quality/cross_source_conflict_*.md](../quality/). Reproduce with [../tools/osm_citygml_conflict_analysis.py](../tools/osm_citygml_conflict_analysis.py).
+Per-city reports: [../quality/cross_source_conflict_*.md](../quality/). Reproduce the attribute-conflict measurements with [../tools/osm_citygml_conflict_analysis.py](../tools/osm_citygml_conflict_analysis.py); the correspondence-component counts also need pykci's OSM fusion summary of the city (`--summary`), which is not shipped.
 
 ---
 
@@ -99,7 +99,7 @@ The question suite has its own five gates, applied to every question before rele
 
 **Human review, and why the machine gates are not enough.** 282 questions (20.2 %), stratified by category, difficulty, city, and language, were reviewed by the authors. The review's material finding is a defect the executable gates had passed: five proximity templates used a radius argument that Neo4j Spatial interprets in kilometres against a geographic layer, while the R-tree stores Cartesian metres, so the effective radius collapsed to a few metres and those gold queries returned near-empty results. G1 to G4 accepted them because a `count` gold always returns one row and the ranked golds carried `allow_empty`. All five were rewritten and the suite was regenerated and re-verified on all five graphs. Two further notes were accepted without change (a harmless extra context column on two Helsinki aggregates, and the Tokyo storey sentinel appearing at the top of a ranked answer, which is correct with respect to the stored graph).
 
-That episode is the honest answer to "who checked the gold?": the machine gate catches execution, determinism, and emptiness; only inspection of the returned *distributions* catches a query that runs cleanly and means the wrong thing. Both are needed, and the cached baseline results predate this particular fix, which is stated explicitly in [../benchmark_a/baselines/README.md](../benchmark_a/baselines/README.md).
+That episode is the honest answer to "who checked the gold?": the machine gate catches execution, determinism, and emptiness; only inspection of the returned *distributions* catches a query that runs cleanly and means the wrong thing. Both are needed. The superseded July 2026 baseline runs predate this particular fix, which is stated in [../benchmark_a/baselines/README.md](../benchmark_a/baselines/README.md); the paper's reference results ([../benchmark_a/baselines/v1.0.1/](../benchmark_a/baselines/v1.0.1/)) were run on the corrected suite.
 
 ---
 

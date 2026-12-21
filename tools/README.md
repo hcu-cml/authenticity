@@ -6,7 +6,7 @@ Small, dependency-light utilities. All read a live Neo4j graph or the files in t
 | --- | --- |
 | [verify_restore.py](verify_restore.py) | check a restored city graph against the manifest written at dump time: node, relationship, building, OSM, correspondence, and derived-layer counts, plus the R-tree layers and a real index query. **Run this before reporting any number from a restored graph.** |
 | [export_tables.py](export_tables.py) | export a graph to backend-neutral node and edge tables (Parquet with `pyarrow`, otherwise CSV) with provenance as first-class columns, for consumers who do not want a Neo4j dependency |
-| [osm_citygml_conflict_analysis.py](osm_citygml_conflict_analysis.py) | measure cross-source disagreement per city: how many buildings carry a value from more than one source for the same attribute, and how far apart those values are. Reproduces the reports in [../quality/](../quality/) |
+| [osm_citygml_conflict_analysis.py](osm_citygml_conflict_analysis.py) | measure cross-source disagreement per city: how many buildings carry a value from more than one source for the same attribute, and how far apart those values are. Reproduces the attribute-conflict measurements in [../quality/](../quality/); the correspondence-component counts need pykci's OSM fusion summary (`--summary`), which is not shipped |
 | [build_template_inventory.py](build_template_inventory.py) | regenerate `benchmark_a/template_inventory.{md,csv}` from the shipped question files and the template module. No database needed |
 
 ```bash
@@ -18,7 +18,7 @@ python tools/osm_citygml_conflict_analysis.py --dataset hamburg_citygml2_lod2_20
 python tools/build_template_inventory.py --check
 ```
 
-Connection defaults are `bolt://localhost:7687` with the credentials from the shipped Docker configuration; override with `--uri`, `--user`, `--password`, or the `NEO4J_URI`, `NEO4J_USER`, and `NEO4J_PASSWORD` environment variables.
+Connection defaults are `bolt://localhost:7687` with the credentials from the shipped Docker configuration; override with `--uri`, `--user`, `--password`, or the `NEO4J_URI`, `NEO4J_USER`, and `NEO4J_PASSWORD` environment variables (`verify_restore.py`, `export_tables.py`; `osm_citygml_conflict_analysis.py` uses the defaults only).
 
 ## Notes
 

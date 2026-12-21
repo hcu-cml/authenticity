@@ -12,7 +12,7 @@ Numbers in this document come from the released artifacts, not from re-derivatio
 To provide a multi-source, provenance-aware 3D city knowledge graph and a benchmark that evaluates reasoning over source origin, confidence, coverage, and cross-source agreement. Existing text-to-query benchmarks are built on single-source schemas where every fact is equally trustworthy, and existing urban graph benchmarks flatten heterogeneous sources into one canonical layer. Neither exercises the reasoning that real urban data integration demands: deciding which of two disagreeing sources to trust, recognizing that an aggregate over a half-covered attribute is only meaningful relative to the covered subset, or declining a question the data cannot answer.
 
 **Who created the dataset?**
-The authors of the accompanying paper, at the Computational Methods Lab, HafenCity University Hamburg: Huynh Duc An Son Nguyen, Lukas Arzoumanidis, and Youness Dehbi.
+The authors of the accompanying paper, at HafenCity University Hamburg, Computational Methods: Huynh Duc An Son Nguyen, Lukas Arzoumanidis, and Youness Dehbi.
 
 **Who funded the creation of the dataset?**
 Academic research at HafenCity University Hamburg.
@@ -68,7 +68,7 @@ Yes, for both benchmarks, and they are released rather than described:
 **Are there errors, sources of noise, or redundancies?**
 Yes, documented and preserved rather than silently repaired:
 
-- **Non-unique source identifiers.** Helsinki (61 groups) and Zurich (45 occurrences) ship repeated `gml:id`s; Tokyo's ward packages repeat entire tiles. Identity resolution at ingest distinguishes genuine duplicates from distinct features sharing an id by full-content hash: Tokyo deduplicates 975,077 byte-identical replicas and splits 468 distinct same-id features; Zurich splits 40 and deduplicates 5; Helsinki splits 61. Split features get a synthesized id with the original kept in `source_gml_id`, so export re-emits the original. No city loses a building: distinct source ids equal graph building nodes everywhere ([quality/duplicate_ids_traceability.md](quality/duplicate_ids_traceability.md)).
+- **Non-unique source identifiers.** In Helsinki and Zurich, 184 buildings share their `gml:id` with another building (Helsinki 122 in 61 groups, Zurich 62 in 17 groups); Tokyo's ward packages repeat entire tiles. Identity resolution at ingest distinguishes genuine duplicates from distinct features sharing an id by content and geometry hashes: Tokyo deduplicates 975,077 byte- or geometry-identical replicas and splits 468 distinct same-id features; Zurich splits 40 and deduplicates 5; Helsinki splits 61. Split features get a synthesized id with the original kept in `source_gml_id`, so export re-emits the original. No city loses a building: distinct source ids equal graph building nodes everywhere ([quality/duplicate_ids_traceability.md](quality/duplicate_ids_traceability.md)).
 - **Source sentinels.** Tokyo's PLATEAU export uses `-9999` for missing `measuredHeight` (36,071 buildings) and `9999` for storey counts (225,776 buildings, 11.3 %). Both are kept verbatim under the lossless-ingest principle and must be excluded from statistics; every gold query that aggregates height guards with `> -999`. This is documented as a data caveat, not repaired.
 - **Upstream encoding damage.** The Helsinki export carries corrupted Finnish diacritics (1,490 Unicode replacement characters across 283 values), retained as-is while the integrity gates confirm faithful preservation.
 - **Redundancy by design.** The same fact can appear twice on purpose: an authoritative value and its crowd-sourced counterpart under `osm_*`. That is the point of the dataset, not noise.
@@ -115,9 +115,9 @@ Yes, and it is publicly re-obtainable from the portals and Geofabrik. Within the
 Yes: pykci (MIT) builds the graphs; this repository holds the benchmark harness and release tooling.
 
 **Was the data validated?**
-Every released instance passes automated gates before it is dumped:
+The mapping is validated once on reference models, and every released instance passes automated gates before it is dumped:
 
-- **Lossless CityGML round-trip census.** Ingest to Neo4j and export back reproduces every element local name, attribute, leaf text, and coordinate token of the source (the appearance and material module is excluded by design). Proven on all LoD 0 to 4 and all ten thematic modules.
+- **Lossless CityGML round-trip census (mapping, on reference models).** Ingest to Neo4j and export back reproduces every element local name, attribute, leaf text, and coordinate token of the source (the appearance and material module is excluded by design). Proven on all LoD 0 to 4 and all ten thematic modules; it is not re-run on each released city ([docs/QUALITY_GATES.md](docs/QUALITY_GATES.md)).
 - **OSM ingestion completeness census.** For each city the fused graph is re-derived from the source `.osm.pbf` through the same extraction code path and checked at five levels: every admitted feature present exactly once (no missing, no extras), tags reconstructing losslessly by canonical hash, geometry verbatim, the attach-or-orphan partition exact, and every node R-tree registered with provenance. All five cities passed with zero missing and zero extra features ([quality/osm_census_*.md](quality/)).
 - **Per-city statistical and anomaly control** before and after ingestion: duplicate and placeholder ids, degenerate geometry, coordinate ranges, height and vertex outliers, coverage, and fan-out ([quality/stats_control_*.md](quality/)).
 
@@ -136,7 +136,7 @@ Provenance- and confidence-aware data fusion and conflation; quality assurance a
 **Is there anything about the composition or collection that might affect future uses?**
 Yes, and consumers should read these before drawing conclusions:
 
-- **Circularity for roof material.** The roof-material classifier was trained using OSM labels, so OSM-derived features leak information about that target. Report both protocol variants (with and without the OSM layer as input), and do not read the ML-vs-OSM agreement figure as independent validation. On the released Hamburg graph only 3.5 % of labeled buildings carry a matched OSM `roof:material` tag, which bounds the leakage but does not remove the concern.
+- **Circularity for roof material.** The roof-material classifier was trained using OSM labels, so OSM-derived features can leak information about that target. Do not use the OSM `roof:material` attribute as an input when predicting roof material (Benchmark B never does), and do not read the ML-vs-OSM agreement figure as independent validation. On the released Hamburg graph only 3.5 % of labeled buildings have a matched OSM building with this tag, which limits but does not rule out leakage through other OSM features.
 - **Coverage is uneven by design.** Roof type spans two of five cities, building function one. A benchmark result reported on the best-covered city alone would misrepresent the dataset.
 - **Source vintages differ** (2016 to 2025). Cross-city comparisons of, for example, building stock are comparisons of differently dated snapshots.
 - **Proximity edges are deliberately absent.** Materialized building-to-building proximity edges explode edge counts at city scale, so they are opt-in in the pipeline and off in every release graph. Proximity is answered at query time through the R-tree and centroid distances, which is also what the benchmark's gold queries do.

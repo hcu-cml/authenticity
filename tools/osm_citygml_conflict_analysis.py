@@ -19,13 +19,16 @@ both analyses plain graph traversals.
      (OSM `roof:material`, copied onto the enriched building as `osm_roof_material`, vs.
      our ML `predictedroofmaterial`), how often they agree once the OSM free-text
      vocabulary is folded to the 5 ML classes. This is the "dual-sourced attribute"
-     story: for some cities OSM adds a second, independent roof opinion per building;
+     story: for some cities OSM adds a second roof opinion per building (not an independent
+     one: the roof-material classifier was trained on OSM labels);
      for others there is no overlap at all.
 
 Usage:
-    py bench/osm_citygml_conflict_analysis.py \
-        --dataset hamburg_citygml2_lod2_2025_roofmats.gml \
-        --summary output/hamburg-260629.osm_osm_summary.md --city hamburg
+    python tools/osm_citygml_conflict_analysis.py \
+        --dataset hamburg_citygml2_lod2_2025.gml --city hamburg \
+        [--summary <pykci OSM fusion summary .md of that city, not shipped>]
+
+Without --summary the correspondence-component counts are reported as 0.
 """
 
 import argparse

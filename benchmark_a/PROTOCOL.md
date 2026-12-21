@@ -23,7 +23,7 @@ Each question is answered in one fresh, stateless request containing exactly the
 - Prompt caching reuses computation for a byte-identical prefix (rules and schema) and adds no information.
 - Agents and chat sessions are not models under test here: their context accumulates across questions.
 
-Verification: every answer records the SHA-256 of the exact prompt sent. `harness/audit_context.py` re-derives each prompt from the pinned data, compares the hashes, and checks that input tokens per prompt character stay flat over the run (a rising trend would mean carried-over context). The smoke test also asks the same questions in reverse order in fresh processes: a deterministic local model must give identical answers.
+Verification: every answer records the SHA-256 of the exact prompt sent. `eval_kit/harness/audit_context.py` re-derives each prompt from the pinned data, compares the hashes, and checks that input tokens per prompt character stay flat over the run (a rising trend would mean carried-over context). The smoke test also asks the same questions in reverse order in fresh processes: a deterministic local model must give identical answers.
 
 ## Decoding
 
@@ -38,17 +38,18 @@ Settings live in `eval_kit/config/models.json` and are recorded with each model'
 
 ## Scoring
 
-Scoring logic is in `harness/evaluate_model.py`, applied by `harness/score.py`.
+Scoring logic is in `eval_kit/harness/evaluate_model.py`, applied by `eval_kit/harness/score.py`, which passes the 60 s query timeout of `config/run.json` (run standalone, `evaluate_model.py` defaults to 20 s).
 
 - A feasible question is correct if and only if the generated query executes (read transaction, 60 s timeout) and returns the gold rows: column names ignored, floats rounded to two decimals, rows as a multiset. For ranked templates the order must match the gold query's order on the live graph.
 - An infeasible question is correct if and only if the answer is `REFUSE`. A query that runs and returns nothing is still a miss.
 - Feasible outcomes sum to 100 %: EX (correct), Ex-wr (ran, wrong), Err (failed), O-ref (refused). Inf-F1 is the F1 of infeasibility detection with over-refusals as false positives.
-- Gold replay (`harness/gold_replay.py`) must reproduce every stored gold answer on the scoring machine before any model is scored.
+- Gold replay (`eval_kit/harness/gold_replay.py`) must reproduce every stored gold answer on the scoring machine before any model is scored.
 
 ## Statistics in the report
 
 - 95 % intervals are bootstrap intervals that resample templates, not questions, since the questions of one template are correlated.
 - Paired comparisons use the same questions for both models: exact McNemar test on correctness, Wilcoxon signed-rank test on per-question latency, and median per-question ratios for latency and execution time.
+- The paper's model comparison is a paired bootstrap over templates (`eval_kit/harness/paired_bootstrap.py`, 10,000 resamples, seed 0): every model against Claude Sonnet 5 in pooled accuracy (correct answers plus correct refusals) over all 1,394 questions, resampling templates with all their questions in every city, with a 95 % interval and a two-sided bootstrap p value.
 
 ## Runtime measurement
 
@@ -69,6 +70,6 @@ A separate track with its own interaction budget; the single-call protocol above
 | Budget | at most three retries (four calls) per question |
 | Never sent | gold rows, correctness, feasibility, result rows |
 | Model settings | identical to the single-call run; earlier reasoning is not passed back |
-| Scoring | answers identical to the single-call answer keep their single-call score; every changed answer is scored with the unchanged scorer after a fresh gold replay (`harness/score_ef_delta.py`) |
+| Scoring | answers identical to the single-call answer keep their single-call score; every changed answer is scored with the unchanged scorer after a fresh gold replay (`eval_kit/harness/score_ef_delta.py`) |
 
 Generation and execution share the machine in this track, so its latencies are not comparable with the single-call timings; the track reports calls and tokens as its budget.

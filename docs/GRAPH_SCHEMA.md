@@ -128,7 +128,7 @@ These are copied from the **primary** match only. Values from secondary matches 
 
 **Ignore `Entity`, `SpatialLayer`, and `RTREE_*`.** They are index plumbing. `MATCH (n) RETURN count(n)` legitimately includes R-tree nodes (202.6 k across the corpus); domain counts should name a domain label.
 
-**Rank deterministically.** Add a tie-break on `id` to any `ORDER BY ... LIMIT k`, otherwise the result is not reproducible. The benchmark's gold queries always do, and missing tie-breaks were the single most common baseline failure.
+**Rank deterministically.** Add a tie-break on `id` to any `ORDER BY ... LIMIT k`, otherwise the result is not reproducible. The benchmark's gold queries always do, and missing tie-breaks were the single most common failure in the July 2026 baseline runs.
 
 **`BuildingPart` is not a `Building`.** Zurich's 12.0 k parts are reached through `HAS_BUILDING_PART` and are excluded from building counts and from the R-tree on purpose.
 

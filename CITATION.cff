@@ -33,15 +33,15 @@ authors:
     given-names: Huynh Duc An Son
     orcid: "https://orcid.org/0000-0001-8711-1587"
     email: son.nguyen@hcu-hamburg.de
-    affiliation: "HafenCity University Hamburg, Computational Methods Lab"
+    affiliation: "HafenCity University Hamburg, Computational Methods"
   - family-names: Arzoumanidis
     given-names: Lukas
     orcid: "https://orcid.org/0000-0001-6668-1695"
-    affiliation: "HafenCity University Hamburg, Computational Methods Lab"
+    affiliation: "HafenCity University Hamburg, Computational Methods"
   - family-names: Dehbi
     given-names: Youness
     orcid: "https://orcid.org/0000-0003-0133-4099"
-    affiliation: "HafenCity University Hamburg, Computational Methods Lab"
+    affiliation: "HafenCity University Hamburg, Computational Methods"
 keywords:
   - 3D city model
   - CityGML

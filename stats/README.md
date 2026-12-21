@@ -1,6 +1,6 @@
 # Per-city content metrics
 
-`<city>_content_metrics.json`, one per city: a machine-readable profile of the released graph, measured against the live graph at release time. These are the numbers behind the per-city tables in the paper and in [../docs/](../docs/), so a claim can be checked without restoring 27 GiB.
+`<city>_content_metrics.json`, one per city: a machine-readable profile of the released graph, measured against the live graph at release time. These are the numbers behind the per-city tables in the paper and in [../docs/](../docs/), so a claim can be checked without restoring 27 GiB. The paper's thematic-key counts (Table 2) exclude the two derived keys `ground_z` and `has_bbox_envelope`, which the `building_keys_by_class.thematic` lists include.
 
 Each file records:
 

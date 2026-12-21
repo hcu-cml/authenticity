@@ -1,6 +1,6 @@
 # Human review of the question suite
 
-The machine gates (G1 to G4) prove that a gold query executes, is deterministic, and returns something. They cannot prove that it means what the question asks. That is what this review is for, and it earned its place: it found a defect that all four gates had passed.
+The per-question machine gates (G1 to G4; G5 re-materializes all gold on every rebuild) prove that a gold query executes, is deterministic, and returns something. They cannot prove that it means what the question asks. That is what this review is for, and it earned its place: it found a defect that all four gates had passed.
 
 ## The sample
 
@@ -10,7 +10,7 @@ The machine gates (G1 to G4) prove that a gold query executes, is deterministic,
 python ../harness/build_review_sample.py --fraction 0.20
 ```
 
-Columns: `qid`, `template_id`, `category`, `city`, `lang`, `difficulty`, `feasible`, `question`, `gold_cypher`, `guard`, `gold_answer`, plus the two reviewer columns. Gold cells for held-out test questions read `<withheld: held-out test split>`, since the test gold is not published; the reviewers worked on the unredacted sheet.
+Columns: `qid`, `template_id`, `category`, `city`, `lang`, `difficulty`, `feasible`, `question`, `gold_cypher`, `guard`, `gold_answer`, plus the two reviewer columns. Gold cells for held-out test questions read `<withheld: held-out test split>`, since the test gold is not part of the release files (it has nevertheless been public in this repository's git history since 27 July 2026); the reviewers worked on the unredacted sheet.
 
 Reviewers judged two things per question, accept or reject, without free editing: is the gold answer correct for the question as asked, and is the natural-language phrasing sound.
 
@@ -35,4 +35,4 @@ All other reviewed questions were accepted without change.
 
 ## What this establishes, and what it does not
 
-It answers "who checked the gold?" with something falsifiable: a stratified fifth of the suite, reviewed by hand, with the one material finding named, root-caused, fixed, and re-verified. It does not claim independent third-party review, and it does not claim native-speaker certification of the German and Japanese variants; both are stated as limitations. Note also that the cached baseline runs predate this fix, which is spelled out in [../baselines/README.md](../baselines/README.md).
+It answers "who checked the gold?" with something falsifiable: a stratified fifth of the suite, reviewed by hand, with the one material finding named, root-caused, fixed, and re-verified. It does not claim independent third-party review, and it does not claim native-speaker certification of the German and Japanese variants; both are stated as limitations. Note also that the superseded July 2026 baseline runs predate this fix, which is spelled out in [../baselines/README.md](../baselines/README.md); the paper's reference results in [../baselines/v1.0.1/](../baselines/v1.0.1/) were run on the corrected suite.
