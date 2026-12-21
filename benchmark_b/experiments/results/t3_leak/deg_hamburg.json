@@ -1,0 +1,37 @@
+{
+ "city": "hamburg",
+ "n_pos": 364684,
+ "prov_names": [
+  "osm_match_count",
+  "osm_best_jaccard",
+  "osm_shared",
+  "lod3_confidence",
+  "lod3_enriched"
+ ],
+ "corr(osm_match_count, full degree)": 0.9322,
+ "corr(osm_best_jaccard, best edge jaccard)": 0.9692,
+ "seed0": {
+  "AUC_unlinked_rule": 0.7905,
+  "AP": 0.3457,
+  "Hits@1_tiebreak": 0.4324,
+  "test_pos_osm_unlinked": 0.8816,
+  "neg_osm_unlinked": 0.3006,
+  "neg_osm_never_matched": 0.0268
+ },
+ "seed1": {
+  "AUC_unlinked_rule": 0.7894,
+  "AP": 0.3444,
+  "Hits@1_tiebreak": 0.4282,
+  "test_pos_osm_unlinked": 0.8806,
+  "neg_osm_unlinked": 0.3018,
+  "neg_osm_never_matched": 0.0276
+ },
+ "seed2": {
+  "AUC_unlinked_rule": 0.7902,
+  "AP": 0.3452,
+  "Hits@1_tiebreak": 0.4339,
+  "test_pos_osm_unlinked": 0.882,
+  "neg_osm_unlinked": 0.3015,
+  "neg_osm_never_matched": 0.0273
+ }
+}

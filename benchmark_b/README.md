@@ -195,9 +195,33 @@ An `ENRICHED_BY` edge is *defined* by footprint overlap (median Jaccard 0.842), 
 The attribute rule compares building height with OSM levels. Two caveats apply to the learned columns (paper, Section 5.3):
 
 - **Hold-out shortcut.** Holding the test links out of the message-passing graph leaves the true partner of a held-out pair unlinked, while the nearest-neighbor negatives mostly keep their own links. A rule that only checks whether the candidate is unlinked reaches 0.72 to 0.84, so the encoders' 0.79 to 0.87 come mostly from this shortcut.
-- **Coverage-feature leak in the Aware column.** The aware encoder's coverage features (`osm_match_count`, `osm_best_jaccard`, `osm_shared`, `matched`; [shared/neo4j_loader.py](shared/neo4j_loader.py)) are graph properties computed over all `ENRICHED_BY` edges, held-out ones included, and `_mask_test_edges` in [t3_matching/t3_matching.py](t3_matching/t3_matching.py) does not recompute them. The Aware − GraphSAGE column (+0.004 to +0.048) therefore includes this leak. Without it, the gain is at most +0.022.
+- **Coverage-feature leak in the Aware column.** The aware encoder's coverage features (`Building.x_prov`, [shared/neo4j_loader.py](shared/neo4j_loader.py)) include three graph properties derived from `ENRICHED_BY` (`osm_match_count`, `osm_best_jaccard`, `osm_shared`). They are computed over all `ENRICHED_BY` edges, held-out ones included, and `_mask_test_edges` in [t3_matching/t3_matching.py](t3_matching/t3_matching.py) does not recompute them. The Aware − GraphSAGE column (+0.004 to +0.048) therefore includes this leak. Without it, the gain is at most +0.022.
 
-The rerun behind the last two numbers (the unlinked-candidate rule and the leak-free aware encoder) is reported in the paper; its code and per-city results are not yet part of this repository.
+**Rerun behind the two caveats.** Same split, hard negatives and training as the table above (`protocol="disjoint"`); only the encoder input changes. Seeds 0–2, Tokyo seed 0 only (one Tokyo variant takes about 27 min on a CPU, and its published runs differ by at most 0.001 across seeds). The GraphSAGE and aware runs reproduce the table above within 0.004. ROC-AUC, gain over GraphSAGE (paired by seed) in brackets:
+
+| City | Unlinked-candidate rule | GraphSAGE | Aware (as published) | Aware without coverage features | Aware, leak-free coverage features | GraphSAGE + leaky coverage features |
+| --- | --: | --: | --: | --: | --: | --: |
+| Hamburg | 0.790 | 0.824 | 0.865 (+0.040) | 0.824 (−0.001) | 0.839 (+0.015) | 0.864 (+0.040) |
+| Helsinki | 0.720 | 0.786 | 0.831 (+0.044) | 0.786 (−0.001) | 0.799 (+0.012) | 0.827 (+0.040) |
+| New York | 0.843 | 0.844 | 0.848 (+0.004) | 0.844 (+0.000) | 0.845 (+0.001) | 0.848 (+0.004) |
+| Tokyo | 0.749 | 0.790 | 0.838 (+0.048) | 0.790 (+0.000) | 0.811 (+0.022) | 0.837 (+0.047) |
+| Zurich | 0.768 | 0.807 | 0.847 (+0.039) | 0.807 (+0.000) | 0.813 (+0.006) | 0.844 (+0.037) |
+
+- **The unlinked-candidate rule** scores a pair 1 if its OSM building has no `ENRICHED_BY` edge in the evaluation graph. No learning.
+- **Leak-free coverage features:** the three `ENRICHED_BY`-derived columns rebuilt from the edges in the graph the encoder sees.
+- **The aware encoder's gain comes from the coverage features.** Without them it equals GraphSAGE, and the stored (leaky) features give GraphSAGE nearly the same gain.
+
+The shortcut exists because 78 to 99 % of the test positives have an unlinked candidate, against 28 to 40 % of the hard negatives. On the pairs whose candidate is unlinked it is gone (ROC-AUC):
+
+| City | Distance rule | Attribute encoder | GraphSAGE | Aware (as published) | Aware, leak-free coverage features |
+| --- | --: | --: | --: | --: | --: |
+| Hamburg | **0.975** | 0.547 | 0.554 | 0.593 | 0.563 |
+| Helsinki | **0.971** | 0.588 | 0.650 | 0.670 | 0.655 |
+| New York | **0.998** | 0.503 | 0.502 | 0.507 | 0.503 |
+| Tokyo | **0.980** | 0.512 | 0.537 | 0.564 | 0.538 |
+| Zurich | **0.990** | 0.539 | 0.559 | 0.588 | 0.552 |
+
+Code: `experiments/code/t3_leak_ablation.py` (encoder variants) and `t3_unlinked_rule.py` (the rule). Per-run results: `experiments/results/t3_leak/`. `t3_leak_summary.py` prints both tables.
 
 **Ambiguous subset: which partner is the right one?** Among the 18,234 Hamburg buildings with at least two OSM matches, each building's primary (largest-overlap) OSM partner is ranked against its other overlapping partners (`t3_matching/t3_nm_matching.py`). All edges of these buildings are masked from the message-passing graph. The metrics are mean rank-AUC and Hits@1 per building, over 3 seeds.
 
@@ -391,6 +415,9 @@ All run scripts append one JSON line per run to `results/<experiment>_runs.jsonl
 | `b2_roof_transfer.py` | Hamburg ↔ Helsinki roof-type transfer (merged 3-class), variants V0–V3, plus the constant-predictor reference |
 | `b4_baselines.py` | LightGBM (attributes; + 1-hop aggregates: per relation into Building, the mean of the neighbours' features and log(1 + degree)) and Simple-HGN on the Table 6 tasks and folds; registers `lgbm`, `lgbm_1hop`, `simplehgn` as methods |
 | `t3_rerun.py` | T3 for all cities and scorers (distance, attribute rule, no-graph encoder, GraphSAGE, aware) under `--protocols disjoint,legacy` |
+| `t3_leak_ablation.py` | T3 leak check: the published GraphSAGE and aware encoders plus three variants (aware without coverage features, aware with leak-free coverage features, GraphSAGE with the stored coverage features); also reports ROC-AUC on pairs with an unlinked candidate. Imports `t3_matching.py` unchanged. Writes JSON lines to stdout (`results/t3_leak/abl_<city>.jsonl`, `attr_<city>.jsonl`) |
+| `t3_unlinked_rule.py` | T3 leak check: the unlinked-candidate rule on the same split and negatives, no learning (`results/t3_leak/deg_<city>.json`) |
+| `t3_leak_summary.py` | Prints the two leak-check tables in *Matching (T3)* from `results/t3_leak/` |
 | `t3_matching_legacy_snapshot.py` | Frozen copy of the July `t3_matching.py`, kept for provenance only |
 | `make_report.py` | Per-run JSONL → `results/*.csv` + `results/TABLES.md` |
 | `b5_package.py` | Writes `experiments/release/`: fold assignments per city, task and seed; label-availability matrix; seeds; environment |

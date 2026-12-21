@@ -1,0 +1,5 @@
+{"city": "zurich", "seed": 0, "n_test": 29345, "share_pos_unlinked": 0.8732, "share_neg_unlinked": 0.3361, "kind": "attr", "AUC": 0.5339368738616144, "AUC_unlinked": 0.5390741434516103, "Hits@1": 0.10410632134946328, "runtime_s": 4.8}
+{"city": "zurich", "seed": 1, "n_test": 29345, "share_pos_unlinked": 0.8709, "share_neg_unlinked": 0.3347, "kind": "spatial", "AUC": 0.9735542017063007, "AUC_unlinked": 0.9895606543410832}
+{"city": "zurich", "seed": 1, "n_test": 29345, "share_pos_unlinked": 0.8709, "share_neg_unlinked": 0.3347, "kind": "attr", "AUC": 0.5355586398913914, "AUC_unlinked": 0.5395319104281371, "Hits@1": 0.10270914976997784, "runtime_s": 2.7}
+{"city": "zurich", "seed": 2, "n_test": 29345, "share_pos_unlinked": 0.8711, "share_neg_unlinked": 0.3335, "kind": "spatial", "AUC": 0.9733460648362189, "AUC_unlinked": 0.9895091996036047}
+{"city": "zurich", "seed": 2, "n_test": 29345, "share_pos_unlinked": 0.8711, "share_neg_unlinked": 0.3335, "kind": "attr", "AUC": 0.5352188355281602, "AUC_unlinked": 0.5371900279601696, "Hits@1": 0.1035951610155052, "runtime_s": 1.8}

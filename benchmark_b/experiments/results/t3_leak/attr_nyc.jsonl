@@ -1,0 +1,5 @@
+{"city": "nyc", "seed": 0, "n_test": 322027, "share_pos_unlinked": 0.9925, "share_neg_unlinked": 0.3073, "kind": "attr", "AUC": 0.4992399172405879, "AUC_unlinked": 0.5010662399832647, "Hits@1": 0.03943458157235263, "runtime_s": 22.6}
+{"city": "nyc", "seed": 1, "n_test": 322027, "share_pos_unlinked": 0.9925, "share_neg_unlinked": 0.3074, "kind": "spatial", "AUC": 0.9958829007419009, "AUC_unlinked": 0.9981528540594706}
+{"city": "nyc", "seed": 1, "n_test": 322027, "share_pos_unlinked": 0.9925, "share_neg_unlinked": 0.3074, "kind": "attr", "AUC": 0.5016146108625175, "AUC_unlinked": 0.5035552978686851, "Hits@1": 0.039198576516875916, "runtime_s": 13.2}
+{"city": "nyc", "seed": 2, "n_test": 322027, "share_pos_unlinked": 0.9925, "share_neg_unlinked": 0.3069, "kind": "spatial", "AUC": 0.9957747216255218, "AUC_unlinked": 0.9981189938051347}
+{"city": "nyc", "seed": 2, "n_test": 322027, "share_pos_unlinked": 0.9925, "share_neg_unlinked": 0.3069, "kind": "attr", "AUC": 0.5015152132514891, "AUC_unlinked": 0.5035443090633981, "Hits@1": 0.03798439261304176, "runtime_s": 11.9}

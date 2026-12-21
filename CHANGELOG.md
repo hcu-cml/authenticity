@@ -92,7 +92,7 @@ Graphs and question suite are unchanged: the same five dumps and the same 1,394 
 
 - **Coverage-feature leak.** The aware encoder's coverage features are computed over all `ENRICHED_BY` edges, including the held-out test pairs, so its reported gain over GraphSAGE (+0.004 to +0.048) is inflated; without the leak it is at most +0.022 (paper, Section 5.3).
 - **Hold-out shortcut.** The learned encoders' ROC-AUC of 0.79 to 0.87 rests mostly on held-out partners being unlinked in the message-passing graph; a rule that only checks this reaches 0.72 to 0.84.
-- Details in [benchmark_b/README.md](benchmark_b/README.md#matching-t3-distance-stays-strongest-and-the-encoder-scores-rest-mostly-on-a-hold-out-shortcut). The code and per-city results of the corrected rerun are not yet in this repository.
+- Details in [benchmark_b/README.md](benchmark_b/README.md#matching-t3-distance-stays-strongest-and-the-encoder-scores-rest-mostly-on-a-hold-out-shortcut). The rerun behind both numbers, with code and per-run results, is in `benchmark_b/experiments/` (`code/t3_leak_ablation.py`, `code/t3_unlinked_rule.py`, `results/t3_leak/`).
 
 ### Documentation made consistent with the paper
 
