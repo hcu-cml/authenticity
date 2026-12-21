@@ -1,8 +1,8 @@
 """
-Figure 4 (fig_prov_tsne.pdf): 2D t-SNE of Hamburg canonical-entity (Building) embeddings, agnostic
+Artifact figure referred to in the paper's Section 5.3 (fig_prov_tsne.pdf; not printed in the paper): 2D t-SNE of Hamburg canonical-entity (Building) embeddings, agnostic
 vs. provenance-aware encoder, colored by roof type, by OSM evidence coverage, and by ML-predicted
-roof material (unlabeled buildings -- the ~50% the ML layer didn't cover -- grayed out, since T1's
-roof-material task is precisely about predicting those). Reuses the exact encoders already
+roof material (buildings without an ML prediction -- about half -- grayed out, since they carry no
+roof-material label; T1b is trained and scored on the labelled half). Reuses the exact encoders already
 evaluated for T3 matching (t3_matching._embed_fn) -- the same learned embedding space the paper's
 numbers are about, not a separate model trained just for this plot.
 
@@ -10,7 +10,7 @@ October 2026: uses the FIXED T3 protocol (protocol="disjoint"); the July figure 
 legacy protocol (training positives in the message-passing graph, see t3_matching.train_encoder) and is
 kept in the git history. Also writes fig_prov_tsne_metrics.json: k-NN label
 purity of OSM coverage / ML-roof-material coverage in the FULL embedding (not the t-SNE), so the
-caption's claims rest on a number, and the plain data-level association of the two coverage flags.
+README's claims rest on a number, and the plain data-level association of the two coverage flags.
 
 Run after graph_hamburg.pt exists (see run_full_experiments.py). Subsamples to a few thousand
 buildings before running t-SNE (2D embedding of hundreds of thousands of points is both slow and

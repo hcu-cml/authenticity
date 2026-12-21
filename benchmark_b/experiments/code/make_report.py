@@ -112,7 +112,7 @@ def main():
         b1.to_csv(os.path.join(RES, "b1_runs.csv"), index=False)
         variants = [v for v in ["V0", "V1", "V2", "V3", "V4", "V5"] if v in set(b1.variant)]
         for proto, title in [("guarded", "leakage-guarded protocol (target column `height` dropped, as the paper states)"),
-                             ("t7", "Table-7-faithful protocol (drop=[], i.e. the per-city z-scored `height` input column is present)")]:
+                             ("t7", "July Table 7 protocol (drop=[], i.e. the per-city z-scored `height` input column is present)")]:
             sub = b1[b1.protocol == proto]
             if sub.empty:
                 continue
@@ -121,7 +121,7 @@ def main():
                                ("V1", "V3", "effect of coverage/agreement features (with typing + confidence)"),
                                ("V2", "V0", "coverage features without confidence (V0 = to_hetero GraphSAGE, functionally V2 minus x_prov)"),
                                ("V3", "V0", "confidence without coverage features"),
-                               ("V1", "V0", "full aware vs agnostic (Table 7's comparison)"),
+                               ("V1", "V0", "full aware vs agnostic (paper Tables 8 and 9)"),
                                ("V4", "V5", "confidence with a shared W (no source typing, no coverage)"),
                                ("V0", "V5", "source typing (per-relation W vs shared W; no conf, no coverage)")]:
                 if a in variants and b in variants:
@@ -153,12 +153,12 @@ def main():
     b4 = load("b4_runs.jsonl")
     if not b4.empty:
         b4.to_csv(os.path.join(RES, "b4_runs.csv"), index=False)
-        out.append("\n## B4 -- extra baselines, Hamburg single city (Table 6 format, spatial 5-fold CV)\n")
-        names = {"probe": "Probe (LogReg/Ridge; Table 6 'MLP') [anchor]", "gnn": "GraphSAGE (agnostic) [anchor]",
+        out.append("\n## B4 -- extra baselines, Hamburg single city (paper Table 7 format, spatial 5-fold CV)\n")
+        names = {"probe": "Probe (LogReg/Ridge; the paper's linear probe) [anchor]", "gnn": "GraphSAGE (agnostic) [anchor]",
                  "gnn_aware": "Conf.-weighted GNN (aware) [anchor]", "lgbm": "LightGBM (attributes)",
                  "lgbm_1hop": "LightGBM (+1-hop neighbour aggregates)", "simplehgn": "Simple-HGN"}
-        t6 = {"probe": (0.504, 0.329, 0.666), "gnn": (0.556, 0.462, 0.730), "gnn_aware": (0.559, 0.476, 0.733)}
-        lines = ["| Model | Roof type macro-F1 | Building use macro-F1 | Height R^2 | seeds | Table 6 (roof/use/height) |",
+        t6 = {"probe": (0.504, 0.329, 0.666), "gnn": (0.556, 0.462, 0.730), "gnn_aware": (0.559, 0.476, 0.732)}
+        lines = ["| Model | Roof type macro-F1 | Building use macro-F1 | Height R^2 | seeds | paper Table 7 (roof/use/height) |",
                  "|---|---|---|---|---|---|"]
         for m in ["probe", "gnn", "gnn_aware", "lgbm", "lgbm_1hop", "simplehgn"]:
             sub = b4[b4.method == m]
@@ -177,7 +177,7 @@ def main():
     t3 = load("t3_runs.jsonl")
     if not t3.empty:
         t3.to_csv(os.path.join(RES, "t3_runs.csv"), index=False)
-        out.append("\n## T3 matching rerun (tab:repL-match), legacy vs fixed (disjoint-supervision) protocol\n")
+        out.append("\n## T3 matching rerun (paper Section 5.3), legacy vs fixed (disjoint-supervision) protocol\n")
         for metric in ("AUC", "Hits@1"):
             lines = [f"| City | n pairs | seeds | spatial | attrsim | attr legacy | attr fixed | GraphSAGE legacy | "
                      f"GraphSAGE fixed | aware legacy | aware fixed | aware-GraphSAGE (fixed) [95% CI] |",

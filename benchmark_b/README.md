@@ -22,6 +22,8 @@
 | **T2b** | node classification | roof-type class | macro-F1 | Hamburg, Helsinki |
 | **T3** | link prediction | held-out `ENRICHED_BY` correspondence edges | ROC-AUC, Hits@1 | all five |
 
+The paper's Table 6 calls T1b "T1 roof material" and T2b "T2 roof type"; T1 height and T2 building function keep their names.
+
 Label coverage differs per task and city by construction. That is a property of an open multi-source corpus rather than a gap to hide: roof type exists in two of five cities, building function in one, the ML layer in one. Report which cities contributed to each number. Labelled buildings used, after sentinel and composite-code cleanup:
 
 | | Hamburg | Helsinki | New York | Tokyo | Zurich |
@@ -60,7 +62,7 @@ where `w_ce` in [0,1] is the correspondence confidence (the Jaccard stored on th
 
 **Provenance-agnostic (baseline).** `w_ce = 1` and no coverage features, with **one weight matrix per relation** (heterogeneous GraphSAGE). This is the agnostic model in every table below. Removing source typing as well (`W_s(e) = W`, a single shared matrix) is the separate variant V5.
 
-Because the weights are normalized per building, confidence weighting can only act on buildings with at least two OSM matches; a single match always gets weight 1. These are 4.7 % of buildings in Hamburg, 5.8 % in Helsinki, 0.3 % in New York, 6.7 % in Tokyo, and 2.6 % in Zurich.
+Because the weights are normalized per target node (in both directions of the correspondence edges), confidence weighting can only act on entities with more than one correspondence: buildings with at least two OSM matches and OSM buildings matched to several CityGML buildings. A single correspondence always gets weight 1. Buildings with at least two OSM matches are 4.7 % of buildings in Hamburg, 5.8 % in Helsinki, 0.3 % in New York, 6.7 % in Tokyo, and 2.6 % in Zurich.
 
 **Ablation variants** (cross-city experiments):
 
@@ -86,9 +88,9 @@ Released rather than described, so results are comparable:
 
 - **Spatial**, the primary within-city protocol: labelled buildings are clustered into 5 spatial blocks with KMeans on their centroids (`center_x`, `center_y`; `n_init=10`, `random_state=seed`), and whole blocks are held out. This is 5-fold spatial cross-validation with out-of-fold predictions pooled, which tests every entity exactly once.
 - **Cross-city**: leave-one-city-out, the distribution-shift protocol.
-- **T3**: a random 30 % edge hold-out per seed, as above. The ambiguous-subset analysis instead uses component-disjoint 5-fold cross-validation, so no correspondence component is split between training and test.
+- **T3**: a random 30 % edge hold-out per seed, as above. The ambiguous-subset analysis instead masks all `ENRICHED_BY` edges of its 18,234 test buildings and trains on the remaining edges (3 seeds); its secondary table uses component-disjoint 5-fold cross-validation (one seed), so no correspondence component is split between training and test.
 
-Fold assignments (building `gml_id` → fold, per seed) and seed lists are released with the code. Report mean and standard deviation over 3 seeds for a survey table and over 10 seeds for a paired comparison. For paired comparisons, pair runs by seed (and held-out city) and report:
+Seed lists are released with the code; `experiments/code/b5_package.py` writes the fold assignments (building `gml_id` → fold, per task and seed) deterministically from the released graphs. The fold files themselves are not committed (see the list of files not committed below). Report mean and standard deviation over 3 seeds for a survey table and over 10 seeds for a paired comparison. For paired comparisons, pair runs by seed (and held-out city) and report:
 - a paired t-test;
 - the Wilcoxon signed-rank test;
 - Cohen's d_z;
@@ -182,7 +184,7 @@ This task is trained and scored, out of fold, on the roughly 50 % of Hamburg bui
 
 ### Matching (T3): distance stays strongest, and the encoder scores rest mostly on a hold-out shortcut
 
-An `ENRICHED_BY` edge is *defined* by footprint overlap (median Jaccard 0.842), so a spatial-distance rule is a strong baseline. ROC-AUC (Hits@1 in brackets) with the 5 nearest unlinked OSM buildings as negatives, random 30 % edge hold-out, 3 seeds:
+An `ENRICHED_BY` edge is *defined* by footprint overlap (median Jaccard 0.842), so a spatial-distance rule is a strong baseline. ROC-AUC (Hits@1 in brackets) with the 5 nearest OSM buildings not matched to that building as negatives (most of them keep their own `ENRICHED_BY` links), random 30 % edge hold-out, 3 seeds:
 
 | City | Distance rule | Attribute rule | Attribute encoder | GraphSAGE | Aware | Aware − GraphSAGE AUC [95 % CI] |
 | --- | --: | --: | --: | --: | --: | --: |
@@ -197,7 +199,7 @@ The attribute rule compares building height with OSM levels. Two caveats apply t
 - **Hold-out shortcut.** Holding the test links out of the message-passing graph leaves the true partner of a held-out pair unlinked, while the nearest-neighbor negatives mostly keep their own links. A rule that only checks whether the candidate is unlinked reaches 0.72 to 0.84, so the encoders' 0.79 to 0.87 come mostly from this shortcut.
 - **Coverage-feature leak in the Aware column.** The aware encoder's coverage features (`Building.x_prov`, [shared/neo4j_loader.py](shared/neo4j_loader.py)) include three graph properties derived from `ENRICHED_BY` (`osm_match_count`, `osm_best_jaccard`, `osm_shared`). They are computed over all `ENRICHED_BY` edges, held-out ones included, and `_mask_test_edges` in [t3_matching/t3_matching.py](t3_matching/t3_matching.py) does not recompute them. The Aware − GraphSAGE column (+0.004 to +0.048) therefore includes this leak. Without it, the gain is at most +0.022.
 
-**Rerun behind the two caveats.** Same split, hard negatives and training as the table above (`protocol="disjoint"`); only the encoder input changes. Seeds 0–2, Tokyo seed 0 only (one Tokyo variant takes about 27 min on a CPU, and its published runs differ by at most 0.001 across seeds). The GraphSAGE and aware runs reproduce the table above within 0.004. ROC-AUC, gain over GraphSAGE (paired by seed) in brackets:
+**Rerun behind the two caveats.** Same split, hard negatives and training as the table above (`protocol="disjoint"`); only the encoder input changes. Seeds 0–2, Tokyo seed 0 only (one Tokyo variant takes about 27 min on a CPU, and its published runs differ by at most 0.001 across seeds); the unlinked-candidate rule was run with seed 0 for New York as well. The GraphSAGE and aware runs reproduce the table above within 0.004. ROC-AUC, gain over GraphSAGE (paired by seed) in brackets:
 
 | City | Unlinked-candidate rule | GraphSAGE | Aware (as published) | Aware without coverage features | Aware, leak-free coverage features | GraphSAGE + leaky coverage features |
 | --- | --: | --: | --: | --: | --: | --: |
@@ -242,8 +244,8 @@ A different negative definition shows the same encoders behave very differently 
 
 | Negatives | Distance | Attribute rule | GraphSAGE | Aware |
 | --- | --: | --: | --: | --: |
-| 5 nearest unlinked OSM buildings | 0.924 | 0.558 | 0.896 | 0.905 |
-| Unlinked OSM buildings of the same correspondence component | 0.724 | 0.491 | 0.612 | 0.673 |
+| 5 nearest OSM buildings not linked to the building | 0.924 | 0.558 | 0.896 | 0.905 |
+| OSM buildings of the same correspondence component not linked to the building | 0.724 | 0.491 | 0.612 | 0.673 |
 
 Deciding whether a pair is linked at all is mostly geometric. Deciding which of several linked partners is the primary one is mostly attribute-driven, and that is where the encoders fail.
 
@@ -274,7 +276,7 @@ The July figure had two problems, both fixed: it was made with the buggy T3 prot
 | Confidence weighting under distribution shift | open hypothesis | null on average and in four of five cities |
 | T1b gain credited to the aware encoder | 0.283 to 0.316 | probe 0.283, agnostic 0.314, aware 0.316 (+0.002) |
 | T3 learned encoders, ROC-AUC | at most 0.57 | 0.79 to 0.87 |
-| T3 ambiguous subset (primary partner) | distance 0.75, attribute rule 0.94, encoders 0.47 to 0.49 | distance 0.75, attribute rule 0.94 (unchanged), encoders 0.52 to 0.54: still near chance |
+| T3 ambiguous subset (primary partner) | distance 0.75, attribute rule 0.94, encoders 0.48 to 0.49 | distance 0.75, attribute rule 0.94 (unchanged), encoders 0.52 to 0.54: still near chance |
 | Roof-type transfer | no meaningful gap | no variant significantly exceeds the constant majority-class predictor |
 | t-SNE "OSM coverage" panel | `osm_shared` flag, buggy T3 protocol | real OSM-match flag, corrected protocol |
 | "Attribute-only MLP" | MLP | linear probe (logistic or ridge regression) |
@@ -311,7 +313,7 @@ Numeric features are z-scored per city. Label nodes (roof type, function) are re
 
 **Backend-neutral tables.** `python ../tools/export_tables.py --out export/hamburg` writes node and edge tables (CSV, or Parquet with `pyarrow` installed) with the provenance columns as first-class fields. This is the fastest path to a PyTorch Geometric or DGL loader without a Neo4j dependency in the training loop.
 
-**Spatial folds.** Cluster the labelled buildings' centroids (`center_x`, `center_y`) into 5 blocks with KMeans (`n_init=10`, `random_state=seed`) and hold out whole blocks. The released fold files make this exact.
+**Spatial folds.** Cluster the labelled buildings' centroids (`center_x`, `center_y`) into 5 blocks with KMeans (`n_init=10`, `random_state=seed`) and hold out whole blocks. The fold files written by `experiments/code/b5_package.py` make this exact (they are not committed; see below).
 
 **Sentinels.** Treat |`measured_height`| ≥ 9999 and |`storeys_above_ground`| ≥ 9999 as missing (Tokyo uses ±9999), and non-positive values as missing, before using either as a feature or a target. Where measured height is missing, the reference code falls back to the bounding-box z-extent. Tokyo's sentinels silently corrupt a height regression otherwise, which is exactly what happened to us before they were detected: an ingestion pipeline must check for implausible placeholders, not only for nulls.
 
@@ -367,7 +369,8 @@ Not committed because of size, and regenerated by the scripts:
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt          # torch 2.11 + cu128 (needed for Blackwell / sm_120), PyG 2.8, LightGBM 4.7
+pip install -r requirements.txt          # framework-independent packages and LightGBM 4.7; then torch 2.11 + cu128
+                                         # (needed for Blackwell / sm_120) and PyG 2.8 as described in requirements.txt
 ```
 
 The exact environment of the reported runs is in `experiments/release/environment.txt`:
@@ -385,21 +388,23 @@ There are two one-time steps, each requiring the city's graph to be live in Neo4
 
 ### Reproducing the results (one command per table)
 
-Run from `experiments/code/` with the venv active:
+Run from `experiments/code/` with the venv active. Command names keep the July table numbers; the *Produces* column names the table of the final paper:
 
 | Command | Produces | Runs | GPU time* |
 | --- | --- | --: | --: |
-| `python reproduce.py table6` | within-city survey, Hamburg (roof type, building function, height), 3 seeds | — | not measured |
-| `python reproduce.py table7` | cross-city height, **corrected** (target removed), probe/V0/V1/V5, 10 seeds | 200 | ~2 h |
+| `python reproduce.py table6` | paper Table 7: within-city survey, Hamburg (roof type, building function, height), 3 seeds; the LightGBM and Simple-HGN rows come from `b4` | — | not measured |
+| `python reproduce.py table7` | paper Table 8: cross-city height, **corrected** (target removed), probe/V0/V1/V5, 10 seeds | 200 | ~2 h |
 | `python reproduce.py table7_july` | the submitted (leaky) July protocol, for comparison only | 150 | ~1.5 h |
-| `python reproduce.py table17` | roof-type transfer Hamburg ↔ Helsinki, V0/V1, 3 seeds | 12 | < 5 min |
-| `python reproduce.py t3` | T3 matching, 5 cities, 3 seeds, corrected and July protocol | 120 | ~0.4 h |
-| `python reproduce.py b1` | full cross-city ablation V0–V5 + probe, both protocols, 10 seeds | 700 | ~7 h |
-| `python reproduce.py b2` | roof-type transfer ablation V0–V3, 10 seeds | 80 | ~10 min |
-| `python reproduce.py b4` | LightGBM, LightGBM + 1-hop, Simple-HGN (+ anchor reruns), 3 seeds | 54 | ~1.5 h |
+| `python reproduce.py table17` | roof-type transfer Hamburg ↔ Helsinki, V0/V1, 3 seeds (paper Table 11 is the 10-seed `b2` run) | 12 | < 5 min |
+| `python reproduce.py t3` | T3 matching (paper Section 5.3), 5 cities, 3 seeds, corrected and July protocol | 120 | ~0.4 h |
+| `python reproduce.py b1` | full cross-city ablation V0–V5 + probe, both protocols, 10 seeds (paper Table 9, via `report`) | 700 | ~7 h |
+| `python reproduce.py b2` | paper Table 11: roof-type transfer ablation V0–V3, 10 seeds | 80 | ~10 min |
+| `python reproduce.py b4` | LightGBM, LightGBM + 1-hop, Simple-HGN (+ anchor reruns), 3 seeds (rows of paper Table 7) | 54 | ~1.5 h |
 | `python reproduce.py report` | aggregates all runs into `results/*.csv` and `results/TABLES.md` (paired statistics) | — | seconds |
 
 \* Wall-clock on the RTX PRO 6000 while sharing the GPU with another job; peak VRAM ≤ 16.3 GB (Simple-HGN), ≤ 14 GB for everything else.
+
+The T3 leak check (`t3_leak_ablation.py`, `t3_unlinked_rule.py`) and the ambiguous subset (`../../t3_matching/t3_nm_matching.py`) have no `reproduce.py` command; they are run directly (see *Matching (T3)*).
 
 All run scripts append one JSON line per run to `results/<experiment>_runs.jsonl` and are resumable: an interrupted run continues where it stopped. Each line records task, protocol, city or held-out city, variant or method, seed, metrics, runtime, peak VRAM and the code hash. `make_report.py` turns these into CSVs and the paired-statistics tables:
 - mean per-seed difference with 95 % CI;
@@ -413,7 +418,7 @@ All run scripts append one JSON line per run to `results/<experiment>_runs.jsonl
 | --- | --- |
 | `b1_crosscity_ablation.py` | Leave-one-city-out T1 height for variants V0–V5 and the probe. `--protocols guarded` removes the target column (correct); `t7` keeps it (July behaviour). `--variants`, `--seeds` select subsets |
 | `b2_roof_transfer.py` | Hamburg ↔ Helsinki roof-type transfer (merged 3-class), variants V0–V3, plus the constant-predictor reference |
-| `b4_baselines.py` | LightGBM (attributes; + 1-hop aggregates: per relation into Building, the mean of the neighbours' features and log(1 + degree)) and Simple-HGN on the Table 6 tasks and folds; registers `lgbm`, `lgbm_1hop`, `simplehgn` as methods |
+| `b4_baselines.py` | LightGBM (attributes; + 1-hop aggregates: per relation into Building, the mean of the neighbours' features and log(1 + degree)) and Simple-HGN on the within-city survey tasks (paper Table 7) and folds; registers `lgbm`, `lgbm_1hop`, `simplehgn` as methods |
 | `t3_rerun.py` | T3 for all cities and scorers (distance, attribute rule, no-graph encoder, GraphSAGE, aware) under `--protocols disjoint,legacy` |
 | `t3_leak_ablation.py` | T3 leak check: the published GraphSAGE and aware encoders plus three variants (aware without coverage features, aware with leak-free coverage features, GraphSAGE with the stored coverage features); also reports ROC-AUC on pairs with an unlinked candidate. Imports `t3_matching.py` unchanged. Writes JSON lines to stdout (`results/t3_leak/abl_<city>.jsonl`, `attr_<city>.jsonl`) |
 | `t3_unlinked_rule.py` | T3 leak check: the unlinked-candidate rule on the same split and negatives, no learning (`results/t3_leak/deg_<city>.json`) |
@@ -422,14 +427,14 @@ All run scripts append one JSON line per run to `results/<experiment>_runs.jsonl
 | `make_report.py` | Per-run JSONL → `results/*.csv` + `results/TABLES.md` |
 | `b5_package.py` | Writes `experiments/release/`: fold assignments per city, task and seed; label-availability matrix; seeds; environment |
 | `b3_export_roofmat.py` | Roof-material predictions for every Hamburg building: spatial-CV out-of-fold and imputation, for probe / V0 / V1 / R-GCN / LightGBM + 1-hop |
-| `b3_export_matching.py` | Scores every Hamburg `ENRICHED_BY` edge plus its 5 nearest unlinked OSM buildings with all T3 scorers (component-disjoint 5-fold CV) |
+| `b3_export_matching.py` | Scores every Hamburg `ENRICHED_BY` edge plus the 5 nearest OSM buildings not linked to its building with all T3 scorers (component-disjoint 5-fold CV) |
 | `score_b3.py` | Scores those exports against manually verified labels (`--rset`, `--mset`) once they exist |
 | `extract_targets.py`, `extract_osm_ids.py` | One-time target / id extraction from Neo4j (see Data prerequisites) |
 | `reproduce.py` | One command per table (above) |
 
 ### Seeds, splits and leakage guards
 
-- **Seeds** (`experiments/release/seeds.json`): 0–2 for single-city tables, B4 and T3; 0–9 for cross-city (B1) and roof transfer (B2). `S.set_seed(seed)` runs before every fit.
+- **Seeds** (`experiments/release/seeds.json`): 0–2 for single-city tables, B4 and T3; 0–9 for cross-city (B1) and roof transfer (B2). The 10-seed single-city comparison of Section 5.3 (`t1_imputation/paired_singlecity.py`, `paired_ablation_singlecity.py`) uses seeds 0–9. The keys of `seeds.json` keep the July table numbers: `table6_single_city` is paper Table 7, `table7_crosscity_and_B1` paper Tables 8 and 9, `table17_original` the 3-seed roof-transfer run. `S.set_seed(seed)` runs before every fit.
 - **Spatial folds** (`splits.py`): KMeans with 5 clusters (`n_init=10`, `random_state=seed`) on the labelled buildings' centroids, whole blocks held out. `experiments/code/b5_package.py` writes the assignments to `experiments/release/splits/<city>_folds.csv.gz` (`gml_id` → fold, per task and seed).
 - **Target removal:** `building_features(..., drop=[target])` in every protocol. B1's `t7` protocol exists only to reproduce the July numbers.
 - **T3:** `t3_matching.train_encoder(protocol="disjoint")` holds 30 % of the training edges out of the message-passing graph as supervision. `protocol="legacy"` reproduces the July bug and must not be used for new results.
@@ -437,7 +442,7 @@ All run scripts append one JSON line per run to `results/<experiment>_runs.jsonl
 
 ### Figures
 
-`make_fig_prov_tsne.py` uses the corrected T3 protocol and the real OSM-match flag (≥ 1 `ENRICHED_BY` edge, not `osm_shared`). It writes `fig_prov_tsne.pdf` and `fig_prov_tsne_metrics.json` with the k-NN purity numbers quoted in the caption.
+`make_fig_prov_tsne.py` uses the corrected T3 protocol and the real OSM-match flag (≥ 1 `ENRICHED_BY` edge, not `osm_shared`). It writes `fig_prov_tsne.pdf` and `fig_prov_tsne_metrics.json` with the k-NN purity numbers quoted under *Qualitative* above. The paper refers to this figure in Section 5.3 but does not print it.
 
 The July cross-city, matching and results figures are removed, because they were built on the leaky cross-city protocol and the buggy T3 protocol. Their history is in git.
 

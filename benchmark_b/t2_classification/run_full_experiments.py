@@ -3,15 +3,17 @@ Full five-city experiment run for the KDD submission: T1 height regression, T2 r
 building-function classification, T3 cross-source matching -- agnostic vs. provenance-aware,
 single-city and cross-city where the label supports it.
 
-Run neo4j_loader.py --cache for each city first (see SETUP_WORKSTATION.md); this script only reads
+Run neo4j_loader.py --cache for each city first (see README.md, Setup); this script only reads
 the cached graph_<city>.pt files, so it never needs Neo4j itself.
 
 SCOPE, and why (see PROGRESS.md S1 city survey for the underlying schema check):
-  * T1 height:    all 5 cities. NYC and Zurich have no `measured_height` property at all, so their
-                  target is derived from the bounding-box z-extent (t1_regression.load_target).
+  * T1 height:    all 5 cities. NYC (all buildings) and Zurich (6,685 buildings) have no measured height, so
+                  their target is derived from the bounding-box z-extent (t1_regression.load_target).
                   The cross-city leave-one-city-out numbers are this benchmark's central claim, so
                   they use CROSSCITY_SEEDS (10), not the default 3 -- reseeded once specifically to
-                  check the effect wasn't noise (it held up; see PROGRESS.md S8-REAL).
+                  check the effect wasn't noise (it held up; see PROGRESS.md S8-REAL). October 2026:
+                  those July cross-city numbers were withdrawn (target column left in the
+                  inputs; see README.md, Corrections, and experiments/code/b1_crosscity_ablation.py).
   * T2 roof type: only Hamburg and Helsinki carry this label; the other three cities have none.
                   Single-city definitive run on the full Hamburg dump, plus a Hamburg<->Helsinki
                   cross-city transfer test (the only two-city pair where it is meaningful).

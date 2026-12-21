@@ -1,18 +1,18 @@
 """One command per table. Run from this directory with the project venv:
 
-    python reproduce.py table6     # Table 6 (tab:repL-main): Hamburg roof type / building use / height, 3 seeds
-    python reproduce.py table7     # Table 7 (tab:repL-crosscity), CORRECTED: T1 height leave-one-city-out, probe/V0/V1/V5,
+    python reproduce.py table6     # July Table 6 = paper Table 7: Hamburg roof type / building use / height, 3 seeds
+    python reproduce.py table7     # July Table 7 = paper Table 8, CORRECTED: T1 height leave-one-city-out, probe/V0/V1/V5,
                                    #   10 seeds, target column removed from the inputs (protocol "guarded")
     python reproduce.py table7_july  # the July/submitted Table 7 protocol (drop=[], target column left in the
                                    #   inputs -- see README.md, Corrections), for comparison only
-    python reproduce.py table17    # Table 17 / Table 7 bottom: Hamburg<->Helsinki roof-type transfer, V0/V1, 3 seeds
-    python reproduce.py t3         # T3 matching (tab:repL-match), 5 cities, 3 seeds, corrected + July protocol
-    python reproduce.py b1         # B1 ablation: V0-V5 x {guarded, t7} x 10 seeds
-    python reproduce.py b2         # B2 ablation: V0-V3, 10 seeds
-    python reproduce.py b4         # B4 baselines: LightGBM, LightGBM+1hop, Simple-HGN (+ anchors), 3 seeds
+    python reproduce.py table17    # July Table 17: Hamburg<->Helsinki roof-type transfer, V0/V1, 3 seeds (paper Table 11 = b2)
+    python reproduce.py t3         # T3 matching (paper Section 5.3), 5 cities, 3 seeds, corrected + July protocol
+    python reproduce.py b1         # B1 ablation (paper Table 9): V0-V5 x {guarded, t7} x 10 seeds
+    python reproduce.py b2         # B2 ablation (paper Table 11): V0-V3, 10 seeds
+    python reproduce.py b4         # B4 baselines: LightGBM, LightGBM+1hop, Simple-HGN (+ anchors), 3 seeds (rows of paper Table 7)
     python reproduce.py report     # aggregate everything into results/*.csv + results/TABLES.md
 
-Prerequisites: graph_<city>.pt caches in KDD_Benchmark/ (neo4j_loader.py --cache) and targets/<city>.npz
+Prerequisites: graph_<city>.pt caches in benchmark_b/ (neo4j_loader.py --cache) and targets/<city>.npz
 (extract_targets.py <city>, once per city, with that city live in Neo4j). After that no Neo4j is needed:
 t1_regression.load_target is redirected to the cached targets below (identical values and row order --
 extract_targets.py verifies the order against each graph's Building positions).

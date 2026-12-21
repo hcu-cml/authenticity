@@ -1,9 +1,9 @@
-"""Fill the three missing Table 4 (tab:repL-main) cells on the laptop GPU (8 GB), from the cached
+"""Fill the three missing cells of the within-city survey (paper Table 7) on the laptop GPU (8 GB), from the cached
 Hamburg graph (no Neo4j needed):
   - GAT (agnostic)  building-use macro-F1  (T2 function, spatial CV)   [amp/fp16 to fit 8 GB]
   - HGT             building-use macro-F1  (T2 function, spatial CV)   [fp32 full-batch]
   - DGI (self-sup)  height R^2             (T1, with storey kept, spatial CV)
-Reports mean +/- std over 3 seeds, like Table 5. Writes missing_cells.json.
+Reports mean +/- std over 3 seeds, like the other cells of that table. Writes missing_cells.json.
 Note: raw height is only in Neo4j; the cache has the z-scored 'height' feature, used here as the
 regression target (R^2 of a linear probe is ~scale-invariant) with height dropped from the encoder input.
 """

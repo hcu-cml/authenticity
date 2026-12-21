@@ -1,4 +1,6 @@
-"""B1 -- leave-one-city-out confidence-weighting ablation on T1 height.
+"""B1 -- leave-one-city-out confidence-weighting ablation on T1 height (paper Tables 8 and 9).
+
+Table numbers below are those of the July submission: its Table 7 is paper Table 8.
 
 Protocol = Table 7 (s8_crosscity.crosscity_eval_regression): the five cached city graphs combined
 with s8_crosscity.combine_cities (order hamburg, helsinki, nyc, tokyo, zurich), train on four
@@ -12,7 +14,7 @@ Variants (Eq. 1 terms):            source typing   confidence w_ce   coverage fe
   V2 no-conf                       per-relation    1                 yes
   V3 no-cov                        per-relation    Jaccard           no
   V4 conf-only                     shared W        Jaccard           no
-  V5 agnostic-shared (paper's literal agnostic) shared W  1          no
+  V5 agnostic-shared (paper's fully agnostic) shared W  1          no
 * Table 7's agnostic arm is to_hetero(GraphSAGE), i.e. one SAGEConv per relation -- NOT a shared W.
   SAGEConv(mean) and GraphConv(add, per-target-normalised uniform weights) are the same function
   class (lin_l/lin_rel with bias on the neighbour mean + lin_r/lin_root without bias on self), so

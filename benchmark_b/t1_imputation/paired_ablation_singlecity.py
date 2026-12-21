@@ -8,7 +8,8 @@ confidence -> source-typed but unweighted. R-GCN is a second, different-architec
 reference (the one the review cites).
 
   Delta_conf = aware_full - aware_noconf   isolates confidence weighting (same arch, same typing).
-Prediction if the paper's story holds: Delta_conf ~ 0 here (in-distribution) and > 0 cross-city
+Prediction of the July hypothesis: Delta_conf ~ 0 here (in-distribution) and > 0 cross-city
+(the paper finds no cross-city effect of confidence weighting either)
 (experiments/code/b1_crosscity_ablation.py). Pair the resulting aware_noconf against the agnostic column already produced
 by paired_singlecity.py (same seeds -> same splits) to read off the source-typing effect too.
 """

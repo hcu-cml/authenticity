@@ -22,7 +22,7 @@ SCALE (full dataset, big workstation):
   the whole graph at once. Bump `batch_size`. Training-side scaling (mini-batching, AMP, device)
   lives in s5_train.py.
 
-LEAKAGE (README §1 pt 3):
+LEAKAGE (README.md, Seeds, splits and leakage guards):
   Label sources (HAS_ROOF_TYPE→RoofType, HAS_FUNCTION→BuildingFunction) are read ONLY to build y;
   those node types and edges are never added to the graph. Enforced by an assertion.
 

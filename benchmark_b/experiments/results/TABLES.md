@@ -46,7 +46,7 @@
 | Zurich | 102,668 | 10 | 0.254 ± 0.023 | 0.308 ± 0.029 | 0.311 ± 0.021 | 0.274 ± 0.015 | 0.257 ± 0.022 | 0.133 ± 0.062 | +0.020 [+0.005, +0.035] | 0.016 | 0.027 | +0.93 | A>B |
 | **Mean over cities** |  | 10 | 0.108 ± 0.014 | 0.141 ± 0.014 | 0.139 ± 0.015 | 0.115 ± 0.014 | 0.118 ± 0.016 | 0.085 ± 0.015 | +0.007 [-0.003, +0.017] | 0.150 | 0.193 | +0.50 | null |
 
-### V1 vs V0: full aware vs agnostic (Table 7's comparison)
+### V1 vs V0: full aware vs agnostic (paper Tables 8 and 9)
 
 | Held-out | n (bldgs) | seeds | V0 | V1 | V2 | V3 | V4 | V5 | diff V1-V0 [95% CI] | p (t) | p (Wilcoxon) | d_z | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -79,7 +79,7 @@
 | Zurich | 102,668 | 10 | 0.254 ± 0.023 | 0.308 ± 0.029 | 0.311 ± 0.021 | 0.274 ± 0.015 | 0.257 ± 0.022 | 0.133 ± 0.062 | +0.121 [+0.073, +0.169] | 3.0e-04 | 0.002 | +1.80 | A>B |
 | **Mean over cities** |  | 10 | 0.108 ± 0.014 | 0.141 ± 0.014 | 0.139 ± 0.015 | 0.115 ± 0.014 | 0.118 ± 0.016 | 0.085 ± 0.015 | +0.023 [+0.008, +0.038] | 0.007 | 0.010 | +1.11 | A>B |
 
-## B1 -- T1 height, leave-one-city-out R^2, Table-7-faithful protocol (drop=[], i.e. the per-city z-scored `height` input column is present)
+## B1 -- T1 height, leave-one-city-out R^2, July Table 7 protocol (drop=[], i.e. the per-city z-scored `height` input column is present)
 
 
 ### V1 vs V2: effect of confidence weighting (with typing + coverage feats)
@@ -126,7 +126,7 @@
 | Zurich | 102,668 | 10 | 0.583 ± 0.038 | 0.601 ± 0.041 | 0.622 ± 0.043 | 0.601 ± 0.041 | 0.589 ± 0.044 | 0.519 ± 0.057 | +0.018 [-0.002, +0.039] | 0.072 | 0.049 | +0.65 | null |
 | **Mean over cities** |  | 10 | 0.297 ± 0.065 | 0.386 ± 0.016 | 0.383 ± 0.025 | 0.318 ± 0.048 | 0.342 ± 0.022 | 0.320 ± 0.022 | +0.021 [-0.016, +0.058] | 0.233 | 0.232 | +0.40 | null |
 
-### V1 vs V0: full aware vs agnostic (Table 7's comparison)
+### V1 vs V0: full aware vs agnostic (paper Tables 8 and 9)
 
 | Held-out | n (bldgs) | seeds | V0 | V1 | V2 | V3 | V4 | V5 | diff V1-V0 [95% CI] | p (t) | p (Wilcoxon) | d_z | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -205,13 +205,13 @@ Accuracy (mean, std over seeds):
 | ('helsinki', 'V2') |  0.963 | 0.012 |
 | ('helsinki', 'V3') |  0.975 | 0.004 |
 
-## B4 -- extra baselines, Hamburg single city (Table 6 format, spatial 5-fold CV)
+## B4 -- extra baselines, Hamburg single city (paper Table 7 format, spatial 5-fold CV)
 
-| Model | Roof type macro-F1 | Building use macro-F1 | Height R^2 | seeds | Table 6 (roof/use/height) |
+| Model | Roof type macro-F1 | Building use macro-F1 | Height R^2 | seeds | paper Table 7 (roof/use/height) |
 |---|---|---|---|---|---|
-| Probe (LogReg/Ridge; Table 6 'MLP') [anchor] | 0.504 ± 0.000 | 0.329 ± 0.001 | 0.666 ± 0.000 | 3 | 0.504/0.329/0.666 |
+| Probe (LogReg/Ridge; the paper's linear probe) [anchor] | 0.504 ± 0.000 | 0.329 ± 0.001 | 0.666 ± 0.000 | 3 | 0.504/0.329/0.666 |
 | GraphSAGE (agnostic) [anchor] | 0.556 ± 0.000 | 0.464 ± 0.001 | 0.730 ± 0.002 | 3 | 0.556/0.462/0.730 |
-| Conf.-weighted GNN (aware) [anchor] | 0.559 ± 0.002 | 0.476 ± 0.002 | 0.732 ± 0.002 | 3 | 0.559/0.476/0.733 |
+| Conf.-weighted GNN (aware) [anchor] | 0.559 ± 0.002 | 0.476 ± 0.002 | 0.732 ± 0.002 | 3 | 0.559/0.476/0.732 |
 | LightGBM (attributes) | 0.558 ± 0.000 | 0.421 ± 0.000 | 0.700 ± 0.000 | 3 | -- |
 | LightGBM (+1-hop neighbour aggregates) | 0.585 ± 0.002 | 0.458 ± 0.002 | 0.728 ± 0.007 | 3 | -- |
 | Simple-HGN | 0.547 ± 0.001 | 0.440 ± 0.001 | 0.658 ± 0.025 | 3 | -- |
@@ -239,7 +239,7 @@ Runtime per seed (5 folds) and peak VRAM:
 | ('roof', 'probe')         |        10   |            0   |
 | ('roof', 'simplehgn')     |       409.8 |           16.3 |
 
-## T3 matching rerun (tab:repL-match), legacy vs fixed (disjoint-supervision) protocol
+## T3 matching rerun (paper Section 5.3), legacy vs fixed (disjoint-supervision) protocol
 
 
 ### AUC

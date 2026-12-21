@@ -10,7 +10,7 @@ Each task compares, per seed, agnostic 'gnn' (GraphSAGE, use_prov=False) vs awar
 (splitter(data, s)) and the same seed, so the only thing that changes is the method.
 
   T1 height   : R^2, spatial 5-fold OOF, height dropped from inputs but storey KEPT (with-partner,
-                as in Table 4). Target = z-scored 'height' feature; R^2 is invariant to an affine
+                as in the within-city survey, paper Table 7). Target = z-scored 'height' feature; R^2 is invariant to an affine
                 transform of a retrained target, so this reproduces the measured-height R^2 offline.
   T2 roof type: macro-F1, spatial 5-fold OOF (make_splits, merged 3-class path).
   T2 function : macro-F1, spatial 5-fold OOF (make_splits_function, top-8 + Other).

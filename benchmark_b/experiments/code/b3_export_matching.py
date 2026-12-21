@@ -11,7 +11,7 @@ message-passing graph, dot-product decoder, BCE, 150 epochs) and then score the 
     hard negatives T3 uses, so pairs the overlap procedure did NOT link are also scored.
 Scorers: spatial (negative centroid distance), attrsim (height vs. OSM levels), attr (no-graph learned),
 sage (V0 agnostic GraphSAGE), aware (V1, Eq. 1). Writes results/b3_matching_scores.csv.gz.
---protocol disjoint (default, fixed) | legacy (paper protocol; graph encoders score below chance there,
+--protocol disjoint (default, fixed) | legacy (July submission protocol; graph encoders score below chance there,
 see t3_matching.train_encoder). Output: results/b3_matching_scores_<protocol>.csv.gz.
 """
 import os, sys, time

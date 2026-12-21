@@ -130,7 +130,7 @@ def spatial_kfold(pos, seed, k=5, labeled=None):
 
 
 def oof_scores(y_true, y_pred, n_classes):
-    """Pooled out-of-fold macro-F1 + per-class F1 (README §1 pt 9)."""
+    """Pooled out-of-fold macro-F1 + per-class F1 (README.md, Spatial folds)."""
     from sklearn.metrics import f1_score
     labels = list(range(n_classes))
     macro = f1_score(y_true, y_pred, labels=labels, average="macro", zero_division=0)
