@@ -43,7 +43,11 @@ class AttrEncoder(torch.nn.Module):
 
 
 def _mask_test_edges(data, keep_cols):
-    """Clone the graph keeping only `keep_cols` of the ENRICHED_BY edges (train positives)."""
+    """Clone the graph keeping only `keep_cols` of the ENRICHED_BY edges (train positives).
+
+    Known issue (see benchmark_b/README.md, T3): Building.x_prov, the aware encoder's coverage features
+    (osm_match_count, osm_best_jaccard, osm_shared, matched), is NOT recomputed here, so it still reflects
+    the held-out edges and inflates the aware-vs-GraphSAGE gain."""
     d = data.clone()
     ei = data[EDGE].edge_index[:, keep_cols]
     ew = data[EDGE].edge_weight[keep_cols]

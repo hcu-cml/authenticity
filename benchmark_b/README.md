@@ -180,7 +180,7 @@ This task is trained and scored, out of fold, on the roughly 50 % of Hamburg bui
 - **The graph helps; provenance barely does.** The gain is concentrated in the `concrete` class (F1 0.01 to 0.10), and the provenance-specific gain is only +0.002.
 - **Rare classes:** `metal` (4.4 %) and `glass` (1.7 %) are unpredictable for every method at this label density.
 
-### Matching (T3): distance stays strongest, provenance helps the encoders
+### Matching (T3): distance stays strongest, and the encoder scores rest mostly on a hold-out shortcut
 
 An `ENRICHED_BY` edge is *defined* by footprint overlap (median Jaccard 0.842), so a spatial-distance rule is a strong baseline. ROC-AUC (Hits@1 in brackets) with the 5 nearest unlinked OSM buildings as negatives, random 30 % edge hold-out, 3 seeds:
 
@@ -192,7 +192,12 @@ An `ENRICHED_BY` edge is *defined* by footprint overlap (median Jaccard 0.842), 
 | Tokyo | **0.952** (0.975) | 0.501 (0.004) | 0.505 (0.058) | 0.789 (0.376) | 0.838 (0.420) | +0.048 [+0.047, +0.050] |
 | Zurich | **0.974** (0.977) | 0.494 (0.013) | 0.535 (0.103) | 0.806 (0.409) | 0.845 (0.461) | +0.039 [+0.032, +0.045] |
 
-The attribute rule compares building height with OSM levels. With the supervision links removed from the message-passing graph, the learned encoders reach 0.79 to 0.87 and the aware encoder beats GraphSAGE in every city. In New York the gap is only +0.004, because just 0.3 % of buildings there have more than one OSM match.
+The attribute rule compares building height with OSM levels. Two caveats apply to the learned columns (paper, Section 5.3):
+
+- **Hold-out shortcut.** Holding the test links out of the message-passing graph leaves the true partner of a held-out pair unlinked, while the nearest-neighbor negatives mostly keep their own links. A rule that only checks whether the candidate is unlinked reaches 0.72 to 0.84, so the encoders' 0.79 to 0.87 come mostly from this shortcut.
+- **Coverage-feature leak in the Aware column.** The aware encoder's coverage features (`osm_match_count`, `osm_best_jaccard`, `osm_shared`, `matched`; [shared/neo4j_loader.py](shared/neo4j_loader.py)) are graph properties computed over all `ENRICHED_BY` edges, held-out ones included, and `_mask_test_edges` in [t3_matching/t3_matching.py](t3_matching/t3_matching.py) does not recompute them. The Aware − GraphSAGE column (+0.004 to +0.048) therefore includes this leak. Without it, the gain is at most +0.022.
+
+The rerun behind the last two numbers (the unlinked-candidate rule and the leak-free aware encoder) is reported in the paper; its code and per-city results are not yet part of this repository.
 
 **Ambiguous subset: which partner is the right one?** Among the 18,234 Hamburg buildings with at least two OSM matches, each building's primary (largest-overlap) OSM partner is ranked against its other overlapping partners (`t3_matching/t3_nm_matching.py`). All edges of these buildings are masked from the message-passing graph. The metrics are mean rank-AUC and Hits@1 per building, over 3 seeds.
 
@@ -220,7 +225,7 @@ Deciding whether a pair is linked at all is mostly geometric. Deciding which of 
 
 ### Qualitative
 
-The paper's t-SNE figure (`figures/fig_prov_tsne.pdf`) shows the T3 embeddings. We measure it by 10-NN label purity in the full embedding (50,000 Hamburg buildings; `fig_prov_tsne_metrics.json`):
+The t-SNE figure that the paper refers to in Section 5.3 (`figures/fig_prov_tsne.pdf`) shows the T3 embeddings. We measure it by 10-NN label purity in the full embedding (50,000 Hamburg buildings; `fig_prov_tsne_metrics.json`):
 
 | | OSM coverage (chance 0.747) | ML roof-material coverage (chance 0.500) |
 | --- | --: | --: |
@@ -253,6 +258,8 @@ The July figure had two problems, both fixed: it was made with the buggy T3 prot
 | Spatial folds (description) | fixed grid | KMeans blocks, as implemented |
 
 Single-city results (the within-city table and the in-distribution ablation) are unaffected.
+
+**December 2026 (camera-ready).** T3: the aware encoder's gain over GraphSAGE (+0.004 to +0.048 in the table above) includes a coverage-feature leak and is at most +0.022 without it, and the learned encoders' ROC-AUC of 0.79 to 0.87 rests mostly on a hold-out shortcut that an unlinked-candidate rule exploits to reach 0.72 to 0.84. See *Matching (T3)* above.
 
 ---
 
