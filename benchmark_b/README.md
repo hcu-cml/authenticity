@@ -17,7 +17,7 @@
 | | Task | Target | Metric | Cities with labels |
 | --- | --- | --- | --- | --- |
 | **T1** | attribute imputation | authoritative building height | R² | all five |
-| **T1b** | cross-source completion | ML roof-material class, for the buildings the external model did **not** label | macro-F1 | Hamburg |
+| **T1b** | cross-source completion | ML roof-material class, on the buildings the external model labelled | macro-F1 | Hamburg |
 | **T2** | node classification | cadastral building-function class | macro-F1 | Hamburg |
 | **T2b** | node classification | roof-type class | macro-F1 | Hamburg, Helsinki |
 | **T3** | link prediction | held-out `ENRICHED_BY` correspondence edges | ROC-AUC, Hits@1 | all five |
@@ -166,16 +166,16 @@ The probe is a no-graph ridge baseline pooled over the training cities. *Own cit
 
 **Roof-type transfer** is possible only on the Hamburg-Helsinki pair (macro-F1, merged 3-class, 10 seeds):
 
-| Held out | constant "flat" | V0 | V1 | V2 | V3 |
+| Held out | constant majority class | V0 | V1 | V2 | V3 |
 | --- | --: | --: | --: | --: | --: |
 | Hamburg | 0.221 | 0.204 ± .002 | 0.207 ± .005 | 0.205 ± .003 | 0.204 ± .003 |
 | Helsinki | 0.332 | 0.332 ± .006 | 0.337 ± .016 | 0.336 ± .015 | 0.334 ± .012 |
 
-Every variant scores at or below always predicting "flat", and every paired difference is null. The Helsinki test set is 99 % flat roofs (2,917 of 2,944), so this pair is a label-shift failure case and cannot discriminate between encoders.
+The constant predictor always outputs the majority class of the held-out city: gable-family in Hamburg (always "flat" gives 0.203 there) and flat in Helsinki. No variant significantly exceeds it in either direction, and every paired difference is null. The Helsinki test set is 99 % flat roofs (2,917 of 2,944), so this pair is a label-shift failure case and cannot discriminate between encoders.
 
 ### Cross-source completion (T1b, Hamburg)
 
-This task predicts the roughly 50 % of Hamburg buildings the external ML model did not label.
+This task is trained and scored, out of fold, on the roughly 50 % of Hamburg buildings that the external ML model labelled. The buildings without a label have no reference to score against.
 - **Results:** the linear probe reaches macro-F1 0.283, the agnostic GNN 0.314, and the aware encoder 0.316.
 - **The graph helps; provenance barely does.** The gain is concentrated in the `concrete` class (F1 0.01 to 0.10), and the provenance-specific gain is only +0.002.
 - **Rare classes:** `metal` (4.4 %) and `glass` (1.7 %) are unpredictable for every method at this label density.
@@ -246,7 +246,7 @@ The July figure had two problems, both fixed: it was made with the buggy T3 prot
 | T1b gain credited to the aware encoder | 0.283 to 0.316 | probe 0.283, agnostic 0.314, aware 0.316 (+0.002) |
 | T3 learned encoders, ROC-AUC | at most 0.57 | 0.79 to 0.87 |
 | T3 ambiguous subset (primary partner) | distance 0.75, attribute rule 0.94, encoders 0.47 to 0.49 | distance 0.75, attribute rule 0.94 (unchanged), encoders 0.52 to 0.54: still near chance |
-| Roof-type transfer | no meaningful gap | all variants at or below the constant predictor |
+| Roof-type transfer | no meaningful gap | no variant significantly exceeds the constant majority-class predictor |
 | t-SNE "OSM coverage" panel | `osm_shared` flag, buggy T3 protocol | real OSM-match flag, corrected protocol |
 | "Attribute-only MLP" | MLP | linear probe (logistic or ridge regression) |
 | Agnostic baseline | shared weight matrix | one weight matrix per relation; shared matrix is V5 |
