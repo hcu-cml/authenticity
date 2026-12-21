@@ -1,0 +1,35 @@
+{
+ "city": "zurich",
+ "n_pos": 97818,
+ "prov_names": [
+  "osm_match_count",
+  "osm_best_jaccard",
+  "osm_shared"
+ ],
+ "corr(osm_match_count, full degree)": 0.9664,
+ "corr(osm_best_jaccard, best edge jaccard)": 0.9396,
+ "seed0": {
+  "AUC_unlinked_rule": 0.7685,
+  "AP": 0.3197,
+  "Hits@1_tiebreak": 0.4019,
+  "test_pos_osm_unlinked": 0.8732,
+  "neg_osm_unlinked": 0.3361,
+  "neg_osm_never_matched": 0.0754
+ },
+ "seed1": {
+  "AUC_unlinked_rule": 0.7681,
+  "AP": 0.3196,
+  "Hits@1_tiebreak": 0.4033,
+  "test_pos_osm_unlinked": 0.8709,
+  "neg_osm_unlinked": 0.3347,
+  "neg_osm_never_matched": 0.0753
+ },
+ "seed2": {
+  "AUC_unlinked_rule": 0.7688,
+  "AP": 0.3204,
+  "Hits@1_tiebreak": 0.4024,
+  "test_pos_osm_unlinked": 0.8711,
+  "neg_osm_unlinked": 0.3335,
+  "neg_osm_never_matched": 0.0753
+ }
+}

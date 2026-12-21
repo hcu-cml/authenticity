@@ -1,0 +1,19 @@
+{
+ "city": "nyc",
+ "n_pos": 1073423,
+ "prov_names": [
+  "osm_match_count",
+  "osm_best_jaccard",
+  "osm_shared"
+ ],
+ "corr(osm_match_count, full degree)": 0.426,
+ "corr(osm_best_jaccard, best edge jaccard)": 0.9422,
+ "seed0": {
+  "AUC_unlinked_rule": 0.8426,
+  "AP": 0.3908,
+  "Hits@1_tiebreak": 0.4784,
+  "test_pos_osm_unlinked": 0.9925,
+  "neg_osm_unlinked": 0.3073,
+  "neg_osm_never_matched": 0.0114
+ }
+}

@@ -1,0 +1,5 @@
+{"city": "hamburg", "seed": 0, "n_test": 109405, "share_pos_unlinked": 0.8816, "share_neg_unlinked": 0.3006, "kind": "attr", "AUC": 0.5525640781012984, "AUC_unlinked": 0.545963762274223, "Hits@1": 0.12737991865088433, "runtime_s": 7.8}
+{"city": "hamburg", "seed": 1, "n_test": 109405, "share_pos_unlinked": 0.8806, "share_neg_unlinked": 0.3018, "kind": "spatial", "AUC": 0.9669189826308724, "AUC_unlinked": 0.9752134566668695}
+{"city": "hamburg", "seed": 1, "n_test": 109405, "share_pos_unlinked": 0.8806, "share_neg_unlinked": 0.3018, "kind": "attr", "AUC": 0.5526789061792649, "AUC_unlinked": 0.5471485914160272, "Hits@1": 0.12677665554590742, "runtime_s": 4.3}
+{"city": "hamburg", "seed": 2, "n_test": 109405, "share_pos_unlinked": 0.882, "share_neg_unlinked": 0.3015, "kind": "spatial", "AUC": 0.9673488648618623, "AUC_unlinked": 0.9757597493297445}
+{"city": "hamburg", "seed": 2, "n_test": 109405, "share_pos_unlinked": 0.882, "share_neg_unlinked": 0.3015, "kind": "attr", "AUC": 0.5528119791829853, "AUC_unlinked": 0.5474411534303845, "Hits@1": 0.1290800237649102, "runtime_s": 4.0}

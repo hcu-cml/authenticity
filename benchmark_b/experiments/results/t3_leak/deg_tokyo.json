@@ -1,0 +1,19 @@
+{
+ "city": "tokyo",
+ "n_pos": 1349003,
+ "prov_names": [
+  "osm_match_count",
+  "osm_best_jaccard",
+  "osm_shared"
+ ],
+ "corr(osm_match_count, full degree)": 0.9656,
+ "corr(osm_best_jaccard, best edge jaccard)": 0.9903,
+ "seed0": {
+  "AUC_unlinked_rule": 0.7494,
+  "AP": 0.315,
+  "Hits@1_tiebreak": 0.4028,
+  "test_pos_osm_unlinked": 0.7799,
+  "neg_osm_unlinked": 0.2812,
+  "neg_osm_never_matched": 0.0224
+ }
+}

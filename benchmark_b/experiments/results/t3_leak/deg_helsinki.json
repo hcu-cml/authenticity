@@ -1,0 +1,35 @@
+{
+ "city": "helsinki",
+ "n_pos": 2712,
+ "prov_names": [
+  "osm_match_count",
+  "osm_best_jaccard",
+  "osm_shared"
+ ],
+ "corr(osm_match_count, full degree)": 0.8971,
+ "corr(osm_best_jaccard, best edge jaccard)": 0.8779,
+ "seed0": {
+  "AUC_unlinked_rule": 0.7224,
+  "AP": 0.2764,
+  "Hits@1_tiebreak": 0.3759,
+  "test_pos_osm_unlinked": 0.8477,
+  "neg_osm_unlinked": 0.4029,
+  "neg_osm_never_matched": 0.1735
+ },
+ "seed1": {
+  "AUC_unlinked_rule": 0.7213,
+  "AP": 0.2763,
+  "Hits@1_tiebreak": 0.3833,
+  "test_pos_osm_unlinked": 0.8391,
+  "neg_osm_unlinked": 0.3966,
+  "neg_osm_never_matched": 0.1651
+ },
+ "seed2": {
+  "AUC_unlinked_rule": 0.7167,
+  "AP": 0.273,
+  "Hits@1_tiebreak": 0.3489,
+  "test_pos_osm_unlinked": 0.8329,
+  "neg_osm_unlinked": 0.3995,
+  "neg_osm_never_matched": 0.1612
+ }
+}

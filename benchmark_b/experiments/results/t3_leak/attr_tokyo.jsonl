@@ -1,0 +1,3 @@
+{"city": "tokyo", "seed": 0, "n_test": 404701, "share_pos_unlinked": 0.7799, "share_neg_unlinked": 0.2812, "kind": "spatial", "AUC": 0.9516393457157735, "AUC_unlinked": 0.9802867859262838}
+{"city": "tokyo", "seed": 0, "n_test": 404701, "share_pos_unlinked": 0.7799, "share_neg_unlinked": 0.2812, "kind": "spatial", "AUC": 0.9516393457157735, "AUC_unlinked": 0.9802867859262838}
+{"city": "tokyo", "seed": 0, "n_test": 404701, "share_pos_unlinked": 0.7799, "share_neg_unlinked": 0.2812, "kind": "attr", "AUC": 0.5051848461976538, "AUC_unlinked": 0.512419648414262, "Hits@1": 0.05593512247313449, "runtime_s": 225.5}
