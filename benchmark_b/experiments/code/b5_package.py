@@ -82,6 +82,14 @@ def main():
     json.dump({"table6_single_city": SEEDS_T6, "table6_spatial_folds_k": 5,
                "table7_crosscity_and_B1": list(range(10)), "table17_original": SEEDS_T6,
                "B2": list(range(10)), "B4": SEEDS_T6, "B3_export": [0],
+               # runs outside reproduce.py (keys use the final paper's numbering)
+               "table7_missing_cells": SEEDS_T6, "table8_own_column": SEEDS_T6,
+               "sec5_3_paired_singlecity": list(range(10)),
+               "sec5_3_confidence_ablation_singlecity": list(range(10)),
+               "sec5_3_roof_material": SEEDS_T6, "T3": SEEDS_T6, "T3_nm_subset": SEEDS_T6,
+               "T3_leak_check": {"hamburg": SEEDS_T6, "helsinki": SEEDS_T6, "nyc": SEEDS_T6, "tokyo": [0],
+                                 "zurich": SEEDS_T6,
+                                 "note": "unlinked-candidate rule (deg_<city>.json): seed 0 only for NYC and Tokyo"},
                "note": "S.set_seed(seed) before every model fit; spatial folds = KMeans(n_clusters=5, "
                        "n_init=10, random_state=seed) on labelled Buildings' (center_x, center_y)."},
               open(os.path.join(OUT, "seeds.json"), "w"), indent=2)

@@ -58,7 +58,7 @@ def load_target(prop, database=None):
     # 9999 / -9999 is a common GIS "no data" sentinel -- Tokyo uses it for both height and storeys
     # (storeys_above_ground=9999 for ~11% of buildings; measured_height=-9999 for ~1%). Left as-is,
     # these values are large enough to dominate any z-scored regression, silently wrecking every
-    # city's training signal once cities are combined (see PROGRESS.md T1 cross-city note).
+    # city's training signal once cities are combined (this broke the first July cross-city run).
     t[np.abs(t) >= 9999] = np.nan
     if prop == "storeys_above_ground":
         t[t <= 0] = np.nan                 # 0 encodes missing (S2)

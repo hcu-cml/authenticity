@@ -175,8 +175,8 @@ def make_splits(data, seed=0, k=5):
 
 def make_splits_function(data, seed=0, k=5, topk=8):
     """Building-function splits: same machinery as roof type, but grouped to the `topk` most common
-    classes + one 'Other' bucket (function is far more long-tailed than roof type -- see PROGRESS.md
-    S2 -- so the raw label space is only usable for the random split, never for spatial CV)."""
+    classes + one 'Other' bucket (function is far more long-tailed than roof type: 131 classes in
+    Hamburg -- so the raw label space is only usable for the random split, never for spatial CV)."""
     yf = data["Building"].y_function.numpy()
     names_f = data["Building"].function_names
     y_top, names_top = topk_plus_other(yf, names_f, topk)
@@ -196,7 +196,7 @@ def make_splits_roof_material(data, seed=0, k=5):
 def topk_plus_other(y, names, k):
     """Group a long-tailed label to its `k` most frequent classes + one 'Other' bucket. Unlabeled
     (-1) stays -1. Used for building function, which (unlike roof type) has no small canonical
-    class set -- see PROGRESS.md S2 (13 of 21 Hamburg function classes have n<=2 at pilot scale)."""
+    class set (Hamburg has 131 function classes, most of them rare)."""
     y = np.asarray(y)
     codes, counts = np.unique(y[y >= 0], return_counts=True)
     top = codes[np.argsort(-counts)[:k]]

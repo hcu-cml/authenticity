@@ -1,0 +1,3146 @@
+{
+  "_extract": {
+    "source": "July 2026 runs of t2_classification/run_full_experiments.py (single-city part, seeds 0-2, 150 epochs), collected in the July results.json under 'fullscale'. Values unchanged.",
+    "kept": {
+      "T1.percity": "T1 height per city, spatial 5-fold CV; gnn_aware R2 = 'own' column of paper Table 8",
+      "T1.hamburg_partner_ablation": "Hamburg height with and without the storey feature; with_partner gives the height column of paper Table 7",
+      "T2_roof.hamburg": "roof type, Hamburg (merged 3 classes under spatial_cv); roof-type column of paper Table 7",
+      "T2_function": "building function, Hamburg (top-8 + Other under spatial_cv); function column of paper Table 7",
+      "T2_roof_material": "roof-material imputation, Hamburg; paper Section 5.3 (0.283 probe, 0.314 agnostic, 0.316 aware)"
+    },
+    "removed": {
+      "T1.crosscity, T1.crosscity_10seed": "withdrawn: target column left in the inputs; corrected runs in b1_runs.jsonl",
+      "T2_roof.crosscity": "superseded by the 10-seed roof-type transfer in b2_runs.jsonl",
+      "T3": "withdrawn: July protocol bug (supervision edges in the message-passing graph); corrected runs in t3_runs.jsonl",
+      "T1.storeys": "not reported in the paper"
+    },
+    "not_in_this_file": "GAT and HGT building function and DGI height (paper Table 7) are in missing_cells.json; the LightGBM and Simple-HGN rows are in b4_runs.jsonl"
+  },
+  "_meta": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 150,
+    "cities": [
+      "hamburg",
+      "helsinki",
+      "nyc",
+      "tokyo",
+      "zurich"
+    ],
+    "n_buildings": {
+      "hamburg": 388267,
+      "helsinki": 2980,
+      "nyc": 1083437,
+      "tokyo": 2005762,
+      "zurich": 102668
+    }
+  },
+  "T1": {
+    "percity": {
+      "hamburg": {
+        "res": {
+          "mean": {
+            "spatial_cv": {
+              "MAE": [
+                3.7812009367581827,
+                0.00011791472459097683
+              ],
+              "RMSE": [
+                5.151378434056909,
+                7.450570357452144e-05
+              ],
+              "R2": [
+                -0.01695638006593647,
+                2.94169309541317e-05
+              ]
+            }
+          },
+          "probe": {
+            "spatial_cv": {
+              "MAE": [
+                2.2245465619582645,
+                8.414879621673331e-05
+              ],
+              "RMSE": [
+                2.9512883644350825,
+                8.928990296464273e-05
+              ],
+              "R2": [
+                0.6662058616994538,
+                2.0197390222561644e-05
+              ]
+            }
+          },
+          "gnn": {
+            "spatial_cv": {
+              "MAE": [
+                1.77222150082334,
+                0.02555055826802549
+              ],
+              "RMSE": [
+                2.653379576353541,
+                0.007683038580731626
+              ],
+              "R2": [
+                0.730190138271261,
+                0.0015628728500069623
+              ]
+            }
+          },
+          "gnn_aware": {
+            "spatial_cv": {
+              "MAE": [
+                1.7632597768237774,
+                0.0019682373918941927
+              ],
+              "RMSE": [
+                2.6414785475424405,
+                0.0017303397603339688
+              ],
+              "R2": [
+                0.7326071584172164,
+                0.00035026902198157997
+              ]
+            }
+          }
+        },
+        "n": 388267
+      },
+      "helsinki": {
+        "res": {
+          "mean": {
+            "spatial_cv": {
+              "MAE": [
+                9.364895520311594,
+                0.0007133865810796269
+              ],
+              "RMSE": [
+                12.1719553483767,
+                0.00043494153600191337
+              ],
+              "R2": [
+                -0.11756366572912207,
+                7.986900483430935e-05
+              ]
+            }
+          },
+          "probe": {
+            "spatial_cv": {
+              "MAE": [
+                6.138261873880595,
+                0.0004616008666198413
+              ],
+              "RMSE": [
+                9.434362378574702,
+                0.0003461958917079425
+              ],
+              "R2": [
+                0.32860719946528466,
+                4.9273318976442564e-05
+              ]
+            }
+          },
+          "gnn": {
+            "spatial_cv": {
+              "MAE": [
+                4.935960425770127,
+                0.175314191082934
+              ],
+              "RMSE": [
+                8.90864833089401,
+                0.14387467055341258
+              ],
+              "R2": [
+                0.40119080307263827,
+                0.019363076377953637
+              ]
+            }
+          },
+          "gnn_aware": {
+            "spatial_cv": {
+              "MAE": [
+                4.798012834923379,
+                0.04180615038159446
+              ],
+              "RMSE": [
+                8.453973213332459,
+                0.0803054509903322
+              ],
+              "R2": [
+                0.4608464203958129,
+                0.01022462648416832
+              ]
+            }
+          }
+        },
+        "n": 2980
+      },
+      "nyc": {
+        "res": {
+          "mean": {
+            "spatial_cv": {
+              "MAE": [
+                3.3606841567324657,
+                0.0003879267622674763
+              ],
+              "RMSE": [
+                6.9838557351039485,
+                0.0003295345909449188
+              ],
+              "R2": [
+                -0.03940512193833926,
+                9.809066701860902e-05
+              ]
+            }
+          },
+          "probe": {
+            "spatial_cv": {
+              "MAE": [
+                2.714519207840246,
+                0.0003447794322107458
+              ],
+              "RMSE": [
+                5.939902158681716,
+                0.0005965448063025657
+              ],
+              "R2": [
+                0.24811240518140285,
+                0.0001510287085929885
+              ]
+            }
+          },
+          "gnn": {
+            "spatial_cv": {
+              "MAE": [
+                2.222001101467621,
+                0.017751107588429897
+              ],
+              "RMSE": [
+                5.260049783652405,
+                0.030124679864864924
+              ],
+              "R2": [
+                0.41035816938546166,
+                0.0067405071113050994
+              ]
+            }
+          },
+          "gnn_aware": {
+            "spatial_cv": {
+              "MAE": [
+                2.18871539601457,
+                0.013954972245587881
+              ],
+              "RMSE": [
+                5.275320774825296,
+                0.040779907819731134
+              ],
+              "R2": [
+                0.40691351217974453,
+                0.009152739254289747
+              ]
+            }
+          }
+        },
+        "n": 1083437
+      },
+      "tokyo": {
+        "res": {
+          "mean": {
+            "spatial_cv": {
+              "MAE": [
+                3.3337621701432893,
+                0.00044141885901181855
+              ],
+              "RMSE": [
+                6.44701210125731,
+                0.00047196623298786716
+              ],
+              "R2": [
+                -0.006244273040519888,
+                0.00014733148570457547
+              ]
+            }
+          },
+          "probe": {
+            "spatial_cv": {
+              "MAE": [
+                3.239858290147902,
+                0.014988753973510219
+              ],
+              "RMSE": [
+                5.9726983152754265,
+                0.00969807892587274
+              ],
+              "R2": [
+                0.1363679495560656,
+                0.0028062126683714023
+              ]
+            }
+          },
+          "gnn": {
+            "spatial_cv": {
+              "MAE": [
+                2.703893750561086,
+                0.018892124342685345
+              ],
+              "RMSE": [
+                5.164504910851758,
+                0.05166037137891511
+              ],
+              "R2": [
+                0.3542159846708337,
+                0.012963878053791587
+              ]
+            }
+          },
+          "gnn_aware": {
+            "spatial_cv": {
+              "MAE": [
+                2.59386898096538,
+                0.020397270238458203
+              ],
+              "RMSE": [
+                4.983444793968666,
+                0.03472069335213236
+              ],
+              "R2": [
+                0.39873374208571466,
+                0.008392015847189065
+              ]
+            }
+          }
+        },
+        "n": 2005762
+      },
+      "zurich": {
+        "res": {
+          "mean": {
+            "spatial_cv": {
+              "MAE": [
+                4.896564753223283,
+                1.794433115878248e-05
+              ],
+              "RMSE": [
+                6.7591678374451405,
+                2.457785486026603e-05
+              ],
+              "R2": [
+                -0.1885898494131122,
+                8.643963640420039e-06
+              ]
+            }
+          },
+          "probe": {
+            "spatial_cv": {
+              "MAE": [
+                4.3240766101864665,
+                0.00012109056370729386
+              ],
+              "RMSE": [
+                6.050072729806729,
+                6.753935393038053e-05
+              ],
+              "R2": [
+                0.047715431237006466,
+                2.126152405420859e-05
+              ]
+            }
+          },
+          "gnn": {
+            "spatial_cv": {
+              "MAE": [
+                3.513727013167094,
+                0.04030790943126996
+              ],
+              "RMSE": [
+                5.1898888120803335,
+                0.03250905895098228
+              ],
+              "R2": [
+                0.29922483369944813,
+                0.008766580076903636
+              ]
+            }
+          },
+          "gnn_aware": {
+            "spatial_cv": {
+              "MAE": [
+                3.550346594187848,
+                0.10695576126643415
+              ],
+              "RMSE": [
+                5.300976432742245,
+                0.1200483877153181
+              ],
+              "R2": [
+                0.26855785730099013,
+                0.033375541642322405
+              ]
+            }
+          }
+        },
+        "n": 102668
+      }
+    },
+    "hamburg_partner_ablation": {
+      "with_partner": {
+        "res": {
+          "mean": {
+            "spatial_cv": {
+              "MAE": [
+                3.7812009367581827,
+                0.00011791472459097683
+              ],
+              "RMSE": [
+                5.151378434056909,
+                7.450570357452144e-05
+              ],
+              "R2": [
+                -0.01695638006593647,
+                2.94169309541317e-05
+              ]
+            }
+          },
+          "probe": {
+            "spatial_cv": {
+              "MAE": [
+                2.2245465619582645,
+                8.414879621673331e-05
+              ],
+              "RMSE": [
+                2.9512883644350825,
+                8.928990296464273e-05
+              ],
+              "R2": [
+                0.6662058616994538,
+                2.0197390222561644e-05
+              ]
+            }
+          },
+          "gnn": {
+            "spatial_cv": {
+              "MAE": [
+                1.772926402205429,
+                0.027221710117328782
+              ],
+              "RMSE": [
+                2.656240549975086,
+                0.008172682691194458
+              ],
+              "R2": [
+                0.7296076936736785,
+                0.0016654439260663585
+              ]
+            }
+          },
+          "gat": {
+            "spatial_cv": {
+              "MAE": [
+                2.008821991914506,
+                0.004657905515676178
+              ],
+              "RMSE": [
+                2.908154856501222,
+                0.004872673384880775
+              ],
+              "R2": [
+                0.6758905524391677,
+                0.0010856436216390686
+              ]
+            }
+          },
+          "hgt": {
+            "spatial_cv": {
+              "MAE": [
+                1.8582924908209144,
+                0.021865726123607203
+              ],
+              "RMSE": [
+                2.733629638048001,
+                0.0236587140385441
+              ],
+              "R2": [
+                0.7136037730838604,
+                0.004971962939913382
+              ]
+            }
+          },
+          "gnn_aware": {
+            "spatial_cv": {
+              "MAE": [
+                1.7627119940048879,
+                0.002146588518833641
+              ],
+              "RMSE": [
+                2.6436474859515187,
+                0.0007225924262157157
+              ],
+              "R2": [
+                0.732167956406554,
+                0.00014642233585324512
+              ]
+            }
+          },
+          "han": {
+            "spatial_cv": {
+              "MAE": [
+                2.8875879197964127,
+                0.07956231750825549
+              ],
+              "RMSE": [
+                3.903579963557474,
+                0.08745221438536038
+              ],
+              "R2": [
+                0.41574896365795583,
+                0.02623916429094115
+              ]
+            }
+          },
+          "rgcn": {
+            "spatial_cv": {
+              "MAE": [
+                1.8387647039299706,
+                0.020007756464370086
+              ],
+              "RMSE": [
+                2.7380017185030217,
+                0.017581256373880964
+              ],
+              "R2": [
+                0.7126966080554311,
+                0.003697367698642416
+              ]
+            }
+          }
+        },
+        "n": 388267
+      },
+      "no_partner": {
+        "res": {
+          "mean": {
+            "spatial_cv": {
+              "MAE": [
+                3.7812009367581827,
+                0.00011791472459097683
+              ],
+              "RMSE": [
+                5.151378434056909,
+                7.450570357452144e-05
+              ],
+              "R2": [
+                -0.01695638006593647,
+                2.94169309541317e-05
+              ]
+            }
+          },
+          "probe": {
+            "spatial_cv": {
+              "MAE": [
+                2.9420661550302376,
+                2.2736051061902547e-05
+              ],
+              "RMSE": [
+                4.232190740909039,
+                0.00010406483781807408
+              ],
+              "R2": [
+                0.31358639958620566,
+                3.3756577720621545e-05
+              ]
+            }
+          },
+          "gnn": {
+            "spatial_cv": {
+              "MAE": [
+                2.1521961825174696,
+                0.045695175409642345
+              ],
+              "RMSE": [
+                3.3015510835078765,
+                0.060516845281334934
+              ],
+              "R2": [
+                0.5821337000117733,
+                0.01541186851173373
+              ]
+            }
+          },
+          "gat": {
+            "spatial_cv": {
+              "MAE": [
+                2.693593070917135,
+                0.006396508420291536
+              ],
+              "RMSE": [
+                4.0202635920524985,
+                0.005975471690928765
+              ],
+              "R2": [
+                0.3806082285780316,
+                0.0018422133521462543
+              ]
+            }
+          },
+          "hgt": {
+            "spatial_cv": {
+              "MAE": [
+                2.323320528828828,
+                0.07731106296718816
+              ],
+              "RMSE": [
+                3.428877943272117,
+                0.08001492359544017
+              ],
+              "R2": [
+                0.5491875546446833,
+                0.021157004731883672
+              ]
+            }
+          },
+          "gnn_aware": {
+            "spatial_cv": {
+              "MAE": [
+                2.0831240428893696,
+                0.00557972113400302
+              ],
+              "RMSE": [
+                3.216190553296522,
+                0.009081192743073624
+              ],
+              "R2": [
+                0.6035919907446919,
+                0.002237004260060586
+              ]
+            }
+          },
+          "han": {
+            "spatial_cv": {
+              "MAE": [
+                2.8987757214714382,
+                0.12707307151720895
+              ],
+              "RMSE": [
+                3.916878473571628,
+                0.14807411652637872
+              ],
+              "R2": [
+                0.41121621937467445,
+                0.04499349230038294
+              ]
+            }
+          },
+          "rgcn": {
+            "spatial_cv": {
+              "MAE": [
+                2.1921899888429017,
+                0.04834554871881736
+              ],
+              "RMSE": [
+                3.308362519631132,
+                0.03912757905979406
+              ],
+              "R2": [
+                0.5804899774985265,
+                0.009955540807780433
+              ]
+            }
+          }
+        },
+        "n": 388267
+      }
+    }
+  },
+  "T2_roof": {
+    "hamburg": {
+      "probe": {
+        "random": {
+          "macro_mean": 0.20875506487475595,
+          "macro_std": 0.001740705965307366,
+          "per_mean": [
+            0.756,
+            0.008,
+            0.682,
+            0.0,
+            0.0,
+            0.016,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.504301225285993,
+          "macro_std": 1.882735884433589e-05,
+          "per_mean": [
+            0.757,
+            0.745,
+            0.011
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      },
+      "gnn": {
+        "random": {
+          "macro_mean": 0.253775974747009,
+          "macro_std": 0.0017116367522893934,
+          "per_mean": [
+            0.837,
+            0.016,
+            0.77,
+            0.154,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.5561497531175883,
+          "macro_std": 0.0004105031833058292,
+          "per_mean": [
+            0.828,
+            0.824,
+            0.016
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      },
+      "gat": {
+        "random": {
+          "macro_mean": 0.2187292982202438,
+          "macro_std": 0.00037048651161558605,
+          "per_mean": [
+            0.796,
+            0.005,
+            0.73,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.5307792290645584,
+          "macro_std": 0.0003266070229166516,
+          "per_mean": [
+            0.792,
+            0.792,
+            0.008
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      },
+      "hgt": {
+        "random": {
+          "macro_mean": 0.23464825962399236,
+          "macro_std": 0.007592435457199197,
+          "per_mean": [
+            0.817,
+            0.0,
+            0.752,
+            0.074,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.5405132307281878,
+          "macro_std": 0.001866129172478949,
+          "per_mean": [
+            0.814,
+            0.807,
+            0.0
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      },
+      "gnn_aware": {
+        "random": {
+          "macro_mean": 0.2568364730945734,
+          "macro_std": 0.001774929323282285,
+          "per_mean": [
+            0.84,
+            0.028,
+            0.774,
+            0.157,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.5585777057279481,
+          "macro_std": 0.001466043062868959,
+          "per_mean": [
+            0.832,
+            0.827,
+            0.017
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      },
+      "han": {
+        "random": {
+          "macro_mean": 0.21572667730661496,
+          "macro_std": 0.0008446752101810435,
+          "per_mean": [
+            0.691,
+            0.0,
+            0.666,
+            0.154,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.46022122444306546,
+          "macro_std": 0.0027553643241752315,
+          "per_mean": [
+            0.664,
+            0.717,
+            0.0
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      },
+      "rgcn": {
+        "random": {
+          "macro_mean": 0.256833662044843,
+          "macro_std": 0.001645889529445161,
+          "per_mean": [
+            0.836,
+            0.023,
+            0.768,
+            0.17,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.5579313903208512,
+          "macro_std": 0.0003772871619403469,
+          "per_mean": [
+            0.829,
+            0.823,
+            0.022
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      },
+      "dgi": {
+        "random": {
+          "macro_mean": 0.24065811731418418,
+          "macro_std": 0.0029722904685328486,
+          "per_mean": [
+            0.8,
+            0.015,
+            0.742,
+            0.124,
+            0.003,
+            0.0,
+            0.0
+          ],
+          "n_classes": 7,
+          "names": [
+            "Flat Roof",
+            "Mono-Pitch Roof",
+            "Gable Roof",
+            "Hip Roof",
+            "Tent / Pyramid Roof",
+            "Tower Roof / Spire",
+            "Other"
+          ]
+        },
+        "spatial_cv": {
+          "macro_mean": 0.5163506800532719,
+          "macro_std": 0.007234010498052905,
+          "per_mean": [
+            0.77,
+            0.762,
+            0.017
+          ],
+          "n_classes": 3,
+          "names": [
+            "Flat",
+            "Gable-family",
+            "Other"
+          ]
+        }
+      }
+    }
+  },
+  "T2_function": {
+    "probe": {
+      "random": {
+        "macro_mean": 0.036117344972092395,
+        "macro_std": 0.0003906270250309984,
+        "per_mean": [
+          0.0,
+          0.84,
+          0.0,
+          0.0,
+          0.0,
+          0.021,
+          0.0,
+          0.0,
+          0.0,
+          0.317,
+          0.0,
+          0.011,
+          0.04,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.089,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.088,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.606,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.533,
+          0.0,
+          0.0,
+          0.0,
+          0.037,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.659,
+          0.0,
+          0.0,
+          0.0,
+          0.014,
+          0.631,
+          0.0,
+          0.0,
+          0.847,
+          0.0
+        ],
+        "n_classes": 131,
+        "names": [
+          "Residential Building",
+          "Detached House",
+          "Residential Home / Dormitory",
+          "Mixed-Use Building with Residential",
+          "Residential Building with Community Facilities",
+          "Residential Building with Trade and Services",
+          "31001_1130",
+          "31001_1210",
+          "31001_1220",
+          "31001_1310",
+          "31001_1312",
+          "31001_1313",
+          "Trade and Services Building",
+          "Office Building",
+          "Commercial Building",
+          "Trade Fair Hall",
+          "Accommodation Building",
+          "Hotel / Motel / Pension",
+          "31001_2074",
+          "31001_2080",
+          "31001_2090",
+          "Industrial and Commercial Building",
+          "Production Building",
+          "31001_2112",
+          "Workshop",
+          "Petrol Station",
+          "31001_2131",
+          "Storage Building",
+          "Freight / Forwarding Building",
+          "Research Building",
+          "31001_2213",
+          "31001_2310",
+          "31001_2320",
+          "Road Transport Operations Building",
+          "Railway Operations Building",
+          "Shipping Operations Building",
+          "Shipyard Hall",
+          "31001_2443",
+          "Boathouse",
+          "Parking Building",
+          "Multi-Storey Car Park",
+          "31001_2462",
+          "Garage",
+          "31001_2464",
+          "Utilities / Supply Building",
+          "Water Supply Building",
+          "Electricity Supply Building",
+          "Telecommunications Building",
+          "31001_2560",
+          "Gas Supply Building",
+          "Heating Plant",
+          "31001_2590",
+          "31001_2600",
+          "31001_2611",
+          "31001_2612",
+          "31001_2620",
+          "31001_2621",
+          "31001_2622",
+          "31001_2700",
+          "31001_2720",
+          "31001_2724",
+          "31001_2726",
+          "31001_2728",
+          "31001_2740",
+          "31001_2742",
+          "Administrative Building",
+          "31001_3014",
+          "Building for Education and Research",
+          "School",
+          "31001_3022",
+          "University Building",
+          "Research Institute",
+          "Building for Cultural Purposes",
+          "31001_3032",
+          "31001_3033",
+          "31001_3034",
+          "31001_3035",
+          "31001_3036",
+          "31001_3037",
+          "31001_3040",
+          "31001_3041",
+          "31001_3043",
+          "31001_3044",
+          "31001_3045",
+          "Mosque",
+          "Healthcare Building",
+          "31001_3051",
+          "Building for Social Purposes",
+          "31001_3061",
+          "31001_3062",
+          "Nursery / Kindergarten",
+          "Security and Order Building",
+          "Police Station",
+          "Fire Station",
+          "Air Raid Shelter / Bunker",
+          "31001_3080",
+          "31001_3090",
+          "31001_3091",
+          "31001_3092",
+          "Sports Building",
+          "Sports Hall / Gymnasium",
+          "31001_3212",
+          "Bath / Swimming Building",
+          "31001_3221",
+          "31001_3222",
+          "Stadium Building",
+          "31001_3260",
+          "31001_3270",
+          "31001_3290",
+          "51001_1003",
+          "51001_1004",
+          "51001_1005",
+          "51001_1006",
+          "51001_1008",
+          "51001_1009",
+          "51001_9998",
+          "51002_1215",
+          "Wind Turbine",
+          "Solar Panels",
+          "Mast",
+          "Radio / Telecommunications Mast",
+          "Chimney / Flue",
+          "51002_1331",
+          "51002_1332",
+          "51002_1333",
+          "51003_1201",
+          "51003_1205",
+          "51006_1431",
+          "51006_1432",
+          "Canopy / Shelter",
+          "Monument / Memorial / Statue"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.32949504861600803,
+        "macro_std": 0.00040905613633681194,
+        "per_mean": [
+          0.847,
+          0.598,
+          0.301,
+          0.022,
+          0.006,
+          0.779,
+          0.013,
+          0.0,
+          0.4
+        ],
+        "n_classes": 9,
+        "names": [
+          "Detached House",
+          "Parking Building",
+          "31001_1310",
+          "Residential Building with Trade and Services",
+          "31001_1313",
+          "Canopy / Shelter",
+          "Trade and Services Building",
+          "Mixed-Use Building with Residential",
+          "Other"
+        ]
+      }
+    },
+    "gnn": {
+      "random": {
+        "macro_mean": 0.05319258360168163,
+        "macro_std": 0.0010429590211577483,
+        "per_mean": [
+          0.0,
+          0.878,
+          0.0,
+          0.0,
+          0.0,
+          0.47,
+          0.0,
+          0.0,
+          0.121,
+          0.738,
+          0.0,
+          0.09,
+          0.203,
+          0.0,
+          0.078,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.102,
+          0.0,
+          0.193,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.147,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.737,
+          0.0,
+          0.0,
+          0.004,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.006,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.061,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.627,
+          0.0,
+          0.0,
+          0.0,
+          0.099,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.079,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.475,
+          0.0,
+          0.0,
+          0.0,
+          0.181,
+          0.761,
+          0.0,
+          0.0,
+          0.886,
+          0.0
+        ],
+        "n_classes": 131,
+        "names": [
+          "Residential Building",
+          "Detached House",
+          "Residential Home / Dormitory",
+          "Mixed-Use Building with Residential",
+          "Residential Building with Community Facilities",
+          "Residential Building with Trade and Services",
+          "31001_1130",
+          "31001_1210",
+          "31001_1220",
+          "31001_1310",
+          "31001_1312",
+          "31001_1313",
+          "Trade and Services Building",
+          "Office Building",
+          "Commercial Building",
+          "Trade Fair Hall",
+          "Accommodation Building",
+          "Hotel / Motel / Pension",
+          "31001_2074",
+          "31001_2080",
+          "31001_2090",
+          "Industrial and Commercial Building",
+          "Production Building",
+          "31001_2112",
+          "Workshop",
+          "Petrol Station",
+          "31001_2131",
+          "Storage Building",
+          "Freight / Forwarding Building",
+          "Research Building",
+          "31001_2213",
+          "31001_2310",
+          "31001_2320",
+          "Road Transport Operations Building",
+          "Railway Operations Building",
+          "Shipping Operations Building",
+          "Shipyard Hall",
+          "31001_2443",
+          "Boathouse",
+          "Parking Building",
+          "Multi-Storey Car Park",
+          "31001_2462",
+          "Garage",
+          "31001_2464",
+          "Utilities / Supply Building",
+          "Water Supply Building",
+          "Electricity Supply Building",
+          "Telecommunications Building",
+          "31001_2560",
+          "Gas Supply Building",
+          "Heating Plant",
+          "31001_2590",
+          "31001_2600",
+          "31001_2611",
+          "31001_2612",
+          "31001_2620",
+          "31001_2621",
+          "31001_2622",
+          "31001_2700",
+          "31001_2720",
+          "31001_2724",
+          "31001_2726",
+          "31001_2728",
+          "31001_2740",
+          "31001_2742",
+          "Administrative Building",
+          "31001_3014",
+          "Building for Education and Research",
+          "School",
+          "31001_3022",
+          "University Building",
+          "Research Institute",
+          "Building for Cultural Purposes",
+          "31001_3032",
+          "31001_3033",
+          "31001_3034",
+          "31001_3035",
+          "31001_3036",
+          "31001_3037",
+          "31001_3040",
+          "31001_3041",
+          "31001_3043",
+          "31001_3044",
+          "31001_3045",
+          "Mosque",
+          "Healthcare Building",
+          "31001_3051",
+          "Building for Social Purposes",
+          "31001_3061",
+          "31001_3062",
+          "Nursery / Kindergarten",
+          "Security and Order Building",
+          "Police Station",
+          "Fire Station",
+          "Air Raid Shelter / Bunker",
+          "31001_3080",
+          "31001_3090",
+          "31001_3091",
+          "31001_3092",
+          "Sports Building",
+          "Sports Hall / Gymnasium",
+          "31001_3212",
+          "Bath / Swimming Building",
+          "31001_3221",
+          "31001_3222",
+          "Stadium Building",
+          "31001_3260",
+          "31001_3270",
+          "31001_3290",
+          "51001_1003",
+          "51001_1004",
+          "51001_1005",
+          "51001_1006",
+          "51001_1008",
+          "51001_1009",
+          "51001_9998",
+          "51002_1215",
+          "Wind Turbine",
+          "Solar Panels",
+          "Mast",
+          "Radio / Telecommunications Mast",
+          "Chimney / Flue",
+          "51002_1331",
+          "51002_1332",
+          "51002_1333",
+          "51003_1201",
+          "51003_1205",
+          "51006_1431",
+          "51006_1432",
+          "Canopy / Shelter",
+          "Monument / Memorial / Statue"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.46233108406609985,
+        "macro_std": 0.00019719654759998856,
+        "per_mean": [
+          0.883,
+          0.714,
+          0.651,
+          0.449,
+          0.052,
+          0.827,
+          0.055,
+          0.0,
+          0.531
+        ],
+        "n_classes": 9,
+        "names": [
+          "Detached House",
+          "Parking Building",
+          "31001_1310",
+          "Residential Building with Trade and Services",
+          "31001_1313",
+          "Canopy / Shelter",
+          "Trade and Services Building",
+          "Mixed-Use Building with Residential",
+          "Other"
+        ]
+      }
+    },
+    "gnn_aware": {
+      "random": {
+        "macro_mean": 0.05735541527694177,
+        "macro_std": 0.0013152045722007986,
+        "per_mean": [
+          0.0,
+          0.885,
+          0.0,
+          0.0,
+          0.0,
+          0.467,
+          0.0,
+          0.006,
+          0.061,
+          0.759,
+          0.0,
+          0.097,
+          0.23,
+          0.0,
+          0.074,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.153,
+          0.0,
+          0.22,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.159,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.738,
+          0.0,
+          0.0,
+          0.011,
+          0.0,
+          0.002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.006,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.087,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.635,
+          0.0,
+          0.0,
+          0.0,
+          0.598,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.057,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.003,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.52,
+          0.0,
+          0.0,
+          0.0,
+          0.088,
+          0.77,
+          0.0,
+          0.0,
+          0.889,
+          0.0
+        ],
+        "n_classes": 131,
+        "names": [
+          "Residential Building",
+          "Detached House",
+          "Residential Home / Dormitory",
+          "Mixed-Use Building with Residential",
+          "Residential Building with Community Facilities",
+          "Residential Building with Trade and Services",
+          "31001_1130",
+          "31001_1210",
+          "31001_1220",
+          "31001_1310",
+          "31001_1312",
+          "31001_1313",
+          "Trade and Services Building",
+          "Office Building",
+          "Commercial Building",
+          "Trade Fair Hall",
+          "Accommodation Building",
+          "Hotel / Motel / Pension",
+          "31001_2074",
+          "31001_2080",
+          "31001_2090",
+          "Industrial and Commercial Building",
+          "Production Building",
+          "31001_2112",
+          "Workshop",
+          "Petrol Station",
+          "31001_2131",
+          "Storage Building",
+          "Freight / Forwarding Building",
+          "Research Building",
+          "31001_2213",
+          "31001_2310",
+          "31001_2320",
+          "Road Transport Operations Building",
+          "Railway Operations Building",
+          "Shipping Operations Building",
+          "Shipyard Hall",
+          "31001_2443",
+          "Boathouse",
+          "Parking Building",
+          "Multi-Storey Car Park",
+          "31001_2462",
+          "Garage",
+          "31001_2464",
+          "Utilities / Supply Building",
+          "Water Supply Building",
+          "Electricity Supply Building",
+          "Telecommunications Building",
+          "31001_2560",
+          "Gas Supply Building",
+          "Heating Plant",
+          "31001_2590",
+          "31001_2600",
+          "31001_2611",
+          "31001_2612",
+          "31001_2620",
+          "31001_2621",
+          "31001_2622",
+          "31001_2700",
+          "31001_2720",
+          "31001_2724",
+          "31001_2726",
+          "31001_2728",
+          "31001_2740",
+          "31001_2742",
+          "Administrative Building",
+          "31001_3014",
+          "Building for Education and Research",
+          "School",
+          "31001_3022",
+          "University Building",
+          "Research Institute",
+          "Building for Cultural Purposes",
+          "31001_3032",
+          "31001_3033",
+          "31001_3034",
+          "31001_3035",
+          "31001_3036",
+          "31001_3037",
+          "31001_3040",
+          "31001_3041",
+          "31001_3043",
+          "31001_3044",
+          "31001_3045",
+          "Mosque",
+          "Healthcare Building",
+          "31001_3051",
+          "Building for Social Purposes",
+          "31001_3061",
+          "31001_3062",
+          "Nursery / Kindergarten",
+          "Security and Order Building",
+          "Police Station",
+          "Fire Station",
+          "Air Raid Shelter / Bunker",
+          "31001_3080",
+          "31001_3090",
+          "31001_3091",
+          "31001_3092",
+          "Sports Building",
+          "Sports Hall / Gymnasium",
+          "31001_3212",
+          "Bath / Swimming Building",
+          "31001_3221",
+          "31001_3222",
+          "Stadium Building",
+          "31001_3260",
+          "31001_3270",
+          "31001_3290",
+          "51001_1003",
+          "51001_1004",
+          "51001_1005",
+          "51001_1006",
+          "51001_1008",
+          "51001_1009",
+          "51001_9998",
+          "51002_1215",
+          "Wind Turbine",
+          "Solar Panels",
+          "Mast",
+          "Radio / Telecommunications Mast",
+          "Chimney / Flue",
+          "51002_1331",
+          "51002_1332",
+          "51002_1333",
+          "51003_1201",
+          "51003_1205",
+          "51006_1431",
+          "51006_1432",
+          "Canopy / Shelter",
+          "Monument / Memorial / Statue"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.4763346103714145,
+        "macro_std": 0.001150642429325167,
+        "per_mean": [
+          0.888,
+          0.724,
+          0.679,
+          0.452,
+          0.058,
+          0.843,
+          0.075,
+          0.0,
+          0.569
+        ],
+        "n_classes": 9,
+        "names": [
+          "Detached House",
+          "Parking Building",
+          "31001_1310",
+          "Residential Building with Trade and Services",
+          "31001_1313",
+          "Canopy / Shelter",
+          "Trade and Services Building",
+          "Mixed-Use Building with Residential",
+          "Other"
+        ]
+      }
+    },
+    "han": {
+      "random": {
+        "macro_mean": 0.013671561266592386,
+        "macro_std": 9.681599705629048e-05,
+        "per_mean": [
+          0.0,
+          0.769,
+          0.0,
+          0.0,
+          0.0,
+          0.006,
+          0.0,
+          0.0,
+          0.0,
+          0.557,
+          0.0,
+          0.0,
+          0.012,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.447,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_classes": 131,
+        "names": [
+          "Residential Building",
+          "Detached House",
+          "Residential Home / Dormitory",
+          "Mixed-Use Building with Residential",
+          "Residential Building with Community Facilities",
+          "Residential Building with Trade and Services",
+          "31001_1130",
+          "31001_1210",
+          "31001_1220",
+          "31001_1310",
+          "31001_1312",
+          "31001_1313",
+          "Trade and Services Building",
+          "Office Building",
+          "Commercial Building",
+          "Trade Fair Hall",
+          "Accommodation Building",
+          "Hotel / Motel / Pension",
+          "31001_2074",
+          "31001_2080",
+          "31001_2090",
+          "Industrial and Commercial Building",
+          "Production Building",
+          "31001_2112",
+          "Workshop",
+          "Petrol Station",
+          "31001_2131",
+          "Storage Building",
+          "Freight / Forwarding Building",
+          "Research Building",
+          "31001_2213",
+          "31001_2310",
+          "31001_2320",
+          "Road Transport Operations Building",
+          "Railway Operations Building",
+          "Shipping Operations Building",
+          "Shipyard Hall",
+          "31001_2443",
+          "Boathouse",
+          "Parking Building",
+          "Multi-Storey Car Park",
+          "31001_2462",
+          "Garage",
+          "31001_2464",
+          "Utilities / Supply Building",
+          "Water Supply Building",
+          "Electricity Supply Building",
+          "Telecommunications Building",
+          "31001_2560",
+          "Gas Supply Building",
+          "Heating Plant",
+          "31001_2590",
+          "31001_2600",
+          "31001_2611",
+          "31001_2612",
+          "31001_2620",
+          "31001_2621",
+          "31001_2622",
+          "31001_2700",
+          "31001_2720",
+          "31001_2724",
+          "31001_2726",
+          "31001_2728",
+          "31001_2740",
+          "31001_2742",
+          "Administrative Building",
+          "31001_3014",
+          "Building for Education and Research",
+          "School",
+          "31001_3022",
+          "University Building",
+          "Research Institute",
+          "Building for Cultural Purposes",
+          "31001_3032",
+          "31001_3033",
+          "31001_3034",
+          "31001_3035",
+          "31001_3036",
+          "31001_3037",
+          "31001_3040",
+          "31001_3041",
+          "31001_3043",
+          "31001_3044",
+          "31001_3045",
+          "Mosque",
+          "Healthcare Building",
+          "31001_3051",
+          "Building for Social Purposes",
+          "31001_3061",
+          "31001_3062",
+          "Nursery / Kindergarten",
+          "Security and Order Building",
+          "Police Station",
+          "Fire Station",
+          "Air Raid Shelter / Bunker",
+          "31001_3080",
+          "31001_3090",
+          "31001_3091",
+          "31001_3092",
+          "Sports Building",
+          "Sports Hall / Gymnasium",
+          "31001_3212",
+          "Bath / Swimming Building",
+          "31001_3221",
+          "31001_3222",
+          "Stadium Building",
+          "31001_3260",
+          "31001_3270",
+          "31001_3290",
+          "51001_1003",
+          "51001_1004",
+          "51001_1005",
+          "51001_1006",
+          "51001_1008",
+          "51001_1009",
+          "51001_9998",
+          "51002_1215",
+          "Wind Turbine",
+          "Solar Panels",
+          "Mast",
+          "Radio / Telecommunications Mast",
+          "Chimney / Flue",
+          "51002_1331",
+          "51002_1332",
+          "51002_1333",
+          "51003_1201",
+          "51003_1205",
+          "51006_1431",
+          "51006_1432",
+          "Canopy / Shelter",
+          "Monument / Memorial / Statue"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.20800715354296814,
+        "macro_std": 0.0037837328483328312,
+        "per_mean": [
+          0.715,
+          0.416,
+          0.495,
+          0.039,
+          0.0,
+          0.0,
+          0.016,
+          0.0,
+          0.192
+        ],
+        "n_classes": 9,
+        "names": [
+          "Detached House",
+          "Parking Building",
+          "31001_1310",
+          "Residential Building with Trade and Services",
+          "31001_1313",
+          "Canopy / Shelter",
+          "Trade and Services Building",
+          "Mixed-Use Building with Residential",
+          "Other"
+        ]
+      }
+    },
+    "rgcn": {
+      "random": {
+        "macro_mean": 0.054849285737561974,
+        "macro_std": 0.0003997050967620645,
+        "per_mean": [
+          0.0,
+          0.879,
+          0.0,
+          0.0,
+          0.0,
+          0.469,
+          0.0,
+          0.0,
+          0.22,
+          0.735,
+          0.0,
+          0.093,
+          0.203,
+          0.0,
+          0.094,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.168,
+          0.0,
+          0.211,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.147,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.744,
+          0.0,
+          0.0,
+          0.007,
+          0.0,
+          0.002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.007,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.088,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.623,
+          0.0,
+          0.0,
+          0.0,
+          0.085,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.113,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.0,
+          0.018,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.466,
+          0.0,
+          0.01,
+          0.0,
+          0.121,
+          0.764,
+          0.0,
+          0.0,
+          0.889,
+          0.0
+        ],
+        "n_classes": 131,
+        "names": [
+          "Residential Building",
+          "Detached House",
+          "Residential Home / Dormitory",
+          "Mixed-Use Building with Residential",
+          "Residential Building with Community Facilities",
+          "Residential Building with Trade and Services",
+          "31001_1130",
+          "31001_1210",
+          "31001_1220",
+          "31001_1310",
+          "31001_1312",
+          "31001_1313",
+          "Trade and Services Building",
+          "Office Building",
+          "Commercial Building",
+          "Trade Fair Hall",
+          "Accommodation Building",
+          "Hotel / Motel / Pension",
+          "31001_2074",
+          "31001_2080",
+          "31001_2090",
+          "Industrial and Commercial Building",
+          "Production Building",
+          "31001_2112",
+          "Workshop",
+          "Petrol Station",
+          "31001_2131",
+          "Storage Building",
+          "Freight / Forwarding Building",
+          "Research Building",
+          "31001_2213",
+          "31001_2310",
+          "31001_2320",
+          "Road Transport Operations Building",
+          "Railway Operations Building",
+          "Shipping Operations Building",
+          "Shipyard Hall",
+          "31001_2443",
+          "Boathouse",
+          "Parking Building",
+          "Multi-Storey Car Park",
+          "31001_2462",
+          "Garage",
+          "31001_2464",
+          "Utilities / Supply Building",
+          "Water Supply Building",
+          "Electricity Supply Building",
+          "Telecommunications Building",
+          "31001_2560",
+          "Gas Supply Building",
+          "Heating Plant",
+          "31001_2590",
+          "31001_2600",
+          "31001_2611",
+          "31001_2612",
+          "31001_2620",
+          "31001_2621",
+          "31001_2622",
+          "31001_2700",
+          "31001_2720",
+          "31001_2724",
+          "31001_2726",
+          "31001_2728",
+          "31001_2740",
+          "31001_2742",
+          "Administrative Building",
+          "31001_3014",
+          "Building for Education and Research",
+          "School",
+          "31001_3022",
+          "University Building",
+          "Research Institute",
+          "Building for Cultural Purposes",
+          "31001_3032",
+          "31001_3033",
+          "31001_3034",
+          "31001_3035",
+          "31001_3036",
+          "31001_3037",
+          "31001_3040",
+          "31001_3041",
+          "31001_3043",
+          "31001_3044",
+          "31001_3045",
+          "Mosque",
+          "Healthcare Building",
+          "31001_3051",
+          "Building for Social Purposes",
+          "31001_3061",
+          "31001_3062",
+          "Nursery / Kindergarten",
+          "Security and Order Building",
+          "Police Station",
+          "Fire Station",
+          "Air Raid Shelter / Bunker",
+          "31001_3080",
+          "31001_3090",
+          "31001_3091",
+          "31001_3092",
+          "Sports Building",
+          "Sports Hall / Gymnasium",
+          "31001_3212",
+          "Bath / Swimming Building",
+          "31001_3221",
+          "31001_3222",
+          "Stadium Building",
+          "31001_3260",
+          "31001_3270",
+          "31001_3290",
+          "51001_1003",
+          "51001_1004",
+          "51001_1005",
+          "51001_1006",
+          "51001_1008",
+          "51001_1009",
+          "51001_9998",
+          "51002_1215",
+          "Wind Turbine",
+          "Solar Panels",
+          "Mast",
+          "Radio / Telecommunications Mast",
+          "Chimney / Flue",
+          "51002_1331",
+          "51002_1332",
+          "51002_1333",
+          "51003_1201",
+          "51003_1205",
+          "51006_1431",
+          "51006_1432",
+          "Canopy / Shelter",
+          "Monument / Memorial / Statue"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.4698323072880013,
+        "macro_std": 0.0032345609164170144,
+        "per_mean": [
+          0.883,
+          0.719,
+          0.663,
+          0.455,
+          0.057,
+          0.834,
+          0.082,
+          0.0,
+          0.536
+        ],
+        "n_classes": 9,
+        "names": [
+          "Detached House",
+          "Parking Building",
+          "31001_1310",
+          "Residential Building with Trade and Services",
+          "31001_1313",
+          "Canopy / Shelter",
+          "Trade and Services Building",
+          "Mixed-Use Building with Residential",
+          "Other"
+        ]
+      }
+    },
+    "dgi": {
+      "random": {
+        "macro_mean": 0.05468323797163102,
+        "macro_std": 0.0016415284887310126,
+        "per_mean": [
+          0.0,
+          0.86,
+          0.0,
+          0.0,
+          0.0,
+          0.274,
+          0.0,
+          0.006,
+          0.18,
+          0.712,
+          0.0,
+          0.048,
+          0.156,
+          0.0,
+          0.033,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.179,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          0.014,
+          0.226,
+          0.0,
+          0.003,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.685,
+          0.0,
+          0.0,
+          0.006,
+          0.0,
+          0.007,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.095,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.65,
+          0.0,
+          0.0,
+          0.0,
+          0.095,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.133,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.021,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.685,
+          0.0,
+          0.0,
+          0.0,
+          0.218,
+          0.774,
+          0.0,
+          0.0,
+          0.879,
+          0.0
+        ],
+        "n_classes": 131,
+        "names": [
+          "Residential Building",
+          "Detached House",
+          "Residential Home / Dormitory",
+          "Mixed-Use Building with Residential",
+          "Residential Building with Community Facilities",
+          "Residential Building with Trade and Services",
+          "31001_1130",
+          "31001_1210",
+          "31001_1220",
+          "31001_1310",
+          "31001_1312",
+          "31001_1313",
+          "Trade and Services Building",
+          "Office Building",
+          "Commercial Building",
+          "Trade Fair Hall",
+          "Accommodation Building",
+          "Hotel / Motel / Pension",
+          "31001_2074",
+          "31001_2080",
+          "31001_2090",
+          "Industrial and Commercial Building",
+          "Production Building",
+          "31001_2112",
+          "Workshop",
+          "Petrol Station",
+          "31001_2131",
+          "Storage Building",
+          "Freight / Forwarding Building",
+          "Research Building",
+          "31001_2213",
+          "31001_2310",
+          "31001_2320",
+          "Road Transport Operations Building",
+          "Railway Operations Building",
+          "Shipping Operations Building",
+          "Shipyard Hall",
+          "31001_2443",
+          "Boathouse",
+          "Parking Building",
+          "Multi-Storey Car Park",
+          "31001_2462",
+          "Garage",
+          "31001_2464",
+          "Utilities / Supply Building",
+          "Water Supply Building",
+          "Electricity Supply Building",
+          "Telecommunications Building",
+          "31001_2560",
+          "Gas Supply Building",
+          "Heating Plant",
+          "31001_2590",
+          "31001_2600",
+          "31001_2611",
+          "31001_2612",
+          "31001_2620",
+          "31001_2621",
+          "31001_2622",
+          "31001_2700",
+          "31001_2720",
+          "31001_2724",
+          "31001_2726",
+          "31001_2728",
+          "31001_2740",
+          "31001_2742",
+          "Administrative Building",
+          "31001_3014",
+          "Building for Education and Research",
+          "School",
+          "31001_3022",
+          "University Building",
+          "Research Institute",
+          "Building for Cultural Purposes",
+          "31001_3032",
+          "31001_3033",
+          "31001_3034",
+          "31001_3035",
+          "31001_3036",
+          "31001_3037",
+          "31001_3040",
+          "31001_3041",
+          "31001_3043",
+          "31001_3044",
+          "31001_3045",
+          "Mosque",
+          "Healthcare Building",
+          "31001_3051",
+          "Building for Social Purposes",
+          "31001_3061",
+          "31001_3062",
+          "Nursery / Kindergarten",
+          "Security and Order Building",
+          "Police Station",
+          "Fire Station",
+          "Air Raid Shelter / Bunker",
+          "31001_3080",
+          "31001_3090",
+          "31001_3091",
+          "31001_3092",
+          "Sports Building",
+          "Sports Hall / Gymnasium",
+          "31001_3212",
+          "Bath / Swimming Building",
+          "31001_3221",
+          "31001_3222",
+          "Stadium Building",
+          "31001_3260",
+          "31001_3270",
+          "31001_3290",
+          "51001_1003",
+          "51001_1004",
+          "51001_1005",
+          "51001_1006",
+          "51001_1008",
+          "51001_1009",
+          "51001_9998",
+          "51002_1215",
+          "Wind Turbine",
+          "Solar Panels",
+          "Mast",
+          "Radio / Telecommunications Mast",
+          "Chimney / Flue",
+          "51002_1331",
+          "51002_1332",
+          "51002_1333",
+          "51003_1201",
+          "51003_1205",
+          "51006_1431",
+          "51006_1432",
+          "Canopy / Shelter",
+          "Monument / Memorial / Statue"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.40881262466494334,
+        "macro_std": 0.0017461279676660804,
+        "per_mean": [
+          0.837,
+          0.648,
+          0.637,
+          0.206,
+          0.044,
+          0.802,
+          0.059,
+          0.0,
+          0.446
+        ],
+        "n_classes": 9,
+        "names": [
+          "Detached House",
+          "Parking Building",
+          "31001_1310",
+          "Residential Building with Trade and Services",
+          "31001_1313",
+          "Canopy / Shelter",
+          "Trade and Services Building",
+          "Mixed-Use Building with Residential",
+          "Other"
+        ]
+      }
+    }
+  },
+  "T2_roof_material": {
+    "probe": {
+      "random": {
+        "macro_mean": 0.2870751154178553,
+        "macro_std": 0.0012597066581058213,
+        "per_mean": [
+          0.011,
+          0.0,
+          0.074,
+          0.783,
+          0.568
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.28300989037240626,
+        "macro_std": 4.651330110427321e-05,
+        "per_mean": [
+          0.01,
+          0.0,
+          0.056,
+          0.781,
+          0.568
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "probe_prov": {
+      "random": {
+        "macro_mean": 0.2890202202328925,
+        "macro_std": 0.0007264057317838849,
+        "per_mean": [
+          0.011,
+          0.0,
+          0.073,
+          0.787,
+          0.574
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.2857637841568947,
+        "macro_std": 4.5057944109834886e-05,
+        "per_mean": [
+          0.014,
+          0.0,
+          0.057,
+          0.785,
+          0.573
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "gnn": {
+      "random": {
+        "macro_mean": 0.321744763830014,
+        "macro_std": 0.0031506144005995136,
+        "per_mean": [
+          0.1,
+          0.017,
+          0.028,
+          0.822,
+          0.642
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.3139218053199519,
+        "macro_std": 0.0009090540977044043,
+        "per_mean": [
+          0.103,
+          0.002,
+          0.012,
+          0.818,
+          0.635
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "gat": {
+      "random": {
+        "macro_mean": 0.2886455056788413,
+        "macro_std": 0.001272270810097763,
+        "per_mean": [
+          0.031,
+          0.0,
+          0.001,
+          0.804,
+          0.606
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.285946224035498,
+        "macro_std": 0.0007060375331695093,
+        "per_mean": [
+          0.027,
+          0.0,
+          0.0,
+          0.8,
+          0.602
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "hgt": {
+      "random": {
+        "macro_mean": 0.29931220030025835,
+        "macro_std": 0.004251374654490068,
+        "per_mean": [
+          0.042,
+          0.0,
+          0.006,
+          0.817,
+          0.632
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.29613454624485397,
+        "macro_std": 0.002711707802981556,
+        "per_mean": [
+          0.04,
+          0.002,
+          0.003,
+          0.813,
+          0.624
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "han": {
+      "random": {
+        "macro_mean": 0.2487893159849677,
+        "macro_std": 0.0005279487731602169,
+        "per_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.762,
+          0.482
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.2406987592908855,
+        "macro_std": 0.00225336196903003,
+        "per_mean": [
+          0.0,
+          0.0,
+          0.0,
+          0.752,
+          0.452
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "rgcn": {
+      "random": {
+        "macro_mean": 0.31982998697442544,
+        "macro_std": 0.004682643258605003,
+        "per_mean": [
+          0.096,
+          0.008,
+          0.034,
+          0.821,
+          0.64
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.31357655139041885,
+        "macro_std": 0.0012745145965665438,
+        "per_mean": [
+          0.104,
+          0.002,
+          0.011,
+          0.818,
+          0.634
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "dgi": {
+      "random": {
+        "macro_mean": 0.30617678177257157,
+        "macro_std": 0.00038785796663496394,
+        "per_mean": [
+          0.062,
+          0.003,
+          0.04,
+          0.809,
+          0.618
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.3042864224544654,
+        "macro_std": 0.0028970201562600936,
+        "per_mean": [
+          0.088,
+          0.009,
+          0.026,
+          0.795,
+          0.603
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    },
+    "gnn_aware": {
+      "random": {
+        "macro_mean": 0.32434563267605915,
+        "macro_std": 0.0046325422621043225,
+        "per_mean": [
+          0.107,
+          0.012,
+          0.034,
+          0.823,
+          0.646
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      },
+      "spatial_cv": {
+        "macro_mean": 0.3162230572328573,
+        "macro_std": 6.594455994435236e-05,
+        "per_mean": [
+          0.102,
+          0.003,
+          0.02,
+          0.819,
+          0.638
+        ],
+        "n_classes": 5,
+        "names": [
+          "concrete",
+          "glass",
+          "metal",
+          "roof_tiles",
+          "tar_paper"
+        ]
+      }
+    }
+  }
+}

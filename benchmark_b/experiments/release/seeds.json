@@ -42,5 +42,80 @@
   "B3_export": [
     0
   ],
+  "table7_missing_cells": [
+    0,
+    1,
+    2
+  ],
+  "table8_own_column": [
+    0,
+    1,
+    2
+  ],
+  "sec5_3_paired_singlecity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "sec5_3_confidence_ablation_singlecity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "sec5_3_roof_material": [
+    0,
+    1,
+    2
+  ],
+  "T3": [
+    0,
+    1,
+    2
+  ],
+  "T3_nm_subset": [
+    0,
+    1,
+    2
+  ],
+  "T3_leak_check": {
+    "hamburg": [
+      0,
+      1,
+      2
+    ],
+    "helsinki": [
+      0,
+      1,
+      2
+    ],
+    "nyc": [
+      0,
+      1,
+      2
+    ],
+    "tokyo": [
+      0
+    ],
+    "zurich": [
+      0,
+      1,
+      2
+    ],
+    "note": "unlinked-candidate rule (deg_<city>.json): seed 0 only for NYC and Tokyo"
+  },
   "note": "S.set_seed(seed) before every model fit; spatial folds = KMeans(n_clusters=5, n_init=10, random_state=seed) on labelled Buildings' (center_x, center_y)."
 }
