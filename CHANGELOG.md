@@ -94,6 +94,11 @@ Graphs and question suite are unchanged: the same five dumps and the same 1,394 
 - **Hold-out shortcut.** The learned encoders' ROC-AUC of 0.79 to 0.87 rests mostly on held-out partners being unlinked in the message-passing graph; a rule that only checks this reaches 0.72 to 0.84.
 - Details in [benchmark_b/README.md](benchmark_b/README.md#matching-t3-distance-stays-strongest-and-the-encoder-scores-rest-mostly-on-a-hold-out-shortcut). The rerun behind both numbers, with code and per-run results, is in `benchmark_b/experiments/` (`code/t3_leak_ablation.py`, `code/t3_unlinked_rule.py`, `results/t3_leak/`).
 
+### Benchmark B: remaining result files
+
+- The files behind the remaining Benchmark B numbers of the paper are in `benchmark_b/experiments/results/`: `results_fullscale.json` (the single-city part of the July full-scale run: Table 7, the "own" row of Table 8, and roof-material imputation), `missing_cells.json` (three Table 7 cells), and `paired_singlecity.json` and `paired_ablation_singlecity.json` (the 10-seed single-city comparison and confidence ablation of Section 5.3).
+- `benchmark_b/experiments/release/seeds.json` lists the seeds of every run, and the section *Runs outside reproduce.py* of [benchmark_b/README.md](benchmark_b/README.md) gives the command for each run without a `reproduce.py` entry. Spatial folds are not shipped; `b5_package.py` regenerates them.
+
 ### Documentation made consistent with the paper
 
 - **OSM correspondence cases.** 1:n is one OSM feature covering several buildings and n:1 one building overlapping several OSM features, as in the pykci code and the paper; the two were swapped in [docs/PROVENANCE.md](docs/PROVENANCE.md) and [docs/GRAPH_SCHEMA.md](docs/GRAPH_SCHEMA.md).
@@ -104,6 +109,7 @@ Graphs and question suite are unchanged: the same five dumps and the same 1,394 
 - **Test-split exposure.** The suite-1.0 test gold has been public since 27 July 2026 (README, datasheet, croissant.json, Benchmark A pages); the models released after that date are marked in the result tables.
 - **Smaller corrections.** The Zurich duplicate-id record notes that the ingest deduplicated all five geometry-less duplicates; the stats README documents the keys the JSON files carry; the disk-footprint report lists the released dump sizes; the guard-query gate is G4; Hamburg is the only city with all four provenance layers and Helsinki the single-district Kalasatama release; the OSM matched share is per city object.
 - **Benchmark A pages.** The README, LIMITATIONS.md, docs/ENVIRONMENT.md, and docs/REPRODUCE.md describe harness 1.0.1 (template counts per category, ranked-answer scoring, 60 s query timeout, the GPU used for the open-weight models) and mark the July runs as superseded.
+- **Final paper (December 2026).** Affiliation "HafenCity University Hamburg, Computational Methods". The provenance-agnostic baseline is described as in Section 5.1: the same source-typed graph with unit edge weights and no coverage features. Benchmark B follows the paper's table numbering, T3 negatives, per-target confidence normalization, and ambiguous-subset protocol. Roof-material leakage, the duplicate-id counts, and the free-form screening are described as in the paper.
 
 ---
 
